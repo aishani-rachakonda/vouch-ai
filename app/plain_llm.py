@@ -7,7 +7,7 @@ lookups, no scam policy, no price data. Only the answer format is fixed so it ca
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from app.llm_client import GeminiLLMClient, TokenUsageAccumulator
 
@@ -49,17 +49,28 @@ def build_prompt(listing_text: str, asking_price: float, listing_url: Optional[s
     )
 
 
-async def plain_verdict(llm: GeminiLLMClient, listing_text: str, asking_price: float,
-                        listing_url: Optional[str], turns: List[Dict[str, str]],
-                        images: Optional[List[str]] = None,
-                        usage: Optional[TokenUsageAccumulator] = None, binary: bool = False) -> str:
-    """One answer from plain Gemini: BUY, CAUTION, OVERPRICED, RUN (only BUY or RUN if binary), or ERROR."""
+async def plain_answer(llm: GeminiLLMClient, listing_text: str, asking_price: float,
+                       listing_url: Optional[str], turns: List[Dict[str, str]],
+                       images: Optional[List[str]] = None,
+                       usage: Optional[TokenUsageAccumulator] = None, binary: bool = False) -> Tuple[str, str]:
+    """Plain Gemini's answer and its one-sentence reason. The verdict is BUY, CAUTION, OVERPRICED, RUN
+    (only BUY or RUN if binary), or ERROR."""
     images = images or []
     prompt = build_prompt(listing_text, asking_price, listing_url, turns, len(images), binary)
     try:
         data = await llm.generate_json(system_prompt=SYSTEM, user_prompt=prompt, usage=usage, temperature=1.0,
                                        images=images or None)
         v = str(data.get("verdict") or "").upper()
-        return v if v in (VERDICTS_BINARY if binary else VERDICTS) else "ERROR"
+        if v not in (VERDICTS_BINARY if binary else VERDICTS):
+            return "ERROR", ""
+        return v, str(data.get("reason") or "").strip()[:500]
     except Exception:
-        return "ERROR"
+        return "ERROR", ""
+
+
+async def plain_verdict(llm: GeminiLLMClient, listing_text: str, asking_price: float,
+                        listing_url: Optional[str], turns: List[Dict[str, str]],
+                        images: Optional[List[str]] = None,
+                        usage: Optional[TokenUsageAccumulator] = None, binary: bool = False) -> str:
+    """Plain Gemini's answer only (used by the eval)."""
+    return (await plain_answer(llm, listing_text, asking_price, listing_url, turns, images, usage, binary))[0]

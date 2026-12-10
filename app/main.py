@@ -16,8 +16,8 @@ from fastapi.staticfiles import StaticFiles
 from app.agents import BINARY_VERDICTS, analyze_listing, analyze_thread
 from app.chat import parse_chat
 from app.config import get_settings
-from app.llm_client import GeminiLLMClient
-from app.plain_llm import plain_verdict
+from app.llm_client import GeminiLLMClient, TokenUsageAccumulator
+from app.plain_llm import plain_answer
 from app import tools
 from app.mcp_client import shop_mcp_client
 from app.schemas import (
@@ -176,9 +176,12 @@ async def api_thread_analyze(req: ThreadAnalyzeRequest) -> FinalVerdict:
 async def api_plain_verdict(req: ThreadAnalyzeRequest) -> dict:
     """Plain Gemini's answer for the same listing and chat: same model, no tools (for comparison)."""
     li = req.listing
-    verdict = await plain_verdict(GeminiLLMClient(), li.raw_text, li.asking_price, li.listing_url,
-                                  [t.model_dump() for t in req.turns], images=li.images, binary=BINARY_VERDICTS)
-    return {"verdict": verdict}
+    llm, usage, t0 = GeminiLLMClient(), TokenUsageAccumulator(), time.perf_counter()
+    verdict, reason = await plain_answer(llm, li.raw_text, li.asking_price, li.listing_url,
+                                         [t.model_dump() for t in req.turns], images=li.images,
+                                         binary=BINARY_VERDICTS, usage=usage)
+    return {"verdict": verdict, "reason": reason, "stage": "CONVERSATION" if req.turns else "LISTING",
+            "token_usage": usage.to_dict(model=llm.model), "seconds": round(time.perf_counter() - t0, 1)}
 
 
 @app.post("/api/chat/parse", response_model=ChatParseResponse)
