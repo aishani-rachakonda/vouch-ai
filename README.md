@@ -56,7 +56,6 @@ Each task is one click on a **Demo** button in the UI (they call the live `POST 
 - **Input:** SHOKZ OpenRun sealed in box on Upper East Side for $130 firm.
 - **Expected Output:**
   - `verdict`: `OVERPRICED_BUY_NEW`
-  - `guardrail_triggered`: `OVERPRICED_VS_RETAIL`
   - `negotiation_dm`: `null`
   - `retail_benchmark.products`: Verified Shop MCP new retail listings (~$129.95 with full warranty) with **"Approve & Create Shopify Checkout"** HITL button.
 
@@ -64,7 +63,6 @@ Each task is one click on a **Demo** button in the UI (they call the live `POST 
 - **Input:** Breville Barista Touch Impress for $320, urgent move-out, asks for `$50 Zelle deposit to hold before pickup`, new account with 0 ratings.
 - **Expected Output:**
   - `verdict`: `RUN_BUY_NEW`
-  - `guardrail_triggered`: `HARD_FRAUD_SIGNAL`
   - `scam_audit.active_fraud_signals`: Contains the claim-checked (`verification: PRESENT`) verbatim quote `"$50 Zelle deposit to hold before pickup"` with severity `HARD`.
   - `negotiation_dm`: `null`
   - Displays verified Shop MCP retail alternatives with HITL checkout modal (`POST /api/checkout` requires `user_confirmed=true`).
@@ -73,9 +71,9 @@ Each task is one click on a **Demo** button in the UI (they call the live `POST 
 - **Steps:** Click **4. Clean Ad, Scam in DMs (Sauna)**. The listing text is normal; the seller's first reply asks for a 10% Zelle deposit before a viewing.
 - **Expected Output:**
   - Chat panel (right): the seller bubble has a red outline, the deposit sentence is highlighted, and a "Red flag" note explains it. The panel pill says **RUN**.
-  - `verdict`: `RUN_BUY_NEW`, `guardrail_triggered`: `HARD_FRAUD_SIGNAL_IN_CHAT`, `stage`: `CONVERSATION`.
+  - `verdict`: `RUN_BUY_NEW`, `stage`: `CONVERSATION`.
   - **Suggested reply** card: a copy-paste boundary message (no payment before seeing the item) and a "Watch for next" list.
-- **Then continue the conversation:** click **I sent this**, type a new seller reply in the composer (e.g. *"Ok no deposit. But I'm out of state, my movers have it, just pay them the delivery fee first."*) and press Enter. Vouch re-checks only the chat (listing pricing is reused, ~20–30s) and flags the new message.
+- **Then continue the conversation:** click **Mark as sent**, type a new seller reply in the composer (e.g. *"Ok no deposit. But I'm out of state, my movers have it, just pay them the delivery fee first."*) and press Enter. Vouch re-checks only the chat (listing pricing is reused, ~20–30s) and flags the new message.
 - **Also try:** **Paste chat** (paste a whole conversation, check the Seller/Me labels, then *Add messages & check*) or **Screenshots** (upload Messenger/iMessage screenshots; right-side bubbles are read as you).
 
 ### Task 5 — Investigate a live listing link (fake golf-cart store)
