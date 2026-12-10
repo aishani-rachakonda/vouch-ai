@@ -9,15 +9,15 @@ flowchart TD
     subgraph PAR["2. Parallel Sub-Agents"]
         LA["<b>Listing Auditor</b><br/>Flags scam signals in<br/>the ad text and photos"]
         CA["<b>Conversation Auditor</b><br/>Flags scam signals in<br/>the seller's messages"]
-        PR["<b>Price Agent</b><br/>Looks up retail prices via<br/>Shopify Shop MCP<br/>Flags under- or overpricing"]
-        INV["<b>Investigator Agent</b><br/>Researches the seller with<br/>tools it selects itself:<br/>Web Search · Domain Age<br/>Google Web Risk · Page Fetch<br/>VIN Decode · Reverse Image Search"]
+        PR["<b>Price Agent</b><br/>Flags under- or overpricing<br/><br/><b>Shopify Shop MCP:</b> retail prices for the item new"]
+        INV["<b>Investigator Agent</b><br/>Researches the seller with tools it picks itself<br/><br/><b>Google Search:</b> complaints and fraud reports<br/><b>RDAP Lookup:</b> how old the website is<br/><b>Google Web Risk:</b> phishing or malware flags<br/><b>Page Fetch:</b> what the seller's site says<br/><b>VIN Decode:</b> the car's year, make and model<br/><b>Reverse Image Search:</b> where else the photos appear"]
     end
 
     EX --> LA & CA & PR & INV
     PM -. "Red flags to look for<br/>and required checks" .-> PAR
     LA & CA & PR & INV --> CC["<b>3. Fact Check</b><br/>Removes red flags not<br/>supported by the text"]
     CC --> J["<b>4. Judge</b><br/>Weighs all evidence and<br/>decides the verdict"]
-    J --> OUT["<b>Verdict</b><br/>Run · Overpriced · Verify in Person · Looks Legit<br/>With reasons, a suggested reply, and warning signs"]
+    J --> OUT["<b>Verdict</b><br/>Run or Looks Legit<br/>With reasons, a suggested reply, and warning signs"]
 
     classDef default fill:#ffffff,stroke:#334155,stroke-width:1px,color:#0f172a
     classDef out fill:#f1f5f9,stroke:#94a3b8,stroke-dasharray:4 3,color:#475569

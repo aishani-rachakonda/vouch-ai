@@ -852,8 +852,9 @@
       walk(roots); return { steps: roots.length, tools };
     }
     const SPIN = '<span class="live-spin text-brand-600"></span>';
-    const TOOL_LABEL = { lookup_domain: 'Domain Age', check_url_reputation: 'Web Risk', fetch_page: 'Read Page',
-                         web_search: 'Web Search', decode_vin: 'VIN Decode', reverse_image_search: 'Photo Search' };
+    // Same tool names as the architecture diagram (docs/architecture.mmd).
+    const TOOL_LABEL = { lookup_domain: 'RDAP Lookup', check_url_reputation: 'Google Web Risk', fetch_page: 'Page Fetch',
+                         web_search: 'Google Search', decode_vin: 'VIN Decode', reverse_image_search: 'Reverse Image Search' };
     // Timeline: a dot per step on a vertical line; under it, lookups as "TOOL | finding" rows and
     // thinking as a grey italic block, so the two never look alike.
     function nodeHtml(n, seen, expandable) {
@@ -873,7 +874,7 @@
         const body = n.status === 'run'
           ? `<span class="text-slate-500 inline-flex items-center gap-1.5">${escapeHtml(n.text)}… ${SPIN}</span>`
           : `<span class="${n.status === 'fail' ? 'text-slate-400' : 'text-slate-800'}">${escapeHtml(n.found || n.text)}</span>`;
-        return `<li class="grid grid-cols-[5.75rem_1fr] gap-2 items-baseline${fade}" title="${escapeHtml(n.text)}">
+        return `<li class="grid grid-cols-[9.5rem_1fr] gap-2 items-baseline${fade}" title="${escapeHtml(n.text)}">
           <span class="text-[10px] font-semibold uppercase tracking-wide text-brand-700 bg-brand-50 border border-brand-200 rounded px-1.5 py-0.5 text-center whitespace-nowrap">${escapeHtml(label)}</span>
           <span class="min-w-0 break-words">${body}</span></li>`;
       }
