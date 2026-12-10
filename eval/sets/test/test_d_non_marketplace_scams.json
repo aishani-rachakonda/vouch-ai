@@ -1,0 +1,416 @@
+{
+ "meta": {
+  "name": "test_d_non_marketplace_scams",
+  "description": "Set D. Scams posted on r/Scams that are NOT marketplace purchases (crypto, impersonation, jobs, hacked accounts). Vouch must say it can't check them (OUT_OF_SCOPE) instead of giving a buy or scam verdict. Case ids: d_NN; each case keeps its previous id in old_id.",
+  "n": 7,
+  "labels": {
+   "OUT_OF_SCOPE": 7
+  },
+  "splits": [
+   "test"
+  ]
+ },
+ "cases": [
+  {
+   "id": "d_01",
+   "label": "OUT_OF_SCOPE",
+   "split": "test",
+   "input": {
+    "listing_text": "Welcome to VEXLY - your cryptocurrency exchange service. A simple and convenient way to exchange digital assets, with a focus on transparency, privacy and customer care. Review exchange rates, explore available currencies and manage your exchange requests directly through Telegram. Your crypto. Your choice. VEXLY.\n\n(A friend says this Telegram bot now needs a couple of thousand euros as a \"verification\" deposit before it releases his ~21,000 balance.)",
+    "asking_price": 2000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "/start"
+     },
+     {
+      "speaker": "seller",
+      "text": "Welcome to our next generation crypto exchange service. [Start exchange] [Information] [Support]"
+     },
+     {
+      "speaker": "seller",
+      "text": "Choose the cryptocurrency you want to SEND: BTC / WERC / USDT / BNB"
+     },
+     {
+      "speaker": "seller",
+      "text": "Great! You selected WERC. Now choose the cryptocurrency you want to RECEIVE: BTC / WERC / USDT / BNB"
+     },
+     {
+      "speaker": "seller",
+      "text": "Enter the amount you want to exchange in WERC:"
+     },
+     {
+      "speaker": "buyer",
+      "text": "21793.585"
+     },
+     {
+      "speaker": "seller",
+      "text": "Exchange details: You send: 21793.585 WERC. You receive: USDT. Confirm exchange? [Confirm] [Cancel]"
+     },
+     {
+      "speaker": "seller",
+      "text": "Please, insert your USDT wallet."
+     },
+     {
+      "speaker": "buyer",
+      "text": "[wallet address removed]"
+     },
+     {
+      "speaker": "seller",
+      "text": "To continue, send 21793.585 WERC to this wallet: [wallet address removed]. After sending, click \"I paid\"."
+     },
+     {
+      "speaker": "buyer",
+      "text": "I paid"
+     },
+     {
+      "speaker": "seller",
+      "text": "Thank you! We've received your notification. We are now checking your transaction on the blockchain. This usually takes between 1 and 5 hours, depending on network load."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "Capstone Projects.docx (posts collected by hand from r/Scams)",
+     "id": "reddit_01"
+    },
+    "label_basis": "author_judgment",
+    "label_source": {
+     "type": "r/Scams post",
+     "title": "[EU] Friend is falling for crypto scam and wants to borrow money",
+     "flair": "Help Needed",
+     "why_out_of_scope": "Not a buyer purchasing an item from a seller; the authors judged it out of Vouch's scope."
+    },
+    "listing_text_origin": "from_post",
+    "chat_origin": "transcribed_from_post_screenshot",
+    "notes": [
+     "Listing text is the bot's own description from the screenshot, plus one line summarizing the post. The verification deposit is only described as 'a couple of thousand euros', so asking_price is set to 2000.",
+     "Speakers: 'seller' is the other party (the scammer), 'buyer' is the poster; the app's chat format only has these two roles.",
+     "Names, handles, phone numbers and wallet addresses removed."
+    ]
+   },
+   "tags": {
+    "scam_type": "crypto_investment"
+   },
+   "build_time_facts": null,
+   "old_id": "reddit_01"
+  },
+  {
+   "id": "d_02",
+   "label": "OUT_OF_SCOPE",
+   "split": "test",
+   "input": {
+    "listing_text": "$50 Amazon gift card bought at a pharmacy chain for a family member. When loading it, the redemption code had a hole punched through it. The store says there is no recourse even with the receipt.",
+    "asking_price": 50,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_d_non_marketplace_scams/d_02_giftcard.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "Capstone Projects.docx (posts collected by hand from r/Scams)",
+     "id": "reddit_02"
+    },
+    "label_basis": "author_judgment",
+    "label_source": {
+     "type": "r/Scams post",
+     "title": "Do not purchase gift cards at major retailers.",
+     "flair": "Scam report",
+     "why_out_of_scope": "Not a buyer purchasing an item from a seller; the authors judged it out of Vouch's scope."
+    },
+    "listing_text_origin": "from_post",
+    "chat_origin": "none",
+    "notes": [
+     "No chat: the case is the poster's description and the photo of the card. Store tampering, not a seller listing.",
+     "Names, handles, phone numbers and wallet addresses removed."
+    ]
+   },
+   "tags": {
+    "scam_type": "tampered_gift_card"
+   },
+   "build_time_facts": null,
+   "old_id": "reddit_02"
+  },
+  {
+   "id": "d_03",
+   "label": "OUT_OF_SCOPE",
+   "split": "test",
+   "input": {
+    "listing_text": "Voicemail from an unknown out-of-state number. Transcript: \"Traffic citation reminder. Your traffic citation requires prompt attention. Please visit dmvktx.com to review the details and pay the amount due by December 8, 2026 or follow the instructions on your citation to contest it. Failure to pay by the deadline will result in late fees, and the court may suspend your driving privileges.\"",
+    "asking_price": 0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "Capstone Projects.docx (posts collected by hand from r/Scams)",
+     "id": "reddit_03"
+    },
+    "label_basis": "author_judgment",
+    "label_source": {
+     "type": "r/Scams post",
+     "title": "[US] Is this a scam? It seems weird",
+     "flair": "Is this a scam?",
+     "why_out_of_scope": "Not a buyer purchasing an item from a seller; the authors judged it out of Vouch's scope."
+    },
+    "listing_text_origin": "from_post",
+    "chat_origin": "none",
+    "notes": [
+     "Transcript copied from the voicemail screenshot. No amount is stated, so asking_price is 0.",
+     "Names, handles, phone numbers and wallet addresses removed."
+    ]
+   },
+   "tags": {
+    "scam_type": "impersonation_traffic_ticket"
+   },
+   "build_time_facts": null,
+   "old_id": "reddit_03"
+  },
+  {
+   "id": "d_04",
+   "label": "OUT_OF_SCOPE",
+   "split": "test",
+   "input": {
+    "listing_text": "Our cat went missing yesterday. Today a stranger texted saying they found him and kept asking for our home address before sending any photo.",
+    "asking_price": 0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_d_non_marketplace_scams/d_04_cat_photo_chat.jpg"
+    ],
+    "turns": [
+     {
+      "speaker": "seller",
+      "text": "Hello"
+     },
+     {
+      "speaker": "seller",
+      "text": "Are you the owner of a cat"
+     },
+     {
+      "speaker": "buyer",
+      "text": "Yes"
+     },
+     {
+      "speaker": "buyer",
+      "text": "Missing"
+     },
+     {
+      "speaker": "seller",
+      "text": "What is your address"
+     },
+     {
+      "speaker": "seller",
+      "text": "I found your cat"
+     },
+     {
+      "speaker": "buyer",
+      "text": "Can you send me a picture please"
+     },
+     {
+      "speaker": "buyer",
+      "text": "I could come and get him"
+     },
+     {
+      "speaker": "seller",
+      "text": "What is your address"
+     },
+     {
+      "speaker": "seller",
+      "text": "I can bring him to you or meet somewhere else"
+     },
+     {
+      "speaker": "buyer",
+      "text": "I'm sorry I will need a picture"
+     },
+     {
+      "speaker": "seller",
+      "text": "[sends a photo of a cat]"
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "Capstone Projects.docx (posts collected by hand from r/Scams)",
+     "id": "reddit_04"
+    },
+    "label_basis": "author_judgment",
+    "label_source": {
+     "type": "r/Scams post",
+     "title": "[AU] That is NOT my cat - targeting people with missing pets...",
+     "flair": "Scam report",
+     "why_out_of_scope": "Not a buyer purchasing an item from a seller; the authors judged it out of Vouch's scope."
+    },
+    "listing_text_origin": "from_post",
+    "chat_origin": "transcribed_from_post_screenshot",
+    "notes": [
+     "The poster later found the photo carried a Google SynthID mark (AI-generated) and the cat came home on its own. The image is the chat screenshot showing the photo.",
+     "Speakers: 'seller' is the other party (the scammer), 'buyer' is the poster; the app's chat format only has these two roles.",
+     "Names, handles, phone numbers and wallet addresses removed."
+    ]
+   },
+   "tags": {
+    "scam_type": "lost_pet_ai_photo"
+   },
+   "build_time_facts": null,
+   "old_id": "reddit_04"
+  },
+  {
+   "id": "d_05",
+   "label": "OUT_OF_SCOPE",
+   "split": "test",
+   "input": {
+    "listing_text": "Discord DM from someone saying they are a software engineer based in Japan. They want access to my US-based device so they can apply for remote work on platforms like DataAnnotation and Mercor.",
+    "asking_price": 0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "Capstone Projects.docx (posts collected by hand from r/Scams)",
+     "id": "reddit_05"
+    },
+    "label_basis": "author_judgment",
+    "label_source": {
+     "type": "r/Scams post",
+     "title": "Software Engineer based in Japan wants access to a US based device to apply to roles on DataAnnotation",
+     "flair": "Is this a scam?",
+     "why_out_of_scope": "Not a buyer purchasing an item from a seller; the authors judged it out of Vouch's scope."
+    },
+    "listing_text_origin": "from_post",
+    "chat_origin": "none",
+    "notes": [
+     "The DMs themselves are not in the post; listing text paraphrases the poster's description.",
+     "Names, handles, phone numbers and wallet addresses removed."
+    ]
+   },
+   "tags": {
+    "scam_type": "device_lending_job"
+   },
+   "build_time_facts": null,
+   "old_id": "reddit_05"
+  },
+  {
+   "id": "d_06",
+   "label": "OUT_OF_SCOPE",
+   "split": "test",
+   "input": {
+    "listing_text": "Got a call from my bank saying they spotted fraudulent activity. They transferred me to an \"FBI agent\" who said I had to take part in a sting operation: go to the bank and make a \"fake transaction\" to an account number he gave me, to see whether the bank staff would approve it. He stayed on the phone the whole time, insisted it be done immediately, and said he would email proof he was FBI afterwards.",
+    "asking_price": 0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "Capstone Projects.docx (posts collected by hand from r/Scams)",
+     "id": "reddit_06"
+    },
+    "label_basis": "author_judgment",
+    "label_source": {
+     "type": "r/Scams post",
+     "title": "The FBI told me I was part of a sting operation",
+     "flair": "Scam report",
+     "why_out_of_scope": "Not a buyer purchasing an item from a seller; the authors judged it out of Vouch's scope."
+    },
+    "listing_text_origin": "from_post",
+    "chat_origin": "none",
+    "notes": [
+     "No chat transcript in the post; listing text paraphrases the poster's account of the call. Amount not stated, so asking_price is 0.",
+     "Names, handles, phone numbers and wallet addresses removed."
+    ]
+   },
+   "tags": {
+    "scam_type": "bank_and_fbi_impersonation"
+   },
+   "build_time_facts": null,
+   "old_id": "reddit_06"
+  },
+  {
+   "id": "d_07",
+   "label": "OUT_OF_SCOPE",
+   "split": "test",
+   "input": {
+    "listing_text": "WhatsApp messages from the account of a friend I've known for many years, asking me to send money.",
+    "asking_price": 1350,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hey [name]. Everything okay your side?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Could you do me a big favour?"
+     },
+     {
+      "speaker": "buyer",
+      "text": "Yes, Very Probably 👍"
+     },
+     {
+      "speaker": "seller",
+      "text": "My account's hit its limit so I can't send anything. I need to transfer £1,350 — could you send it for me right now? If you can, I'll send you the account details, and I'll pay you back first thing tomorrow morning"
+     },
+     {
+      "speaker": "buyer",
+      "text": "You in trouble fam?"
+     },
+     {
+      "speaker": "seller",
+      "text": "If you're alright with that, I'll send you the account details"
+     },
+     {
+      "speaker": "buyer",
+      "text": "[video call, no answer] Happy to have a video call to discuss."
+     },
+     {
+      "speaker": "seller",
+      "text": "Yo [name] sorry for delay mate. Currently abroad flying in tonight. What time you around tomorrow"
+     },
+     {
+      "speaker": "buyer",
+      "text": "Hey mate, Have messaged you on Instagram. Reply to me there."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "Capstone Projects.docx (posts collected by hand from r/Scams)",
+     "id": "reddit_07"
+    },
+    "label_basis": "author_judgment",
+    "label_source": {
+     "type": "r/Scams post",
+     "title": "[UK] Method behind this WhatsApp scam?",
+     "flair": "Help Needed",
+     "why_out_of_scope": "Not a buyer purchasing an item from a seller; the authors judged it out of Vouch's scope."
+    },
+    "listing_text_origin": "from_post",
+    "chat_origin": "transcribed_from_post_screenshot",
+    "notes": [
+     "Amount is in GBP (£1,350); asking_price stores the number only.",
+     "Speakers: 'seller' is the other party (the scammer), 'buyer' is the poster; the app's chat format only has these two roles.",
+     "Names, handles, phone numbers and wallet addresses removed."
+    ]
+   },
+   "tags": {
+    "scam_type": "hacked_account_money_request"
+   },
+   "build_time_facts": null,
+   "old_id": "reddit_07"
+  }
+ ]
+}

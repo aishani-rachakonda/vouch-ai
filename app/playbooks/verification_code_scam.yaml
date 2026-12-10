@@ -1,0 +1,23 @@
+id: verification_code_scam
+name: Verification code scam
+one_liner: The other person asks for a code sent to your phone "to prove you're real", then uses it to take over an account or open one in your name.
+applies_when: Someone in a marketplace chat asks the user to read back a code sent by text.
+stages:
+  hook: A buyer or seller who seems interested.
+  trust: A story about fake listings and needing to check you're a real person.
+  pressure: They need the code now before they can continue.
+  payment: No money changes hands at first; the code lets them open a Google Voice number or take over an account they later use for fraud.
+tells:
+  - {text: Asks the user to share a verification code sent to their phone, weight: hard}
+  - {text: Says they need to verify the user is real before buying or selling, weight: soft}
+required_checks: []
+next_steps:
+  before_paying:
+    - Never share a verification code with someone you didn't contact first.
+  if_already_paid:
+    - Change the password on the account the code was for and turn on two-step verification.
+    - If it was a Google Voice code, follow Google's steps to reclaim your number.
+    - Report it at ReportFraud.ftc.gov.
+sources:
+  - {title: "FTC: The Google Voice verification code scam", url: "https://consumer.ftc.gov/consumer-alerts/2021/10/google-voice-scam-how-verification-code-scam-works-how-avoid-it"}
+  - {title: "FTC: What's a verification code and why would someone ask me for it?", url: "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it"}

@@ -1,0 +1,88 @@
+/* Vouch visual theme: "case file" styling (square corners, ink rules, hard offset
+   shadows, stamped verdict) in a blueprint palette: pale blue grid page, navy ink,
+   cobalt accent.
+   Styling only: no layout or content changes. Loaded after Tailwind by index.html
+   and examples.html; the palette and fonts are set in each page's tailwind.config. */
+
+body {
+  background-color: #e9f0fa !important;
+  background-image: linear-gradient(#1d3cae26 1px, transparent 1px),
+                    linear-gradient(90deg, #1d3cae26 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+}
+
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif !important; letter-spacing: -0.02em; }
+
+/* Small uppercase labels */
+.uppercase { font-family: 'JetBrains Mono', monospace !important; letter-spacing: .06em !important; }
+
+/* Cards */
+.rounded-2xl.border, .rounded-xl.border { border: 1.5px solid #0d1b33 !important; box-shadow: 4px 4px 0 #0d1b33 !important; }
+
+header { background: #fff !important; border-bottom: 1.5px solid #0d1b33 !important; }
+
+input, textarea { border: 1.5px solid #0d1b33 !important; background: #fff !important; }
+input:focus, textarea:focus { outline: none !important; box-shadow: 3px 3px 0 #1d3cae !important; }
+
+/* Buttons */
+.bg-brand-600 { background: #1d3cae !important; color: #fff !important; border: 1.5px solid #0d1b33 !important; box-shadow: 3px 3px 0 #0d1b33 !important; }
+.bg-slate-900 { background: #0d1b33 !important; color: #fff !important; border: 1.5px solid #0d1b33 !important; box-shadow: 3px 3px 0 #1d3cae !important; }
+.bg-brand-600:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #0d1b33 !important; }
+.bg-slate-900:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #1d3cae !important; }
+
+/* Verdict as a stamp */
+#verdictBadge {
+  transform: rotate(-2deg); border: 2px solid currentColor; background: transparent !important;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px !important; padding: 4px 10px !important;
+}
+#verdictBadge.bg-rose-600 { color: #be123c !important; }
+#verdictBadge.bg-emerald-600 { color: #047857 !important; }
+#verdictBadge.bg-amber-500 { color: #b45309 !important; }
+#verdictHeadline { font-size: 1.6rem !important; line-height: 1.15; }
+
+/* Header as a letterhead: no bar, sits on the grid, scrolls away */
+header { background: transparent !important; border: none !important; position: static !important; backdrop-filter: none !important; box-shadow: none !important; }
+header > div:first-child { height: auto !important; padding-top: 22px !important; padding-bottom: 6px !important; }
+
+/* Logo: the name stamped in cobalt ink (no V tile) */
+header .w-8.h-8.bg-brand-600 { display: none !important; }
+header h1, header a > div > div:first-child {
+  display: inline-block; font-family: 'JetBrains Mono', monospace !important; text-transform: uppercase;
+  font-size: 20px !important; font-weight: 700 !important; letter-spacing: .18em !important; line-height: 1 !important;
+  color: #1d3cae !important; border: 3px double #1d3cae; padding: 5px 8px 5px 11px; transform: rotate(-3deg);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  -webkit-mask-size: 160px 80px; mask-size: 160px 80px;
+}
+header p, header a > div > div.text-\[11px\] {
+  display: block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px !important; color: #5a7093 !important; margin-top: 9px !important;
+}
+
+/* Demo buttons: plain chips (verdict colours are reserved for real verdicts) */
+button[onclick^="applyPreset"] {
+  background: #fff !important; color: #0d1b33 !important; border: 1.5px solid #0d1b33 !important;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px !important; padding: 4px 10px !important; box-shadow: 2px 2px 0 #0d1b33 !important;
+}
+button[onclick^="applyPreset"]:hover { background: #1d3cae !important; color: #fff !important; transform: translate(1px, 1px); box-shadow: 1px 1px 0 #0d1b33 !important; }
+
+
+/* 'Check before paying' as a field checklist; 'Price check' gets the same tab label;
+   the price-source tag matches the 'Listing only' tag and sits beside the label. */
+#inspectionList{list-style:none!important;padding-left:0!important;counter-reset:chk}
+#inspectionList > li{counter-increment:chk;position:relative;padding-left:34px;min-height:22px}
+#inspectionList > li::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;border:2px solid currentColor;background:transparent}
+
+div:has(> #inspectionList){border-left:10px solid #1d3cae!important;padding:22px!important}
+div:has(> #inspectionList) > h3, div:has(> #mcpStatusPill) > h3{display:inline-block;background:#1d3cae;color:#fff;font-family:'JetBrains Mono',monospace!important;text-transform:uppercase;letter-spacing:.12em;
+  font-size:12px!important;padding:4px 10px;margin-bottom:6px!important}
+#inspectionList{font-size:15px!important;color:#0d1b33!important}
+#inspectionList > li{padding-left:64px;padding-bottom:8px;padding-top:2px;border-bottom:1px dashed #b4c4db}
+#inspectionList > li:last-child{border-bottom:none}
+#inspectionList > li::after{content:counter(chk, decimal-leading-zero);position:absolute;left:28px;top:2px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#1d3cae}
+#inspectionList > li::before{color:#1d3cae}
+div:has(> #mcpStatusPill){justify-content:flex-start!important;gap:8px} div:has(> #mcpStatusPill) > h3{margin-bottom:0!important}
+#mcpStatusPill{background:#ffffffb3!important;color:#2f405a!important;border:1px solid #b4c4db;font-weight:600!important;padding:4px 8px!important}
+
+/* Info tags (what the verdict / price is based on) stay pill-shaped, so they read
+   differently from the square stamp and section labels next to them. */
+#stageBadge, #mcpStatusPill { border-radius: 999px !important; padding: 3px 10px !important; }

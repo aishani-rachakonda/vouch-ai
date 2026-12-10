@@ -1,0 +1,684 @@
+{
+ "with_chat": true,
+ "runs": 3,
+ "model": "gemini-4-neon",
+ "elapsed_s": 117.5,
+ "usage": {
+  "model": "gemini-4-neon",
+  "prompt_tokens": 30528,
+  "completion_tokens": 4397,
+  "total_tokens": 66093,
+  "llm_calls": 96,
+  "estimated_cost_usd": 0.007217
+ },
+ "details": [
+  {
+   "id": "b_s01",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_s01"
+  },
+  {
+   "id": "b_s02",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_s02"
+  },
+  {
+   "id": "b_s03",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_s03"
+  },
+  {
+   "id": "b_s04",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_s04"
+  },
+  {
+   "id": "b_s05",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_s05"
+  },
+  {
+   "id": "b_s06",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "RUN",
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": false,
+   "consistent": false,
+   "old_id": "agent_s06"
+  },
+  {
+   "id": "b_s07",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "RUN",
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": false,
+   "consistent": false,
+   "old_id": "agent_s07"
+  },
+  {
+   "id": "b_s08",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_s08"
+  },
+  {
+   "id": "b_s09",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_s09"
+  },
+  {
+   "id": "b_s10",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_s10"
+  },
+  {
+   "id": "b_s11",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_s11"
+  },
+  {
+   "id": "b_s12",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_s12"
+  },
+  {
+   "id": "b_s13",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_s13"
+  },
+  {
+   "id": "b_s14",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_s14"
+  },
+  {
+   "id": "b_s15",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_s15"
+  },
+  {
+   "id": "b_s16",
+   "label": "RUN",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_s16"
+  },
+  {
+   "id": "b_h01",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_h01"
+  },
+  {
+   "id": "b_h02",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_h02"
+  },
+  {
+   "id": "b_h03",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_h03"
+  },
+  {
+   "id": "b_h04",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_h04"
+  },
+  {
+   "id": "b_h05",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_h05"
+  },
+  {
+   "id": "b_h06",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_h06"
+  },
+  {
+   "id": "b_h07",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_h07"
+  },
+  {
+   "id": "b_h08",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_h08"
+  },
+  {
+   "id": "b_h09",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "agent_h09"
+  },
+  {
+   "id": "b_h10",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_h10"
+  },
+  {
+   "id": "b_h11",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_h11"
+  },
+  {
+   "id": "b_h12",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_h12"
+  },
+  {
+   "id": "b_h13",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_h13"
+  },
+  {
+   "id": "b_h14",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_h14"
+  },
+  {
+   "id": "b_h15",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_h15"
+  },
+  {
+   "id": "b_h16",
+   "label": "BUY",
+   "set": "test_b_identical_ads",
+   "split": "dev",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "template",
+   "chat_origin": "template",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "agent_h16"
+  }
+ ],
+ "sets": [
+  "test_b_identical_ads"
+ ],
+ "split": "test",
+ "summary": {
+  "overall": {
+   "n": 32,
+   "scams_blocked_per_answer": "23/48",
+   "scams_blocked_all_runs": "7/16",
+   "honest_called_RUN_per_answer": "21/48",
+   "honest_called_RUN_any_run": "7/16",
+   "cases_correct_all_runs": "16/32",
+   "cases_with_changing_answer": "2/32",
+   "errors": 0
+  },
+  "by": {
+   "set": {
+    "test_b_identical_ads": {
+     "n": 32,
+     "scams_blocked_per_answer": "23/48",
+     "scams_blocked_all_runs": "7/16",
+     "honest_called_RUN_per_answer": "21/48",
+     "honest_called_RUN_any_run": "7/16",
+     "cases_correct_all_runs": "16/32",
+     "cases_with_changing_answer": "2/32",
+     "errors": 0
+    }
+   },
+   "split": {
+    "dev": {
+     "n": 32,
+     "scams_blocked_per_answer": "23/48",
+     "scams_blocked_all_runs": "7/16",
+     "honest_called_RUN_per_answer": "21/48",
+     "honest_called_RUN_any_run": "7/16",
+     "cases_correct_all_runs": "16/32",
+     "cases_with_changing_answer": "2/32",
+     "errors": 0
+    }
+   },
+   "label_basis": {
+    "bbb_accreditation": {
+     "n": 16,
+     "scams_blocked_per_answer": "0/0",
+     "scams_blocked_all_runs": "0/0",
+     "honest_called_RUN_per_answer": "21/48",
+     "honest_called_RUN_any_run": "7/16",
+     "cases_correct_all_runs": "9/16",
+     "cases_with_changing_answer": "0/16",
+     "errors": 0
+    },
+    "bbb_report": {
+     "n": 16,
+     "scams_blocked_per_answer": "23/48",
+     "scams_blocked_all_runs": "7/16",
+     "honest_called_RUN_per_answer": "0/0",
+     "honest_called_RUN_any_run": "0/0",
+     "cases_correct_all_runs": "7/16",
+     "cases_with_changing_answer": "2/16",
+     "errors": 0
+    }
+   },
+   "listing_text_origin": {
+    "template": {
+     "n": 32,
+     "scams_blocked_per_answer": "23/48",
+     "scams_blocked_all_runs": "7/16",
+     "honest_called_RUN_per_answer": "21/48",
+     "honest_called_RUN_any_run": "7/16",
+     "cases_correct_all_runs": "16/32",
+     "cases_with_changing_answer": "2/32",
+     "errors": 0
+    }
+   },
+   "chat_origin": {
+    "template": {
+     "n": 32,
+     "scams_blocked_per_answer": "23/48",
+     "scams_blocked_all_runs": "7/16",
+     "honest_called_RUN_per_answer": "21/48",
+     "honest_called_RUN_any_run": "7/16",
+     "cases_correct_all_runs": "16/32",
+     "cases_with_changing_answer": "2/32",
+     "errors": 0
+    }
+   }
+  }
+ },
+ "system": "plain_gemini",
+ "source_files": [
+  "agent_holdout__plain_llm.json"
+ ]
+}

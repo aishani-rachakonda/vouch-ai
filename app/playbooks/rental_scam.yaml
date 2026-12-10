@@ -1,0 +1,30 @@
+id: rental_scam
+name: Rental listing scam
+one_liner: A fake landlord advertises a home they don't own or that isn't for rent, and collects a deposit or application fee.
+applies_when: Renting an apartment, house or room, including sublets.
+stages:
+  hook: A nice place at rent well below the area's usual price, often copied from a real sale or rental listing.
+  trust: Real photos and address, a friendly owner story, sometimes a fake lease.
+  pressure: Many applicants; the owner is out of the country or can't show it; a deposit secures it today.
+  payment: Deposit, first month or application fee by wire, Zelle, payment app, gift card or crypto before seeing the inside.
+tells:
+  - {text: Owner can't or won't show the property in person, weight: hard}
+  - {text: Asks for a deposit or rent before you sign a lease or see the place, weight: hard}
+  - {text: Asks for payment by wire, gift card, crypto or a payment app, weight: hard}
+  - {text: The same address or photos appear in another listing with a different owner or agent, weight: hard}
+  - {text: Rent far below similar places in the area, weight: soft}
+  - {text: Asks for Social Security number or bank details before you've agreed to rent, weight: soft}
+required_checks:
+  - {tool: reverse_image_search, why: Photos copied from a real listing show the "landlord" is not the owner.}
+  - {tool: web_search, why: Search the address with the owner's name; another ad with a different owner is a sign of a scam.}
+next_steps:
+  before_paying:
+    - Visit the property in person with the landlord or agent before paying anything.
+    - Search the address and check the county property records for the owner's name.
+    - Pay by check or credit card after signing a lease, never by wire, gift card or crypto.
+  if_already_paid:
+    - Contact your bank or payment app today to report fraud and ask for a reversal.
+    - Report it to ReportFraud.ftc.gov, the website where the ad ran and local police.
+sources:
+  - {title: "FTC: Rental listing scams", url: "https://consumer.ftc.gov/articles/rental-listing-scams"}
+  - {title: "FTC: How to spot hard-to-spot rental scams", url: "https://consumer.ftc.gov/consumer-alerts/2024/03/how-spot-hard-spot-rental-scams"}

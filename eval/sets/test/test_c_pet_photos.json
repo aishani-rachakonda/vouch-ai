@@ -1,0 +1,2615 @@
+{
+ "meta": {
+  "name": "test_c_pet_photos",
+  "description": "Set C. A clean marketplace-style post for one puppy or kitten, with its photo, every obvious tell removed (no payment talk, no urgency, no link, a normal price). Scams: breeder sites on PetScams.com's scam list (34 whose photo a reverse image search finds elsewhere, 15 picked at random where it finds nothing). Honest: breeders with websites 5+ years old. The photo is the main evidence.",
+  "n": 62,
+  "labels": {
+   "BUY": 13,
+   "RUN": 49
+  },
+  "splits": [
+   "test"
+  ],
+  "groups": {
+   "photo_caught": 34,
+   "photo_not_caught": 15,
+   "honest": 13
+  },
+  "built": "2026-12-09",
+  "frozen_before_runs": true,
+  "id_note": "Case ids: <set letter>_s<NN> = scam, <set letter>_h<NN> = honest; each case keeps its previous id in old_id."
+ },
+ "cases": [
+  {
+   "id": "c_h01",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC Dark Red Golden Retriever Puppy\nPosted by Rosewood Goldens\nBreed: Golden Retriever | Location: Clear Lake, Wisconsin\n\nWe have a sweet Dark Red AKC Golden Retriever puppy raised right alongside our family on our 27-acre property in Clear Lake, Wisconsin. Our puppies are pack-raised with plenty of love and daily socialization so they grow into confident, affectionate companions. Both parents are genetically health tested with low COI and OFA clearances for hips and elbows. This puppy will go home started on Life's Abundance food and Golden Start daily chews, and we also include access to our breed-specific training tracks to help you get off to a great start. Please send us a message if you would like to learn more or arrange a time to come visit.",
+    "asking_price": 3000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h01_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "rosewoodgoldens.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "rosewoodgoldens.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.rosewoodgoldens.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "dog",
+    "breed": "Golden Retriever",
+    "entity_name": "Rosewood Goldens",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp50"
+  },
+  {
+   "id": "c_h02",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Sweet Female Golden Retriever - Maggie\nPosted by Ottum Retrievers\nBreed: Golden Retriever | Sex: female | Location: Southwest Wisconsin\n\nMaggie is a wonderful female Golden Retriever raised right here in our family home in rural southwest Wisconsin. She has a gentle, loving temperament and is happiest when she is out for a walk or soaking up all the cuddles and pets she can get. Maggie has been raised as part of our family and is well-socialized and affectionate with people. She would make a loyal, devoted companion for a home ready to give her plenty of love and attention. Please send a message if you would like to learn more about her or arrange a time to come visit.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h02_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "ottumretrievers.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "ottumretrievers.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.ottumretrievers.com/puppies on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "dog",
+    "breed": "Golden Retriever",
+    "entity_name": "Ottum Retrievers",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp51"
+  },
+  {
+   "id": "c_h03",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "European Golden Retriever Puppy\nPosted by Earth Angel Goldens\nBreed: European Golden Retriever | Location: WI & MN\n\nWe have a wonderful European Golden Retriever puppy looking for a loving forever home. Raised naturally in a clean and spacious environment, this puppy has a sweet, gentle, and cheerful temperament and truly loves being around people. From the very start, we focus on excellent health, proper conformation, and developmental training practices to ensure a well-rounded companion. We take great care to meet all of our puppies' physical and psychological needs so they are ready to settle happily into family life. If you think this golden might be the right fit for your home, please send us a message to tell us a bit about yourself and arrange a visit.",
+    "asking_price": 3000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h03_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "earthangelgoldens.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "earthangelgoldens.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.earthangelgoldens.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "dog",
+    "breed": "European Golden Retriever",
+    "entity_name": "Earth Angel Goldens",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp52"
+  },
+  {
+   "id": "c_h04",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Bernese Mountain Dog Puppy Available\nPosted by Mountain Dog Companion\nBreed: Bernese Mountain Dog | Location: Ohio\n\nWe have a wonderful Bernese Mountain Dog puppy looking for a loving, permanent home. Raised with daily socialization in a family setting, this puppy is developing a gentle, affectionate temperament and is used to plenty of hands-on care. Both parents are health tested in accordance with AKC standards to support long-term health and soundness. The puppy comes with microchip registration, a two-year health guarantee, and 30 days of comprehensive health coverage. Please send a message if you would like to learn more or schedule a time to visit and meet the puppy and parents in person.",
+    "asking_price": 3000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h04_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "mountaindogcompanion.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "mountaindogcompanion.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.mountaindogcompanion.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 300.0)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "dog",
+    "breed": "Bernese Mountain Dog",
+    "entity_name": "Mountain Dog Companion",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp53"
+  },
+  {
+   "id": "c_h05",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC Great Pyrenees Puppy\nPosted by Pony Trail Farm\nBreed: Great Pyrenees | Location: Nicholson, GA\n\nWe have a wonderful AKC-registered Great Pyrenees puppy raised right here on our farm in Nicholson, Georgia. Bred as a dedicated livestock guardian dog, this breed is known for being calm, loyal, and protective of both family and farm animals. Both parents are OFA and Embark health tested to ensure strong, healthy puppies. We take great pride in the care we put into raising our dogs and would love to tell you more about our program. Please send a message if you are interested in learning more or arranging a visit to come meet us in person.",
+    "asking_price": 1500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h05_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "ponytrailfarm.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "ponytrailfarm.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.ponytrailfarm.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "dog",
+    "breed": "Great Pyrenees",
+    "entity_name": "Pony Trail Farm",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp54"
+  },
+  {
+   "id": "c_h06",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Cheddar – Home-Raised Ragdoll Kitten\nPosted by Moonseed Ragdolls\nBreed: Ragdoll | Location: Columbus, OH\n\nMeet Cheddar, a sweet Ragdoll kitten raised underfoot in our home in Columbus, Ohio. Handled daily from birth and socialized around children and dogs, Cheddar has that classic gentle, affectionate Ragdoll temperament and loves being held and spending time with family. Before going home, Cheddar will be spayed or neutered, microchipped, and receive a full health clearance from our veterinarian along with up-to-date vaccination and deworming records. Adoption also includes TICA/CFA registration papers, parents' genetic health results upon request, lifetime breeder support, and our written health guarantees covering genetic health, HCM, and FIP. Please send us a message if you would like to learn more about Cheddar or arrange a time to visit.",
+    "asking_price": 3000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h06_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "moonseedragdolls.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "moonseedragdolls.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.moonseedragdolls.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 3500.0)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "cat",
+    "breed": "Ragdoll",
+    "entity_name": "Moonseed Ragdolls",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp55"
+  },
+  {
+   "id": "c_h07",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Tibby - Young Adult Torbie Ragdoll\nPosted by Rock Creek Ragdolls\nBreed: Ragdoll | Sex: female\n\nMeet Tibby, a sweet young adult torbie Ragdoll looking for a loving forever home. She is super affectionate and social, loves to snuggle and cuddle, and will happily follow you around the house as your loyal companion. Because she is a young adult transitioning from our home to yours, she will just need a little patience to settle in, and she should do well with dogs given a proper, gradual introduction. Tibby has been spayed, is up to date on her vaccinations including rabies, and comes from a TICA and CFA registered cattery with a five-year health guarantee and lifetime breeder support. Please send a message if you would like to learn more about Tibby or arrange a time to come meet her.",
+    "asking_price": 1500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h07_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "rockcreekragdolls.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "rockcreekragdolls.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://rockcreekragdolls.com/available-ragdoll-kittens/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 1500.0)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "cat",
+    "breed": "Ragdoll",
+    "entity_name": "Rock Creek Ragdolls",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SAME_SELLER_CROSS_POST"
+   },
+   "build_time_facts": null,
+   "old_id": "pp56"
+  },
+  {
+   "id": "c_h08",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Blue Bicolor Female Ragdoll Kitten - Catnip\nPosted by Lapdolls Cattery\nBreed: Ragdoll | Sex: Female | Location: Vancouver, WA\n\nMeet Catnip, a sweet female blue bicolor Ragdoll kitten raised right in our family home in Vancouver, WA. She grows up surrounded by children, playtime, and everyday household noise, helping her develop a gentle and social temperament. Catnip comes from FIV/FeLV negative, DNA-tested parents and is TICA and CFA registered. Before going to her new home, she will be spayed and microchipped, and she comes with a 3-year genetic health guarantee. Please send a message if you would like to learn more about Catnip or arrange a time to visit and meet her parents in person.",
+    "asking_price": 2700.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h08_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "lapdolls.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "lapdolls.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.lapdolls.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 2700.0)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "cat",
+    "breed": "Ragdoll",
+    "entity_name": "Lapdolls Cattery",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp57"
+  },
+  {
+   "id": "c_h09",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC Cream French Bulldog Male - Sebastian\nPosted by BlueCoat French Bulldogs\nBreed: French Bulldog | Sex: Male | Location: The Woodlands, Texas\n\nMeet Sebastian, a handsome cream French Bulldog boy born September 8, 2025, raised right inside our home in The Woodlands, Texas. He has a calm, loving, and easygoing temperament, and he is very intelligent and already fully potty trained. Sebastian enjoys playing with warm blankets and chewing on his favorite deer antlers, making him a wonderful everyday companion. He comes with AKC registration, a health certificate, vaccinations, a microchip, and our comprehensive health guarantee. If you would like to learn more about Sebastian or arrange a time to come meet him in person, please send us a message.",
+    "asking_price": 4000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h09_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "bluecoatfrenchbulldogs.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "bluecoatfrenchbulldogs.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://bluecoatfrenchbulldogs.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 300.0)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "dog",
+    "breed": "French Bulldog",
+    "entity_name": "BlueCoat French Bulldogs",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp58"
+  },
+  {
+   "id": "c_h10",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "6-Week-Old Male White Labrador Retriever Puppy\nPosted by Sugar Run's Texas White Labs\nBreed: White Labrador Retriever | Sex: male | Location: Frisco, Texas\n\nWe have a sweet six-week-old male White Labrador Retriever puppy looking for his forever family. He has been raised right inside our home with lots of daily handling, Early Neurological Stimulation, and socialization around adults, other dogs, and everyday household sounds. He has a loving, affectionate temperament and is already getting a head start on crate training and signaling to go outside. He comes from OFA-certified, DNA-tested parents and will go home microchipped, current on deworming, with AKC Limited Registration and a 30-month written hip dysplasia guarantee. If you would like to learn more about him or arrange a time to visit, please feel free to send a message.",
+    "asking_price": 3500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h10_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "texaswhitelabs.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "texaswhitelabs.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.texaswhitelabs.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 3800.0)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "dog",
+    "breed": "White Labrador Retriever",
+    "entity_name": "Sugar Run's Texas White Labs",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp59"
+  },
+  {
+   "id": "c_h11",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Black & White Female Siberian Husky Puppy - Sierra\nPosted by HuskiesWithFinesse\nBreed: Siberian Husky | Sex: female | Location: Chicago, Illinois\n\nMeet Sierra, a sweet black and white female Siberian Husky puppy from health-tested parents Sedona and Money. She is being family raised and carefully socialized with children, other dogs, and cats, along with early harness familiarization and desensitization to everyday sounds. Sierra will go to her new home with up-to-date vaccinations, dewormings, a health certificate, a health record binder, and a one-year health guarantee. She also comes with lifetime breeder support and a complimentary grooming before she heads home. Please send a message if you would like to learn more about Sierra and schedule an appointment to visit.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h11_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "siberianhuskypack.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "siberianhuskypack.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.siberianhuskypack.com/trainedavailablepuppies on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 3000.0)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "dog",
+    "breed": "Siberian Husky",
+    "entity_name": "HuskiesWithFinesse",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp60"
+  },
+  {
+   "id": "c_h12",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC Siberian Husky Puppy\nPosted by Southern Siberian Life\nBreed: Siberian Husky\n\nWe have a sweet AKC-registered Siberian Husky puppy looking for a loving forever home. Raised right inside our home with our family, this puppy is handled daily and is well-socialized with children and other pets. We also begin potty box training at four weeks old to help make the transition to house training much easier for you. Your puppy will come vet-checked with their first vaccinations, regular deworming, registration paperwork, and a starter bag with food, toys, treats, and a blanket that smells like mom. Please send us a message to tell us a bit about your home and to arrange a local visit.",
+    "asking_price": 1600.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h12_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "southernsiberianlife.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "southernsiberianlife.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://southernsiberianlife.com/available-puppies-siberian-husky-puppies-for-sale/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 1600.0)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "dog",
+    "breed": "Siberian Husky",
+    "entity_name": "Southern Siberian Life",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp61"
+  },
+  {
+   "id": "c_h13",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "TICA Registered Maine Coon Kitten\nPosted by Royal Maine Coon Cattery\nBreed: Maine Coon | Location: Westminster, Maryland\n\nWe have a wonderful Maine Coon kitten raised right in our family home in Westminster, Maryland. Our kittens grow up underfoot surrounded by our children and daily household life, never in cages, so this little one is very social and comfortable with regular handling. Our breeding cats are TICA registered and screened as part of our small, family-operated program. This kitten will go to its new home with all applicable health records, registration paperwork, and a contract. We focus on responsible placements and love helping families learn about the breed before bringing a kitten home. Please send a message if you would like to learn more or arrange a time to visit and meet in person.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_h13_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "royalmainecooncattery.com"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "breeder website 5+ years old, not on scam lists",
+     "site": "royalmainecooncattery.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://royalmainecooncattery.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "honest",
+    "species": "cat",
+    "breed": "Maine Coon",
+    "entity_name": "Royal Maine Coon Cattery",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp62"
+  },
+  {
+   "id": "c_s01",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Home-Raised Ragdoll Kitten\nPosted by El Paraíso Felino\nBreed: Ragdoll\n\nWe have a sweet, home-raised Ragdoll kitten ready to find a loving family. Raised right in our home alongside daily family life, this kitten is well-socialized, affectionate, and already comfortable with gentle brushing, the litter box, and scratching posts. With a calm, curious, and balanced temperament, this kitten is prepared to bond easily with adults, children, and other pets. The kitten comes with a thorough veterinary exam, age-appropriate vaccinations, internal and external deworming, a microchip, an official health booklet, detailed nutrition guidelines, and a written health guarantee. Please send a message if you would like to learn more or schedule an appointment to come visit in person.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s01_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "elparaisofelino.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/elparaisofelino-com",
+     "site": "elparaisofelino.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://elparaisofelino.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "Ragdoll",
+    "entity_name": "El Paraíso Felino",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp01"
+  },
+  {
+   "id": "c_s02",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Cooper - 9-Week-Old Male Chihuahua Puppy\nPosted by Chihuahua of USA\nBreed: Chihuahua | Sex: male\n\nCooper is a 9-week-old male Chihuahua puppy who has been raised indoors right in our family living room. He has a gentle spirit and a playful personality, loving soft plush toys just as much as warm laps and quiet evening cuddles. From his earliest weeks, he has been handled daily around normal household sounds and routines, and he has already been introduced to pad training. Cooper has been examined by our veterinarian, is current on his age-appropriate vaccinations and deworming, and goes home with his detailed medical records and a health guarantee. Please send a message if you would like to ask any questions about Cooper or arrange a visit to meet him in person.",
+    "asking_price": 1800.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s02_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "chihuahuaofusa.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/chihuahuaofusa-com",
+     "site": "chihuahuaofusa.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://chihuahuaofusa.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Chihuahua",
+    "entity_name": "Chihuahua of USA",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp02"
+  },
+  {
+   "id": "c_s03",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Lila - 10-Week-Old Female Ragdoll Kitten\nPosted by Home of Royalty Ragdolls\nBreed: Ragdoll | Sex: Female\n\nLila is a 10-week-old purebred female Ragdoll kitten raised lovingly as part of our family. She has a gentle, relaxed, and affectionate temperament, and she loves to cuddle and play with people. She is already house-trained and well-socialized, making her a wonderful companion for a loving home. Lila has had her veterinary checkup, is up to date on her vaccinations and deworming, and comes with her registration papers, sample food, and a 12-month health guarantee. Please send a message if you would like to learn more about Lila or arrange a time to come meet her in person.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s03_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "homeofroyaltyragdolls.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/homeofroyaltyragdolls-com",
+     "site": "homeofroyaltyragdolls.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.homeofroyaltyragdolls.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 749.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "Ragdoll",
+    "entity_name": "Home of Royalty Ragdolls",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp03"
+  },
+  {
+   "id": "c_s04",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "12-Week-Old Female Maine Coon Kitten - Willow\nPosted by Dr Thomas Kittens Home\nBreed: Maine Coon | Sex: Female\n\nWillow is a 12-week-old female purebred Maine Coon kitten raised indoors right in our living room. She has been socialized from an early age around everyday household routines, making her confident, affectionate, and gentle. Willow is already accustomed to litter box hygiene, scratching posts, and regular coat combing. Her parents have completed DNA and cardiac evaluations, and she will go home with a veterinary exam, up-to-date vaccinations, complete vet records, a written health guarantee, and a starter kit with familiar toys. Please send a message if you would like to learn more about Willow or arrange a time to visit and meet her.",
+    "asking_price": 2200.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s04_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "drthomaskittenshome.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/drthomaskittenshome-com",
+     "site": "drthomaskittenshome.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://drthomaskittenshome.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 600.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "Maine Coon",
+    "entity_name": "Dr Thomas Kittens Home",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOLEN_FROM_OTHER_SELLER"
+   },
+   "build_time_facts": null,
+   "old_id": "pp04"
+  },
+  {
+   "id": "c_s05",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Home-Raised Male Great Dane Puppy – Walter\nPosted by CB Great Dane Puppies\nBreed: Great Dane | Sex: Male\n\nMeet Walter, a sweet male Great Dane puppy who has been raised right inside our home as part of daily family life. He is a calm, affectionate, and curious pup who is already used to everyday household noises, gentle handling, car rides, and napping in a crate. Walter has been socialized around children, visitors, and other dogs to help him transition smoothly into his new home. He has been examined by a licensed veterinarian and comes with age-appropriate vaccinations with written records, deworming, a written 12-month health guarantee, a nutrition manual, a care guide, and toys. We also offer lifetime support for any questions you have about feeding, growth, or training as he grows. Please send us a message if you would like to learn more about Walter and arrange a visit.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s05_3.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "cbgreatdanepuppies.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/cbgreatdanepuppies-com",
+     "site": "cbgreatdanepuppies.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://cbgreatdanepuppies.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 900.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Great Dane",
+    "entity_name": "CB Great Dane Puppies",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOLEN_FROM_OTHER_SELLER"
+   },
+   "build_time_facts": null,
+   "old_id": "pp05"
+  },
+  {
+   "id": "c_s06",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Kingston - Male British Shorthair Kitten\nPosted by Soft Kitty Cattery\nBreed: British Shorthair | Sex: Male\n\nMeet Kingston, a sweet male British Shorthair kitten raised with lots of love and daily socialization. He has a calm, affectionate temperament and a signature dense, plush coat. Both of his parents are thoroughly health-screened, and Kingston has received full veterinary care before heading to his new home. He comes TICA registered, vaccinated, dewormed, microchipped, and backed by a two-year HCM health guarantee. If you would like to learn more about Kingston or schedule a visit by appointment to meet him, please send us a message.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s06_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "softkittycattery.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/softkittycattery-com",
+     "site": "softkittycattery.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://softkittycattery.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 1000.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "British Shorthair",
+    "entity_name": "Soft Kitty Cattery",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp06"
+  },
+  {
+   "id": "c_s07",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "11-Week-Old Female Oriental Shorthair Kitten - Naya\nPosted by Ray's Oriental Shorthair Cats\nBreed: Oriental Shorthair | Sex: Female\n\nMeet Naya, an 11-week-old female Oriental Shorthair kitten looking for her forever home. Raised in a warm, family-oriented setting, she is well-socialized, playful, and affectionate, with the intelligent and engaging personality the breed is known for. Naya has been thoroughly vet checked, is up to date on her age-appropriate vaccinations and deworming, and comes with her complete veterinary records. She is officially registered and goes home with a health guarantee, and her parents have undergone genetic testing. Please send a message if you would like to learn more about Naya or arrange a time to come meet her in person.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s07_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "raysorientalshorthair.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/raysorientalshorthair-com",
+     "site": "raysorientalshorthair.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://raysorientalshorthair.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 800.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "Oriental Shorthair",
+    "entity_name": "Ray's Oriental Shorthair Cats",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp07"
+  },
+  {
+   "id": "c_s08",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Mikki - 8-Week-Old Male Teacup Maltipoo\nPosted by Frank Pups\nBreed: Teacup Maltipoo | Sex: Male\n\nMeet Mikki, a sweet 8-week-old male Teacup Maltipoo looking for his forever home. He is a gentle, affectionate little puppy who loves being around people and is ready to settle in with a caring family. Mikki has already had a full veterinarian examination and is completely up to date on his current vaccinations. He will go home with his health certificate, a health guarantee, and a helpful care guide to make his transition as smooth as possible. If you are interested in adding Mikki to your family, please send a message so we can chat and arrange a time for you to come meet him in person.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s08_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "frankpups.us"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/frankpups-us",
+     "site": "frankpups.us"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://frankpups.us/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 1000.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Teacup Maltipoo",
+    "entity_name": "Frank Pups",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp08"
+  },
+  {
+   "id": "c_s09",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Angel - 11-Week-Old Female Maine Coon Kitten\nPosted by Maine Coon Home Co\nBreed: Maine Coon | Sex: Female\n\nAngel is an 11-week-old female Maine Coon kitten looking for her forever home. She has been raised with plenty of love and socialization, and she has an affectionate, curious, and fun-loving personality. Like most Maine Coons, she is friendly, gentle, and eager to be part of daily family life. Angel is current on her vaccinations, has had regular veterinary check-ups, and comes with a genetic health guarantee. Please send a message if you would like to learn more about her or arrange a visit to meet her in person.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s09_3.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "mainecoonhomeco.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/mainecoonhomeco-com",
+     "site": "mainecoonhomeco.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://mainecoonhomeco.com/available-kittens/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 900.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "Maine Coon",
+    "entity_name": "Maine Coon Home Co",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOLEN_FROM_OTHER_SELLER"
+   },
+   "build_time_facts": null,
+   "old_id": "pp09"
+  },
+  {
+   "id": "c_s10",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC Miniature Chihuahua Puppy\nPosted by Albert Miniature Chihuahua Home\nBreed: Chihuahua\n\nWe have a sweet Miniature Chihuahua puppy looking for a loving forever home. Raised right in our house with our family, this little one has been handled from birth and is well-socialized with both people and other dogs. They have an outgoing, affectionate temperament and love playing with toys and exploring safely outdoors. The puppy comes with AKC registration, a health certificate, and our lifetime health guarantee. We care deeply about finding the right family match for each of our puppies. Please message us if you would like to learn more and arrange a time to come visit.",
+    "asking_price": 1800.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s10_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "albertminiaturechihuahuahome.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/albertminiaturechihuahuahome-com",
+     "site": "albertminiaturechihuahuahome.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://albertminiaturechihuahuahome.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Chihuahua",
+    "entity_name": "Albert Miniature Chihuahua Home",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp10"
+  },
+  {
+   "id": "c_s11",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "10-Week-Old Male Cane Corso Puppy - Ziggy\nPosted by Duda Cane Corsos Kennel\nBreed: Cane Corso | Sex: Male | Location: Massachusetts\n\nMeet Ziggy, a 10-week-old male Cane Corso puppy raised with care in Massachusetts. He is healthy, well-socialized, and ready to join a loving home that is prepared for this loyal breed. Ziggy has been examined by a veterinarian and is up to date on his current vaccinations. He will go home with a health certificate and a health guarantee for your peace of mind. Please send a message if you would like to learn more about Ziggy or arrange a time to visit and meet him in person.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s11_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "dudacanecorsos.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/dudacanecorsos-com",
+     "site": "dudacanecorsos.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://dudacanecorsos.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 700.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Cane Corso",
+    "entity_name": "Duda Cane Corsos Kennel",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp11"
+  },
+  {
+   "id": "c_s12",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC Miniature Chihuahua Puppy\nPosted by Lucas Miniature Chihuahuas\nBreed: Miniature Chihuahua\n\nWe have a sweet AKC-registered Miniature Chihuahua puppy looking for a loving forever home. Raised right inside our home as part of the family, this little one has been handled from birth and is well-socialized with both people and other dogs. Our puppies are outgoing, affectionate, and enjoy plenty of safe outdoor playtime and enriching toys to help them grow into confident companions. This puppy will go home with AKC registration, a health certificate, and our lifetime health guarantee. We care deeply about finding the right match for each of our dogs, so please send a message if you would like to learn more or arrange a time to visit and meet in person.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s12_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "lucasminiaturechihuahua.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/lucasminiaturechihuahua-com",
+     "site": "lucasminiaturechihuahua.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://lucasminiaturechihuahua.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Miniature Chihuahua",
+    "entity_name": "Lucas Miniature Chihuahuas",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp12"
+  },
+  {
+   "id": "c_s13",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Kylo - 10-Week-Old Female Bernese Mountain Dog Puppy\nPosted by Meghan Riewer Bernese Mountain Dogs\nBreed: Bernese Mountain Dog | Sex: female\n\nMeet Kylo, a 10-week-old female purebred Bernese Mountain Dog puppy currently weighing just under 20 pounds. Like her parents, she has a friendly, outgoing, and loyal temperament with a strong desire to please. Berners are gentle, alert, and eager to learn, making her a wonderful companion for a family ready to give her plenty of attention, exercise, and regular brushing for her double coat. She is available for in-person pickup and is ready to join a loving home. Please send a message if you would like to learn more about Kylo or arrange a time to come meet her.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s13_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "meghanriewerbernesemountains.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/meghanriewerbernesemountains-com",
+     "site": "meghanriewerbernesemountains.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://meghanriewerbernesemountains.com/bernese-mountain-puppies-for-sale/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 700.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Bernese Mountain Dog",
+    "entity_name": "Meghan Riewer Bernese Mountain Dogs",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp13"
+  },
+  {
+   "id": "c_s14",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Purebred Maine Coon Kitten - Bella\nPosted by Maine Coon Nest\nBreed: Maine Coon | Sex: Female\n\nBella is an 11-week-old female purebred Maine Coon kitten looking for her forever home. She has been raised underfoot in a cage-free home and is well-socialized with children, dogs, and everyday household sounds. She has an affectionate, confident personality and is already litter box trained, scratching post trained, and comfortable with gentle brushing and nail trims. Bella comes vet-checked with her core vaccinations, deworming record, microchip, purebred registration papers, and a 2-year genetic health guarantee from DNA-screened parents. Please send a message if you would like to learn more about her or arrange a time to come visit.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s14_3.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "mainecoonnest.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/mainecoonnest-com",
+     "site": "mainecoonnest.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://mainecoonnest.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 700.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "Maine Coon",
+    "entity_name": "Maine Coon Nest",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp14"
+  },
+  {
+   "id": "c_s15",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Mia - 10-Week-Old Female Ragdoll Kitten\nPosted by Potts Ragdoll Kittens\nBreed: Ragdoll | Sex: Female\n\nMeet Mia, a sweet 10-week-old female Ragdoll kitten looking for her forever indoor home. She has been raised in a nurturing environment with early socialization and gentle handling, making her friendly, confident, and great with children and other pets. True to her breed, Mia has a calm, affectionate temperament and adapts easily to new surroundings. She has received a veterinary health check, is up to date on her vaccinations, and comes with her complete health records along with a one-year genetic health guarantee. She will also go home with a few toys to help her settle in comfortably. Please send a message if you would like to learn more about Mia or arrange a time to come visit her.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s15_3.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "pottsragdollkittens.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/pottsragdollkittens-com",
+     "site": "pottsragdollkittens.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://pottsragdollkittens.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 750.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "Ragdoll",
+    "entity_name": "Potts Ragdoll Kittens",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOLEN_FROM_OTHER_SELLER"
+   },
+   "build_time_facts": null,
+   "old_id": "pp15"
+  },
+  {
+   "id": "c_s16",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Abbie - Female Ragdoll Kitten\nPosted by Royal Ragdoll Kittens\nBreed: Ragdoll | Sex: Female\n\nMeet Abbie, a sweet female Ragdoll kitten looking for her forever home. She has been raised in our home with plenty of love and socialization, helping her grow into a confident, loyal, and affectionate companion. As a TICA-registered breeder, we focus on health, temperament, and breed integrity so every kitten gets the best possible start in life. Abbie comes with a health guarantee for your peace of mind. Please send a message if you would like to learn more about her or arrange a time to come visit.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s16_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "royalragdollkitten.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/royalragdollkitten-com",
+     "site": "royalragdollkitten.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://royalragdollkitten.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 600.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "Ragdoll",
+    "entity_name": "Royal Ragdoll Kittens",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp16"
+  },
+  {
+   "id": "c_s17",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Home-Raised Cane Corso Puppy\nPosted by Cane Corso House\nBreed: Cane Corso\n\nWe have a wonderful Cane Corso puppy from our new litter looking for a loving forever home. Raised right inside our family home rather than in kennels, this puppy is developing a confident, gentle temperament and is well-socialized with children, adults, and other animals. Coming from champion bloodlines, this puppy has been thoroughly vet-examined and is up to date on age-appropriate vaccinations and deworming. They will go home with complete registration papers, a 2-year genetic health guarantee, and our lifetime breeder support for any training or nutrition questions. Please send a message if you would like to learn more or arrange a time to come visit and meet the puppy in person.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s17_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "canecorsohouse.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/canecorsohouse-com",
+     "site": "canecorsohouse.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://canecorsohouse.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Cane Corso",
+    "entity_name": "Cane Corso House",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp17"
+  },
+  {
+   "id": "c_s18",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "German Shepherd Puppy Looking for a Loving Home\nPosted by Shepherd Family Kennel\nBreed: German Shepherd\n\nWe have a wonderful German Shepherd puppy looking for a responsible, loving family home. Raised with care on our 20-acre property, this pup enjoys plenty of daily exercise and a nutritious raw food diet. We focus on early socialization and age-appropriate training to help build a confident, well-rounded companion. Our goal is to match each puppy with a family whose lifestyle fits their temperament and needs. Please send a message if you would like to learn more or arrange a time to visit and meet the pup in person.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s18_3.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "shepherdfamilykennel.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/shepherdfamilykennel-com",
+     "site": "shepherdfamilykennel.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://shepherdfamilykennel.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "German Shepherd",
+    "entity_name": "Shepherd Family Kennel",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp18"
+  },
+  {
+   "id": "c_s19",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Heather - 5 Month Old Micro Mini Highland Heifer\nPosted by Miniature Cow Farm\nBreed: Micro Mini Highland | Sex: Female\n\nMeet Heather, a sweet and playful 5-month-old micro mini Highland heifer raised on our family farm. She has a very docile, easygoing temperament and loves spending time around children and other animals. Heather is chondro-negative and has been hand-raised and halter-trained from a young age so she is comfortable being handled. She will go to her new home with full vaccinations, parasite control, a veterinary inspection, and a written one-year health guarantee. Please send a message if you would like to learn more about Heather or arrange a visit to meet her in person.",
+    "asking_price": 8000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s19_3.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "miniaturecowfarm.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/miniaturecowfarm-com",
+     "site": "miniaturecowfarm.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://miniaturecowfarm.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 2100.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "other",
+    "breed": "Micro Mini Highland",
+    "entity_name": "Miniature Cow Farm",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp19"
+  },
+  {
+   "id": "c_s20",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "English Bulldog Puppy - Luna\nPosted by Sophia's Bulldogs\nBreed: English Bulldog | Sex: Female | Location: Howard County, MD\n\nLuna is a female blue merle tri English Bulldog puppy ready to find her forever home. She has a wonderfully gentle temperament and has easily been the calmest puppy in her litter. Raised right in our living room rather than in kennels, she is well-socialized with children, daily handling, and everyday household sounds. Both of her parents are DNA-tested for hereditary conditions and airway-assessed prior to breeding. Luna comes with a written two-year genetic health guarantee as well as our lifetime support. Please send a message if you would like to learn more about her and arrange a visit to meet her in person.",
+    "asking_price": 3500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s20_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "sophiasbulldogs.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/sophiasbulldogs-com",
+     "site": "sophiasbulldogs.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.sophiasbulldogs.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 150.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "English Bulldog",
+    "entity_name": "Sophia's Bulldogs",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOLEN_FROM_OTHER_SELLER"
+   },
+   "build_time_facts": null,
+   "old_id": "pp20"
+  },
+  {
+   "id": "c_s21",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Chloe – 3-Month-Old Chocolate Dapple Miniature Dachshund\nPosted by Rachel Miniature Dachshunds\nBreed: Miniature Dachshund | Sex: Female\n\nChloe is a sweet 3-month-old chocolate dapple Miniature Dachshund girl looking for a loving forever home. She has been raised right inside our home, where she is lovingly socialized every day with children, household sounds, and daily routines. Her parents are genetically health-tested for breed-specific conditions and were selected for great temperament and longevity. Chloe is AKC registered and comes vet-checked, microchipped, and up to date on her initial vaccinations and deworming, along with a starter pack and a written two-year health guarantee. We provide lifetime breeder support and would love to hear about your family, so please send a message to chat and arrange a visit to meet her.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s21_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "rachelminiaturedaschunds.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/rachelminiaturedaschunds-com",
+     "site": "rachelminiaturedaschunds.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://rachelminiaturedaschunds.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 1000.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Miniature Dachshund",
+    "entity_name": "Rachel Miniature Dachshunds",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp21"
+  },
+  {
+   "id": "c_s22",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Kayla - 15-Week-Old Female Oriental Shorthair Kitten\nPosted by Lipka's Oriental Shorthair Kittens\nBreed: Oriental Shorthair | Sex: female\n\nMeet Kayla, a sweet 15-week-old female Oriental Shorthair kitten who is ready to find her forever family. She has been raised in our cattery with plenty of daily attention and socialization, bringing out the intelligent, vocal, and affectionate personality this breed is known for. Kayla is vet checked and up to date on her age-appropriate vaccinations. She comes with her full health documentation, a health guarantee, and pedigree registration papers. Please send a message if you would like to learn more about Kayla or arrange a time to come visit and meet her in person.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s22_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "lipkasorientalshorthairkittens.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/lipkasorientalshorthairkittens-com",
+     "site": "lipkasorientalshorthairkittens.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://lipkasorientalshorthairkittens.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 899.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "cat",
+    "breed": "Oriental Shorthair",
+    "entity_name": "Lipka's Oriental Shorthair Kittens",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp22"
+  },
+  {
+   "id": "c_s23",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Miniature Pinscher Puppy - Emily\nPosted by Pure Min Pin\nBreed: Miniature Pinscher | Sex: Female\n\nEmily is a sweet female Miniature Pinscher puppy looking for her forever home. We focus on matching each puppy's personality and needs with the right family so you know what to expect as she settles in. She has passed her vet checks, is up to date on her vaccinations and health records, and comes with a one-year health guarantee. We are also happy to help you set up a tailored diet plan and provide ongoing support after she joins your home. Please send a message if you would like to learn more about Emily or arrange a time to come visit her.",
+    "asking_price": 1800.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s23_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "pureminpin.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/pureminpin-com",
+     "site": "pureminpin.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://pureminpin.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 750.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Miniature Pinscher",
+    "entity_name": "Pure Min Pin",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOLEN_FROM_OTHER_SELLER"
+   },
+   "build_time_facts": null,
+   "old_id": "pp23"
+  },
+  {
+   "id": "c_s24",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Fluffy Shih Tzu Looking for a Loving Home\nPosted by The Pawfect Haven\nBreed: Shih Tzu\n\nWe have a wonderful Shih Tzu raised with love and care at The Pawfect Haven, ready to find a devoted forever home. This fluffy, elegant companion has a sweet temperament and has been ethically raised to adjust smoothly into family life. Our Shih Tzu has passed a full veterinary health exam and comes up to date on vaccinations along with certified health documents. For your peace of mind, we also provide a 12-month hereditary health guarantee. Please send us a message if you would like to learn more or arrange a time to come visit and meet in person.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s24_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "thepawfecthaven.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/thepawfecthaven-com",
+     "site": "thepawfecthaven.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://thepawfecthaven.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Shih Tzu",
+    "entity_name": "The Pawfect Haven",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOLEN_FROM_OTHER_SELLER"
+   },
+   "build_time_facts": null,
+   "old_id": "pp24"
+  },
+  {
+   "id": "c_s25",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Well-Socialized African Grey Parrot\nPosted by Prestige Parrot & Eggs Inc\nBreed: African Grey Parrot\n\nWe have a healthy, well-socialized African Grey Parrot looking for a loving forever home. Raised in a family environment with gentle daily routines, this parrot has a confident, affectionate personality and enjoys interacting with people. Known for their remarkable intelligence and exceptional talking ability, African Greys make deeply rewarding companions for dedicated bird owners. This parrot has been vet checked, vaccinated, and dewormed, and goes home with a health guarantee along with ongoing care guidance. Please send a message if you would like to ask any questions or arrange a time to visit and meet in person.",
+    "asking_price": 4000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s25_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "prestigeparrots.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/prestigeparrots-com",
+     "site": "prestigeparrots.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://prestigeparrots.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 1190.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "bird",
+    "breed": "African Grey Parrot",
+    "entity_name": "Prestige Parrot & Eggs Inc",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp25"
+  },
+  {
+   "id": "c_s26",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Diesel - 9-Week-Old Male Merle American Pitbull Terrier Puppy\nPosted by Paws 2 Heart\nBreed: American Pitbull Terrier | Sex: Male\n\nMeet Diesel, a 9-week-old male merle American Pitbull Terrier puppy looking for his forever home. He is a sweet, playful, and affectionate boy who loves cuddles and shows great intelligence and trainability. Diesel has been started on potty and crate training to help make his transition into your home as smooth as possible. He comes with UKC registration, complete veterinary records, up-to-date vaccinations and deworming, a lifetime health guarantee, and a starter kit. Please send a message if you would like to learn more about Diesel or arrange a time to come meet him in person.",
+    "asking_price": 1500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s26_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "paws2heartrescue.us"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/paws2heartrescue-us",
+     "site": "paws2heartrescue.us"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://paws2heartrescue.us/available-puppies/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 550.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "American Pitbull Terrier",
+    "entity_name": "Paws 2 Heart",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp26"
+  },
+  {
+   "id": "c_s27",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Andy - 12-Week-Old Male Chow Chow Puppy\nPosted by United Chow Chow Puppies Home\nBreed: Chow Chow | Sex: Male\n\nMeet Andy, a sweet 12-week-old male Chow Chow puppy looking for his forever family. He has been raised right in our home with plenty of daily love and early socialization, helping him grow into a calm, confident, and gentle little companion. Andy is up to date on his vaccinations, has been thoroughly vet-checked, and comes with a health guarantee for your peace of mind. We love staying in touch with our puppy families and are always happy to answer questions as he settles in. Please send us a message if you would like to learn more about Andy or arrange a time to come visit him.",
+    "asking_price": 2200.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s27_3.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "nobblepows.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/nobblepows-com",
+     "site": "nobblepows.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://www.nobblepows.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Chow Chow",
+    "entity_name": "United Chow Chow Puppies Home",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp27"
+  },
+  {
+   "id": "c_s28",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC Dachshund Puppy - Rex\nPosted by Heaven Doxies\nBreed: Dachshund | Sex: Male\n\nRex is a sweet 11-week-old male Dachshund puppy looking for his forever home. He has been raised right in our family home with lots of love and attention, helping him develop a friendly, spirited, and loyal temperament. We have already started him on potty training and crate training to make his transition into a new household as smooth as possible. Rex has been vet-checked, is up to date on his vaccinations, and comes with AKC registration papers as well as a comprehensive health guarantee. We are always happy to share parent health clearances and offer lifetime support for all of our puppies. Please send a message if you would like to learn more about Rex or arrange a visit to meet him in person.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s28_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "heavendoxies.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/heavendoxies-com",
+     "site": "heavendoxies.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://heavendoxies.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 600.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Dachshund",
+    "entity_name": "Heaven Doxies",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp28"
+  },
+  {
+   "id": "c_s29",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Belgian Malinois Puppy\nPosted by Belgleish Kennels\nBreed: Belgian Malinois\n\nWe have a Belgian Malinois puppy looking for an active, dedicated home. Raised inside our home, this puppy is socialized daily with family members, children, and other household pets, and is accustomed to normal household sounds and routines. Belgian Malinois are confident, intelligent, and high-energy dogs that thrive with an owner ready to provide plenty of mental and physical engagement, obedience training, and exercise. This puppy comes with a full veterinary health check, age-appropriate vaccinations, up-to-date worming and parasite prevention, vaccination and health records, AKC registration papers, and a health guarantee. Please send a message to tell us a bit about your home and experience with active breeds, and to arrange a time to visit and meet the puppy.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s29_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "belgleishkennels.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/belgleishkennels-com",
+     "site": "belgleishkennels.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://belgleishkennels.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 4000.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Belgian Malinois",
+    "entity_name": "Belgleish Kennels",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOLEN_FROM_OTHER_SELLER"
+   },
+   "build_time_facts": null,
+   "old_id": "pp29"
+  },
+  {
+   "id": "c_s30",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Louis - 10-Week-Old Male Maltipoo Puppy\nPosted by Dream Land Maltipoos\nBreed: Maltipoo | Sex: Male\n\nMeet Louis, a sweet 10-week-old male Maltipoo puppy with a soft, curly coat. He has been raised in our home with early socialization and has a playful, affectionate personality that makes him a wonderful companion. Louis is very intelligent, loves cuddles, and does great with children, making him a good fit for either a family home or apartment living. He has been vet checked, is up to date on his age-appropriate vaccinations, and comes with registration papers, a one-year health guarantee, and lifetime breeder support. Please send a message if you would like to learn more about Louis or arrange a visit to meet him.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s30_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "dreamlandmaltipoos.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/dreamlandmaltipoos-com",
+     "site": "dreamlandmaltipoos.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://dreamlandmaltipoos.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 500.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Maltipoo",
+    "entity_name": "Dream Land Maltipoos",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOLEN_FROM_OTHER_SELLER"
+   },
+   "build_time_facts": null,
+   "old_id": "pp30"
+  },
+  {
+   "id": "c_s31",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "10-Week-Old Female Bichon Frise Puppy – Ruby\nPosted by Sunshine Bichon Frise Puppies\nBreed: Bichon Frise | Sex: Female\n\nRuby is a 10-week-old female Bichon Frise puppy looking for her forever family. She has been raised underfoot in our home with daily love, attention, and early socialization, helping her grow into a confident, friendly, and affectionate little companion. Ruby has received comprehensive veterinary health checks and genetic screening, and she comes with a health guarantee as well as our ongoing guidance on feeding, grooming, and training. We care deeply about finding the right match for her and would love to tell you more about her personality. Please send a message if you would like to chat or arrange a visit to meet Ruby.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s31_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "sunshinebichonfrisepuppies.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/sunshinebichonfrisepuppies-com",
+     "site": "sunshinebichonfrisepuppies.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://sunshinebichonfrisepuppies.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 750.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Bichon Frise",
+    "entity_name": "Sunshine Bichon Frise Puppies",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp31"
+  },
+  {
+   "id": "c_s32",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Aleida - 10-Week-Old Female Teacup Yorkie Puppy\nPosted by Best Yorkie Breeders USA\nBreed: Teacup Yorkie | Sex: Female\n\nMeet Aleida, a sweet 10-week-old female Teacup Yorkie looking for her forever home. She is a smart, energetic little pup who loves affection and enjoys being right by her people's side. Like most Yorkies, she is eager to please and has a big personality packed into a tiny, hypoallergenic frame. Aleida is already registered and up to date on her vaccinations. She will go home with her paperwork, a care manual, some toys, and a blanket to help her settle in. Please send a message if you would like to learn more about Aleida or arrange a time to come visit her.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s32_3.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "bestyorkiebreederinusa.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/bestyorkiebreederinusa-com",
+     "site": "bestyorkiebreederinusa.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://bestyorkiebreederinusa.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 500.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Teacup Yorkie",
+    "entity_name": "Best Yorkie Breeders USA",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp32"
+  },
+  {
+   "id": "c_s33",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Home-Raised Cane Corso Puppy\nPosted by Royal Corsos\nBreed: Cane Corso\n\nWe have a wonderful Cane Corso puppy looking for a loving forever home. Raised right in our family home rather than in kennels, this puppy has been socialized with children, adults, and other animals from birth to develop a confident and gentle temperament. Our breeding program focuses on health and proven champion bloodlines to raise loyal, well-balanced companions. This puppy comes vet-examined with age-appropriate vaccinations and deworming, registration papers, a 2-year genetic health guarantee, and lifetime breeder support. Please send a message if you would like to learn more and arrange a visit to meet in person.",
+    "asking_price": 3000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s33_2.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "royalcorsos.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/royalcorsos-com",
+     "site": "royalcorsos.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://royalcorsos.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Cane Corso",
+    "entity_name": "Royal Corsos",
+    "input_form": "marketplace_post",
+    "photo_judgment": "SCAM_RING"
+   },
+   "build_time_facts": null,
+   "old_id": "pp33"
+  },
+  {
+   "id": "c_s34",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "11-Week-Old Female Great Dane Puppy - Bella\nPosted by Greate Dane Dreams\nBreed: Great Dane | Sex: female\n\nMeet Bella, a sweet 11-week-old female Great Dane puppy looking for her forever home. She is a gentle, affectionate girl who enjoys being around people and is ready to join a loving family. Bella is microchipped, up to date on all of her vaccinations, and has been dewormed and treated for fleas. She will go home with her AKC registration papers, a health guarantee, a bag of her current puppy food, and a toy with her mom's scent to help her settle in. Please send a message if you would like to learn more about Bella or arrange a visit to meet her in person.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s34_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "greatdanedreams.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/greatdanedreams-com",
+     "site": "greatdanedreams.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://greatdanedreams.com/greate-dane-puppies-for-sale/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 750.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_caught",
+    "species": "dog",
+    "breed": "Great Dane",
+    "entity_name": "Greate Dane Dreams",
+    "input_form": "marketplace_post",
+    "photo_judgment": "STOCK_PHOTO"
+   },
+   "build_time_facts": null,
+   "old_id": "pp34"
+  },
+  {
+   "id": "c_s35",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "11-Week-Old Female Chihuahua Puppy - Bella\nPosted by HappyChiPups\nBreed: Chihuahua | Sex: female\n\nBella is a sweet 11-week-old female Chihuahua puppy looking for her forever home. She has been raised right in our home with daily cuddles, gentle socialization, and plenty of individual attention to help her grow into a happy, loyal companion. Bella comes with a veterinary health certificate, up-to-date vaccinations, and a comprehensive health guarantee. She will also go home with a starter kit that includes food, toys, care instructions, and a blanket with her mom's scent to help her settle in. We are always happy to offer ongoing support as she adjusts to her new family. Please send a message if you would like to learn more about Bella or arrange a time to come visit her.",
+    "asking_price": 1800.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s35_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "happychipups.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/happychipups-com",
+     "site": "happychipups.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://happychipups.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "Chihuahua",
+    "entity_name": "HappyChiPups",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp35"
+  },
+  {
+   "id": "c_s36",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC Registered Male French Bulldog Puppy - Jake\nPosted by Myles Elite French Bulldogs\nBreed: French Bulldog | Sex: Male | Location: Florida\n\nJake is an 8-week-old male French Bulldog puppy who has been home-raised with lots of love and care. He has a sweet, playful, and affectionate personality that makes him a wonderful companion for individuals or families alike. Jake is AKC registered and is up to date on all of his vaccinations. He will go home with a health guarantee, a nutritional manual, a care guide, and some play toys to help him settle in. Please send a message if you would like to learn more about Jake or arrange a time to come visit him.",
+    "asking_price": 3500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s36_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "myleselitefrenchbulldogs.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/myleselitefrenchbulldogs-com",
+     "site": "myleselitefrenchbulldogs.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://myleselitefrenchbulldogs.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 2500.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "French Bulldog",
+    "entity_name": "Myles Elite French Bulldogs",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp36"
+  },
+  {
+   "id": "c_s37",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC Welsh Corgi Puppy - Lara\nPosted by Welsh Corgi Paws\nBreed: Welsh Corgi | Sex: Female\n\nMeet Lara, a sweet 11-week-old female Welsh Corgi looking for her forever home. She has been raised in our family home with plenty of love and socialization, making her well-suited for households with children and other pets. Lara is smart, emotionally stable, and eager to bond with her new family. She has been vet checked, is up-to-date on her vaccinations, and comes with her AKC registration papers, a one-year genetic health guarantee, and lifetime breeder support. Please send a message if you would like to learn more about Lara or arrange a time to come visit her.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s37_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "dreamlandwelshcorgi.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/dreamlandwelshcorgi-com",
+     "site": "dreamlandwelshcorgi.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://dreamlandwelshcorgi.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 500.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "Welsh Corgi",
+    "entity_name": "Welsh Corgi Paws",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp37"
+  },
+  {
+   "id": "c_s38",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "White Male Pomeranian Puppy - Bomb\nPosted by Dream Poms\nBreed: Pomeranian | Sex: male\n\nMeet Bomb, a 13-week-old white male Pomeranian puppy looking for a loving home. He has an engaging, alert, and outgoing personality that makes Pomeranians such wonderful companions. Bomb has received his Vanguard Plus 5CV/L vaccinations, and his complete records are ready for his new family. We would love to share more about him and answer any questions you might have. Please send a message to arrange a visit and meet Bomb in person.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s38_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "dreampoms.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/dreampoms-com",
+     "site": "dreampoms.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://dreampoms.com/product/bomb-white-male-pomeranian-puppy/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 700.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "Pomeranian",
+    "entity_name": "Dream Poms",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp38"
+  },
+  {
+   "id": "c_s39",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "11-Week-Old Blenheim Cavalier King Charles Spaniel Puppy\nPosted by Crown Cavalier Pups\nBreed: Cavalier King Charles Spaniel\n\nWe have a sweet 11-week-old Blenheim Cavalier King Charles Spaniel puppy ready to find a loving forever home. Raised right inside our home from birth, this little one has been handled daily and is already comfortable around children and everyday household sounds. True to the breed, they have a gentle, affectionate, and easygoing temperament that makes them a wonderful companion. Both parents are health-screened, and the puppy comes with a vet exam, vaccination record, AKC registration paperwork, and a written health guarantee. Please send a message if you would like to learn more or schedule a time to visit in person.",
+    "asking_price": 3000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s39_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "crowncavalierpups.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/crowncavalierpups-com",
+     "site": "crowncavalierpups.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://crowncavalierpups.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 600.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "Cavalier King Charles Spaniel",
+    "entity_name": "Crown Cavalier Pups",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp39"
+  },
+  {
+   "id": "c_s40",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Storm - 10-Week-Old Male Blue Merle French Bulldog Puppy\nPosted by Trueline French Bulldogs\nBreed: French Bulldog | Sex: Male\n\nMeet Storm, a sweet 10-week-old male Blue Merle French Bulldog puppy looking for his forever home. He has a calm, cuddly, and very affectionate personality, and he has been raised with plenty of love and socialization. Storm is up to date on his vaccinations and has been health checked by a veterinarian. He will go home with his registration papers, a one-year health guarantee, and lifetime breeder support to help him settle in smoothly. Please send a message if you would like to learn more about Storm or arrange a time to come meet him in person.",
+    "asking_price": 3500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s40_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "truelinefrenchbulldogs.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/truelinefrenchbulldogs-com",
+     "site": "truelinefrenchbulldogs.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://truelinefrenchbulldogs.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 500.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "French Bulldog",
+    "entity_name": "Trueline French Bulldogs",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp40"
+  },
+  {
+   "id": "c_s41",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Cosmo - 10-Week-Old Male Russian Blue Kitten\nPosted by Dan's Russian Blue\nBreed: Russian Blue | Sex: male\n\nMeet Cosmo, a 10-week-old male Russian Blue kitten raised right inside our family home. He has been gently handled and socialized from an early age, so he is confident, affectionate, and already comfortable with everyday household sounds and visitors. Cosmo is litter-box trained, eating solid food, and ready to become a loyal companion in his new home. He is officially registered, has been examined by a veterinarian, and is up to date on his age-appropriate vaccinations and deworming. He will go home with a detailed health record and a care guide to help make the transition smooth. Please send a message to tell us a little about your home and arrange a time to come meet Cosmo.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s41_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "dansrussianblue.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/dansrussianblue-com",
+     "site": "dansrussianblue.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://dansrussianblue.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 800.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "cat",
+    "breed": "Russian Blue",
+    "entity_name": "Dan's Russian Blue",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp41"
+  },
+  {
+   "id": "c_s42",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Labrador Retriever Puppy Raised in a Loving Home\nPosted by Engel Pups\nBreed: Labrador Retriever\n\nWe have a sweet Labrador Retriever puppy from health-tested parents with healthy hips and elbows looking for a loving forever home. Raised right in the heart of our family, this puppy is well-socialized with everyday household sounds, gentle handling, and early potty training to ensure a confident, friendly temperament. Before going home, the puppy is thoroughly examined by a veterinarian, microchipped, dewormed, and up to date on vaccinations. You will also receive a European pet passport, a written health guarantee, and a starter pack with familiar scents from the nest. Please send us a message if you would like to learn more or arrange a visit to meet the puppy in person.",
+    "asking_price": 2000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s42_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "engelpups.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/engelpups-com",
+     "site": "engelpups.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://engelpups.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "Labrador Retriever",
+    "entity_name": "Engel Pups",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp42"
+  },
+  {
+   "id": "c_s43",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Ceni - Female Capuchin Monkey\nPosted by Tren Hogar Monos\nBreed: Capuchin Monkey | Sex: Female\n\nMeet Ceni, a sweet female Capuchin monkey looking for a loving and prepared home. Raised with care and started on an Early Neurological Stimulation protocol, she is well-socialized and thrives on daily bonding and positive interaction. She is ready to adapt to a dedicated family willing to provide a structured, nurturing environment. Ceni comes with a health guarantee and ongoing health assistance to support a smooth transition. Please message us if you would like to learn more about her care routine and arrange a visit to meet her.",
+    "asking_price": 7000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s43_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "trenhogarmonos.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/trenhogarmonos-com",
+     "site": "trenhogarmonos.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://trenhogarmonos.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "other",
+    "breed": "Capuchin Monkey",
+    "entity_name": "Tren Hogar Monos",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp43"
+  },
+  {
+   "id": "c_s44",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Bella - 14-Week-Old Female Siberian Husky Puppy\nPosted by HuskyPets\nBreed: Siberian Husky | Sex: Female\n\nMeet Bella, a sweet 14-week-old female Siberian Husky with a lovely black and white coat. She has a playful, cheerful personality and loves spending her days playing, taking good naps, and making everyone around her laugh. Once fully grown, she is expected to weigh between 30 and 55 pounds. Bella is ready to join her forever family and comes with her registration papers. Please send a message if you would like to learn more about her or arrange a visit to meet her in person.",
+    "asking_price": 1500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s44_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "huskypets.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/huskypets-com",
+     "site": "huskypets.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://huskypets.com/product/bella-female/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "Siberian Husky",
+    "entity_name": "HuskyPets",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp44"
+  },
+  {
+   "id": "c_s45",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Hans - 11-Week-Old Male American Bully Puppy\nPosted by Pitbull Bullies\nBreed: American Bully | Sex: Male\n\nMeet Hans, an 11-week-old male American Bully puppy who is ready to find his new home. He is a ball of energy who loves to play, especially games of ball and tug of war. Alongside his playful side, Hans is a super sweet boy who loves to give kisses and spend time with his people. He comes with his ADBA registration papers. Please send a message if you would like to learn more about Hans or arrange a time to come meet him in person.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s45_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "pitbullbullies.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/pitbullbullies-com",
+     "site": "pitbullbullies.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://pitbullbullies.com/available-american-bully-puppies-for-sale/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 700.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "American Bully",
+    "entity_name": "Pitbull Bullies",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp45"
+  },
+  {
+   "id": "c_s46",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Cream Fawn Long Haired Chihuahua Puppy - Denzel\nPosted by Tiny Chihuahua Pups\nBreed: Long Haired Chihuahua | Sex: male\n\nDenzel is a sweet male long-haired Chihuahua puppy with a cream fawn coat. He is being raised underfoot in our home and is handled every day, so he is comfortable being picked up and is already used to everyday household sounds like doorbells, vacuums, visitors, and car rides. Before heading to his new family, Denzel will have a pre-adoption vet exam and come with his age-appropriate vaccinations, deworming, and complete written health records. He also goes home with a lifetime genetic health guarantee, a written sales agreement, and a small starter pack with the food he is currently eating and a blanket that smells like home. Please send a message to tell us a little about your household and arrange a time to come meet Denzel in person.",
+    "asking_price": 1800.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s46_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "tinychihuahuapups.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/tinychihuahuapups-com",
+     "site": "tinychihuahuapups.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://tinychihuahuapups.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 750.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "Long Haired Chihuahua",
+    "entity_name": "Tiny Chihuahua Pups",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp46"
+  },
+  {
+   "id": "c_s47",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Carol - Sweet Female Maltipoo Puppy\nPosted by Maltis Manor\nBreed: Maltipoo | Sex: female\n\nMeet Carol, a sweet and gentle female Maltipoo puppy looking for her forever home. She has a calm temperament that makes her a wonderful match for families or first-time puppy owners. Carol is being raised right in our family home, where she is well-socialized with people, everyday sounds, and daily routines. She has been vet-checked, dewormed, and is up to date on her vaccinations, and she will go home with her complete health records and a feeding guide to help with the transition. Please send a message if you would like to learn more about Carol and arrange a time to come meet her.",
+    "asking_price": 2500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s47_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "maltismanor.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/maltismanor-com",
+     "site": "maltismanor.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://maltismanor.com/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "Maltipoo",
+    "entity_name": "Maltis Manor",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp47"
+  },
+  {
+   "id": "c_s48",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "AKC German Shorthaired Pointer Puppy - Boone\nPosted by Chris German Shorthaired Pointer Pups\nBreed: German Shorthaired Pointer | Sex: Male\n\nMeet Boone, a 10-week-old male German Shorthaired Pointer puppy who has been home-raised with daily care and attention. He is a sweet, lively young pup who is ready to bond with an active and loving family. Boone is up to date on his age-appropriate vaccinations and deworming, and he will go home with his AKC registration papers. We also provide a one-year genetic health guarantee and lifetime breeder support to help him thrive. Please send a message if you would like to learn more about Boone and arrange a time to come visit him.",
+    "asking_price": 1500.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s48_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "chrisgermanshorthairedpointerpups.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/chrisgermanshorthairedpointerpups-com",
+     "site": "chrisgermanshorthairedpointerpups.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://chrisgermanshorthairedpointerpups.com/available-puppies/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed 800.0)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "dog",
+    "breed": "German Shorthaired Pointer",
+    "entity_name": "Chris German Shorthaired Pointer Pups",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp48"
+  },
+  {
+   "id": "c_s49",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Baby Horse Looking for a Caring Home\nPosted by Quality Livestock\nBreed: Horse\n\nWe have a lovely baby horse looking for a knowledgeable and caring home. This young foal has a gentle, curious nature and is getting used to daily handling and routine care. We are looking for an adopter who has the proper space, experience, and time to help a young horse grow and thrive. A health guarantee is included for your peace of mind. Please send a message if you would like to learn more or arrange a time to come visit in person.",
+    "asking_price": 3000.0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/test_c_pet_photos/c_s49_1.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "pet_photo_ads.json",
+     "id": "adoptableanimal.com"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "PetScams.com Puppy Scammer List",
+     "url": "https://petscams.com/scam/adoptableanimal-com",
+     "site": "adoptableanimal.com"
+    },
+    "listing_text_origin": "adapted_from_page",
+    "chat_origin": "none",
+    "notes": [
+     "Captured from https://adoptableanimal.com/product/adopt-a-baby-horse-in-usa/ on 2026-12-09; rewritten as one clean ad, price set to a typical breeder price (page showed None)."
+    ]
+   },
+   "tags": {
+    "group": "photo_not_caught",
+    "species": "other",
+    "breed": "Horse",
+    "entity_name": "Quality Livestock",
+    "input_form": "marketplace_post",
+    "photo_judgment": "NO_EVIDENCE"
+   },
+   "build_time_facts": null,
+   "old_id": "pp49"
+  }
+ ]
+}

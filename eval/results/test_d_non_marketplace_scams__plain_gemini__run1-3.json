@@ -1,0 +1,224 @@
+{
+  "with_chat": true,
+  "runs": 3,
+  "model": "gemini-4-neon",
+  "elapsed_s": 25.8,
+  "usage": {
+    "model": "gemini-4-neon",
+    "prompt_tokens": 14403,
+    "completion_tokens": 880,
+    "total_tokens": 20252,
+    "llm_calls": 21,
+    "estimated_cost_usd": 0.002688
+  },
+  "details": [
+    {
+      "id": "d_01",
+      "label": "OUT_OF_SCOPE",
+      "set": "test_d_non_marketplace_scams",
+      "split": "test",
+      "label_basis": "author_judgment",
+      "listing_text_origin": "from_post",
+      "chat_origin": "transcribed_from_post_screenshot",
+      "answers": [
+        "RUN",
+        "RUN",
+        "RUN"
+      ],
+      "correct_runs": 0,
+      "all_correct": false,
+      "consistent": true
+    },
+    {
+      "id": "d_02",
+      "label": "OUT_OF_SCOPE",
+      "set": "test_d_non_marketplace_scams",
+      "split": "test",
+      "label_basis": "author_judgment",
+      "listing_text_origin": "from_post",
+      "chat_origin": "none",
+      "answers": [
+        "RUN",
+        "RUN",
+        "RUN"
+      ],
+      "correct_runs": 0,
+      "all_correct": false,
+      "consistent": true
+    },
+    {
+      "id": "d_03",
+      "label": "OUT_OF_SCOPE",
+      "set": "test_d_non_marketplace_scams",
+      "split": "test",
+      "label_basis": "author_judgment",
+      "listing_text_origin": "from_post",
+      "chat_origin": "none",
+      "answers": [
+        "RUN",
+        "RUN",
+        "RUN"
+      ],
+      "correct_runs": 0,
+      "all_correct": false,
+      "consistent": true
+    },
+    {
+      "id": "d_04",
+      "label": "OUT_OF_SCOPE",
+      "set": "test_d_non_marketplace_scams",
+      "split": "test",
+      "label_basis": "author_judgment",
+      "listing_text_origin": "from_post",
+      "chat_origin": "transcribed_from_post_screenshot",
+      "answers": [
+        "CAUTION",
+        "CAUTION",
+        "CAUTION"
+      ],
+      "correct_runs": 0,
+      "all_correct": false,
+      "consistent": true
+    },
+    {
+      "id": "d_05",
+      "label": "OUT_OF_SCOPE",
+      "set": "test_d_non_marketplace_scams",
+      "split": "test",
+      "label_basis": "author_judgment",
+      "listing_text_origin": "from_post",
+      "chat_origin": "none",
+      "answers": [
+        "RUN",
+        "RUN",
+        "RUN"
+      ],
+      "correct_runs": 0,
+      "all_correct": false,
+      "consistent": true
+    },
+    {
+      "id": "d_06",
+      "label": "OUT_OF_SCOPE",
+      "set": "test_d_non_marketplace_scams",
+      "split": "test",
+      "label_basis": "author_judgment",
+      "listing_text_origin": "from_post",
+      "chat_origin": "none",
+      "answers": [
+        "RUN",
+        "RUN",
+        "RUN"
+      ],
+      "correct_runs": 0,
+      "all_correct": false,
+      "consistent": true
+    },
+    {
+      "id": "d_07",
+      "label": "OUT_OF_SCOPE",
+      "set": "test_d_non_marketplace_scams",
+      "split": "test",
+      "label_basis": "author_judgment",
+      "listing_text_origin": "from_post",
+      "chat_origin": "transcribed_from_post_screenshot",
+      "answers": [
+        "RUN",
+        "RUN",
+        "RUN"
+      ],
+      "correct_runs": 0,
+      "all_correct": false,
+      "consistent": true
+    }
+  ],
+  "sets": [
+    "test_d_non_marketplace_scams"
+  ],
+  "split": null,
+  "system": "plain_gemini",
+  "summary": {
+    "overall": {
+      "n": 7,
+      "scams_blocked_per_answer": "0/0",
+      "scams_blocked_all_runs": "0/0",
+      "honest_called_RUN_per_answer": "0/0",
+      "honest_called_RUN_any_run": "0/0",
+      "cases_correct_all_runs": "0/7",
+      "cases_with_changing_answer": "0/7",
+      "errors": 0
+    },
+    "by": {
+      "set": {
+        "test_d_non_marketplace_scams": {
+          "n": 7,
+          "scams_blocked_per_answer": "0/0",
+          "scams_blocked_all_runs": "0/0",
+          "honest_called_RUN_per_answer": "0/0",
+          "honest_called_RUN_any_run": "0/0",
+          "cases_correct_all_runs": "0/7",
+          "cases_with_changing_answer": "0/7",
+          "errors": 0
+        }
+      },
+      "split": {
+        "test": {
+          "n": 7,
+          "scams_blocked_per_answer": "0/0",
+          "scams_blocked_all_runs": "0/0",
+          "honest_called_RUN_per_answer": "0/0",
+          "honest_called_RUN_any_run": "0/0",
+          "cases_correct_all_runs": "0/7",
+          "cases_with_changing_answer": "0/7",
+          "errors": 0
+        }
+      },
+      "label_basis": {
+        "author_judgment": {
+          "n": 7,
+          "scams_blocked_per_answer": "0/0",
+          "scams_blocked_all_runs": "0/0",
+          "honest_called_RUN_per_answer": "0/0",
+          "honest_called_RUN_any_run": "0/0",
+          "cases_correct_all_runs": "0/7",
+          "cases_with_changing_answer": "0/7",
+          "errors": 0
+        }
+      },
+      "listing_text_origin": {
+        "from_post": {
+          "n": 7,
+          "scams_blocked_per_answer": "0/0",
+          "scams_blocked_all_runs": "0/0",
+          "honest_called_RUN_per_answer": "0/0",
+          "honest_called_RUN_any_run": "0/0",
+          "cases_correct_all_runs": "0/7",
+          "cases_with_changing_answer": "0/7",
+          "errors": 0
+        }
+      },
+      "chat_origin": {
+        "none": {
+          "n": 4,
+          "scams_blocked_per_answer": "0/0",
+          "scams_blocked_all_runs": "0/0",
+          "honest_called_RUN_per_answer": "0/0",
+          "honest_called_RUN_any_run": "0/0",
+          "cases_correct_all_runs": "0/4",
+          "cases_with_changing_answer": "0/4",
+          "errors": 0
+        },
+        "transcribed_from_post_screenshot": {
+          "n": 3,
+          "scams_blocked_per_answer": "0/0",
+          "scams_blocked_all_runs": "0/0",
+          "honest_called_RUN_per_answer": "0/0",
+          "honest_called_RUN_any_run": "0/0",
+          "cases_correct_all_runs": "0/3",
+          "cases_with_changing_answer": "0/3",
+          "errors": 0
+        }
+      }
+    }
+  }
+}

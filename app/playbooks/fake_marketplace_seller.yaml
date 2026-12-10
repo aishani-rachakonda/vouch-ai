@@ -1,0 +1,31 @@
+id: fake_marketplace_seller
+name: Fake marketplace seller (item does not exist)
+one_liner: A private seller on a marketplace or social site takes a deposit or full payment for an item they never send.
+applies_when: A private person selling a used item (electronics, furniture, appliances, tools) on Facebook Marketplace, Craigslist, OfferUp or similar.
+stages:
+  hook: A popular item at a noticeably low price, often with stock or catalog photos.
+  trust: A friendly story (moving, upgrade, gift they don't need), a profile with some history, sometimes fake reviews.
+  pressure: Many people are interested; a deposit holds it; the seller is leaving town soon.
+  payment: A deposit or full payment by Zelle, Cash App, Venmo friends-and-family, gift card or crypto before the buyer sees the item; offers to "ship it" instead of meeting.
+tells:
+  - {text: Wants a deposit or full payment before the buyer can see the item, weight: hard}
+  - {text: Asks for payment by gift card, crypto, wire or a payment app with no buyer protection, weight: hard}
+  - {text: Refuses to meet in person or keeps changing the meetup, offering shipping instead, weight: hard}
+  - {text: Stock or catalog photos for an item described as used, weight: soft}
+  - {text: Price well below the usual secondhand price, weight: soft}
+  - {text: Urgency such as moving tonight or other buyers waiting, weight: soft}
+required_checks:
+  - {tool: reverse_image_search, why: Listing photos copied from another seller or a store suggest the seller doesn't have the item.}
+  - {tool: web_search, why: Look for the seller's name, phone or the exact listing text in scam reports.}
+next_steps:
+  before_paying:
+    - Meet in a public place (many police stations have safe-exchange spots) and pay only after checking the item.
+    - Ask for a fresh photo of the item with today's date written on paper.
+    - Never send a deposit to hold an item from a stranger.
+  if_already_paid:
+    - Contact your bank or payment app today to report fraud and ask for a reversal.
+    - Report the listing to the marketplace and keep screenshots of the chat.
+    - Report it at ReportFraud.ftc.gov.
+sources:
+  - {title: "FTC: Mobile payment apps, how to avoid a scam", url: "https://consumer.ftc.gov/articles/mobile-payment-apps-how-avoid-scam-when-you-use-one"}
+  - {title: "BBB: Peer-to-peer payment scams on PayPal, Zelle, Venmo", url: "https://www.bbb.org/article/scams/13038-how-to-avoid-digital-wallet-scams-on-paypal-venmo-and-other-services"}

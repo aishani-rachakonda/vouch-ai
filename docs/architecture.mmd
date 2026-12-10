@@ -1,0 +1,27 @@
+flowchart TD
+    IN["<b>User Input</b><br/>Listing text, price, link, and photos<br/>Chat history with the seller"]
+
+    IN --> PM["<b>1a. Scam Playbook Matching</b><br/>Matches 0–3 of 10 known scam patterns<br/>(e.g., puppy, rental, fake online store)"]
+    IN --> EX["<b>1b. Extraction & Scope Check</b><br/>Identifies the item for sale<br/>Confirms the request is a purchase"]
+
+    EX -- "Not a purchase" --> OOS["<b>Out of Scope</b><br/>Returns general safety advice"]
+
+    subgraph PAR["2. Parallel Sub-Agents"]
+        LA["<b>Listing Auditor</b><br/>Flags scam signals in<br/>the ad text and photos"]
+        CA["<b>Conversation Auditor</b><br/>Flags scam signals in<br/>the seller's messages"]
+        PR["<b>Price Agent</b><br/>Looks up retail prices via<br/>Shopify Shop MCP<br/>Flags under- or overpricing"]
+        INV["<b>Investigator Agent</b><br/>Researches the seller with<br/>tools it selects itself:<br/>Web Search · Domain Age<br/>Google Web Risk · Page Fetch<br/>VIN Decode · Reverse Image Search"]
+    end
+
+    EX --> LA & CA & PR & INV
+    PM -. "Red flags to look for<br/>and required checks" .-> PAR
+    LA & CA & PR & INV --> CC["<b>3. Fact Check</b><br/>Removes red flags not<br/>supported by the text"]
+    CC --> J["<b>4. Judge</b><br/>Weighs all evidence and<br/>decides the verdict"]
+    J --> OUT["<b>Verdict</b><br/>Run · Overpriced · Verify in Person · Looks Legit<br/>With reasons, a suggested reply, and warning signs"]
+
+    classDef default fill:#ffffff,stroke:#334155,stroke-width:1px,color:#0f172a
+    classDef out fill:#f1f5f9,stroke:#94a3b8,stroke-dasharray:4 3,color:#475569
+    classDef verdict fill:#eef2ff,stroke:#4338ca,stroke-width:1.5px,color:#1e1b4b
+    class OOS out
+    class OUT verdict
+    style PAR fill:#f8fafc,stroke:#cbd5e1,color:#334155

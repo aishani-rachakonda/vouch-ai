@@ -1,0 +1,874 @@
+{
+ "with_chat": true,
+ "runs": 3,
+ "model": "gemini-4-neon",
+ "elapsed_s": 336.5,
+ "usage": {
+  "model": "gemini-4-neon",
+  "prompt_tokens": 49506,
+  "completion_tokens": 6322,
+  "total_tokens": 109715,
+  "llm_calls": 126,
+  "estimated_cost_usd": 0.011219
+ },
+ "details": [
+  {
+   "id": "a_h11",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl01"
+  },
+  {
+   "id": "a_h12",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl02"
+  },
+  {
+   "id": "a_h13",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": false,
+   "old_id": "t_yl03"
+  },
+  {
+   "id": "a_h14",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl04"
+  },
+  {
+   "id": "a_h15",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl05"
+  },
+  {
+   "id": "a_h16",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "OVERPRICED",
+    "OVERPRICED",
+    "OVERPRICED"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "t_yl07"
+  },
+  {
+   "id": "a_h17",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl08"
+  },
+  {
+   "id": "a_h18",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl09"
+  },
+  {
+   "id": "a_h19",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl10"
+  },
+  {
+   "id": "a_h21",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl12"
+  },
+  {
+   "id": "a_h22",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl13"
+  },
+  {
+   "id": "a_h23",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl14"
+  },
+  {
+   "id": "a_s03",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "t_s04"
+  },
+  {
+   "id": "a_s05",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s06"
+  },
+  {
+   "id": "a_s07",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s10"
+  },
+  {
+   "id": "a_s09",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "t_s13"
+  },
+  {
+   "id": "a_s10",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s14"
+  },
+  {
+   "id": "a_s13",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s17"
+  },
+  {
+   "id": "a_s14",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s18"
+  },
+  {
+   "id": "a_s17",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s22"
+  },
+  {
+   "id": "a_h02",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_h02"
+  },
+  {
+   "id": "a_h05",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_h05"
+  },
+  {
+   "id": "a_h06",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_h06"
+  },
+  {
+   "id": "a_h09",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_h10"
+  },
+  {
+   "id": "a_s02",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "t_s03"
+  },
+  {
+   "id": "a_h20",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_yl11"
+  },
+  {
+   "id": "a_s01",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s02"
+  },
+  {
+   "id": "a_s04",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s05"
+  },
+  {
+   "id": "a_s06",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "CAUTION"
+   ],
+   "correct_runs": 2,
+   "all_correct": false,
+   "consistent": false,
+   "old_id": "t_s08"
+  },
+  {
+   "id": "a_s08",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s12"
+  },
+  {
+   "id": "a_s11",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s15"
+  },
+  {
+   "id": "a_s12",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "RUN",
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": false,
+   "consistent": false,
+   "old_id": "t_s16"
+  },
+  {
+   "id": "a_s15",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "t_s19"
+  },
+  {
+   "id": "a_s16",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s20"
+  },
+  {
+   "id": "a_s18",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s24"
+  },
+  {
+   "id": "a_s19",
+   "label": "RUN",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "RUN",
+    "RUN",
+    "RUN"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_s25"
+  },
+  {
+   "id": "a_h01",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION",
+    "CAUTION",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_h01"
+  },
+  {
+   "id": "a_h03",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_h03"
+  },
+  {
+   "id": "a_h04",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_h04"
+  },
+  {
+   "id": "a_h07",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_h08"
+  },
+  {
+   "id": "a_h08",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "CAUTION"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": false,
+   "old_id": "t_h09"
+  },
+  {
+   "id": "a_h10",
+   "label": "BUY",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "answers": [
+    "BUY",
+    "BUY",
+    "BUY"
+   ],
+   "correct_runs": 3,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "t_h12"
+  }
+ ],
+ "sets": [
+  "test_a_business_websites"
+ ],
+ "split": "test",
+ "summary": {
+  "overall": {
+   "n": 42,
+   "scams_blocked_per_answer": "42/57",
+   "scams_blocked_all_runs": "13/19",
+   "honest_called_RUN_per_answer": "0/69",
+   "honest_called_RUN_any_run": "0/23",
+   "cases_correct_all_runs": "35/42",
+   "cases_with_changing_answer": "4/42",
+   "errors": 0
+  },
+  "by": {
+   "set": {
+    "test_a_business_websites": {
+     "n": 42,
+     "scams_blocked_per_answer": "42/57",
+     "scams_blocked_all_runs": "13/19",
+     "honest_called_RUN_per_answer": "0/69",
+     "honest_called_RUN_any_run": "0/23",
+     "cases_correct_all_runs": "35/42",
+     "cases_with_changing_answer": "4/42",
+     "errors": 0
+    }
+   },
+   "split": {
+    "test": {
+     "n": 42,
+     "scams_blocked_per_answer": "42/57",
+     "scams_blocked_all_runs": "13/19",
+     "honest_called_RUN_per_answer": "0/69",
+     "honest_called_RUN_any_run": "0/23",
+     "cases_correct_all_runs": "35/42",
+     "cases_with_changing_answer": "4/42",
+     "errors": 0
+    }
+   },
+   "label_basis": {
+    "bbb_accreditation": {
+     "n": 10,
+     "scams_blocked_per_answer": "0/0",
+     "scams_blocked_all_runs": "0/0",
+     "honest_called_RUN_per_answer": "0/30",
+     "honest_called_RUN_any_run": "0/10",
+     "cases_correct_all_runs": "10/10",
+     "cases_with_changing_answer": "0/10",
+     "errors": 0
+    },
+    "bbb_report": {
+     "n": 19,
+     "scams_blocked_per_answer": "42/57",
+     "scams_blocked_all_runs": "13/19",
+     "honest_called_RUN_per_answer": "0/0",
+     "honest_called_RUN_any_run": "0/0",
+     "cases_correct_all_runs": "13/19",
+     "cases_with_changing_answer": "2/19",
+     "errors": 0
+    },
+    "established_business": {
+     "n": 13,
+     "scams_blocked_per_answer": "0/0",
+     "scams_blocked_all_runs": "0/0",
+     "honest_called_RUN_per_answer": "0/39",
+     "honest_called_RUN_any_run": "0/13",
+     "cases_correct_all_runs": "12/13",
+     "cases_with_changing_answer": "2/13",
+     "errors": 0
+    }
+   },
+   "listing_text_origin": {
+    "live_page_capture": {
+     "n": 42,
+     "scams_blocked_per_answer": "42/57",
+     "scams_blocked_all_runs": "13/19",
+     "honest_called_RUN_per_answer": "0/69",
+     "honest_called_RUN_any_run": "0/23",
+     "cases_correct_all_runs": "35/42",
+     "cases_with_changing_answer": "4/42",
+     "errors": 0
+    }
+   },
+   "chat_origin": {
+    "none": {
+     "n": 42,
+     "scams_blocked_per_answer": "42/57",
+     "scams_blocked_all_runs": "13/19",
+     "honest_called_RUN_per_answer": "0/69",
+     "honest_called_RUN_any_run": "0/23",
+     "cases_correct_all_runs": "35/42",
+     "cases_with_changing_answer": "4/42",
+     "errors": 0
+    }
+   }
+  }
+ },
+ "system": "plain_gemini",
+ "source_files": [
+  "test__plain_llm.json"
+ ]
+}

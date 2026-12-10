@@ -1,0 +1,25 @@
+id: overpayment_scam
+name: Overpayment scam (when you're selling)
+one_liner: A "buyer" pays with a check or payment for more than the price and asks the seller to send back the difference.
+applies_when: The user is the SELLER, and the buyer pays too much or sends a check.
+stages:
+  hook: A buyer agrees to the price without seeing the item.
+  trust: A check, cashier's check or payment notice that looks real, often with a reason for the extra amount (shipping, a mover).
+  pressure: The buyer needs the difference returned quickly, often to a "shipper".
+  payment: The seller sends the "extra" money back by wire, gift card or payment app before the check bounces.
+tells:
+  - {text: Buyer sends more than the asking price and asks for the difference back, weight: hard}
+  - {text: Buyer insists on using their own shipper or mover who must be paid by the seller, weight: hard}
+  - {text: Buyer agrees to buy without seeing or asking about the item, weight: soft}
+required_checks:
+  - {tool: web_search, why: Search the buyer's name, email or shipping company for reports.}
+next_steps:
+  before_paying:
+    - Never send money back to someone who says they overpaid; a check that "cleared" can still bounce weeks later.
+    - Accept payment only in the exact amount, and wait for your bank to confirm the funds are final.
+  if_already_paid:
+    - Contact your bank or the payment service today to stop the transfer.
+    - Report it at ReportFraud.ftc.gov.
+sources:
+  - {title: "FTC: The bottom line on fake check scams", url: "https://consumer.ftc.gov/consumer-alerts/2020/02/ftc-bottom-line-fake-checks-scams"}
+  - {title: "FTC: Fake check scam targets online car sellers", url: "https://consumer.ftc.gov/consumer-alerts/2025/02/fake-check-scam-targets-online-car-sellers"}

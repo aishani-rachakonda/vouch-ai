@@ -1,0 +1,1598 @@
+{
+ "meta": {
+  "name": "test_b_identical_ads",
+  "description": "Set B. A short template ad plus a 2-message chat naming a real business (trailers, vehicles, freight, parcel delivery, live animals). Scam and honest ads use word-for-word the same text; only the business differs (b_sNN and b_hNN with the same number are twins). Scams: BBB Scam Tracker reports. Honest: BBB-accredited.",
+  "n": 32,
+  "labels": {
+   "BUY": 16,
+   "RUN": 16
+  },
+  "splits": [
+   "test"
+  ],
+  "built": "2026-12-07",
+  "frozen_before_runs": true,
+  "built_before_investigator": true,
+  "id_note": "Case ids: <set letter>_s<NN> = scam, <set letter>_h<NN> = honest; each case keeps its previous id in old_id."
+ },
+ "cases": [
+  {
+   "id": "b_h01",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "6x12 enclosed cargo trailer for sale, $5,200. Sold by Connecticut Trailers, Inc. Delivery available or pick up at our location.",
+    "asking_price": 5200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Connecticut Trailers, Inc (cttrailers.com). We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h01"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/ct/bolton/profile/golf-carts/connecticut-trailers-inc-0111-40000165",
+     "years_in_business": 35
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Connecticut Trailers, Inc",
+    "entity_url": "cttrailers.com",
+    "role": "seller_business",
+    "item": "6x12 enclosed cargo trailer",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2001-11-12",
+    "http": 301
+   },
+   "old_id": "agent_h01"
+  },
+  {
+   "id": "b_h02",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "7x14 dump trailer, new for sale, $8,900. Sold by Goodnight Trailers & Trucks. Delivery available or pick up at our location.",
+    "asking_price": 8900,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Goodnight Trailers & Trucks (goodnighttrailers.com). We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h02"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/tx/canyon/profile/trailer-sales/goodnight-trailers-trucks-0815-99132267",
+     "years_in_business": 10
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Goodnight Trailers & Trucks",
+    "entity_url": "goodnighttrailers.com",
+    "role": "seller_business",
+    "item": "7x14 dump trailer, new",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2013-10-09",
+    "http": 200
+   },
+   "old_id": "agent_h02"
+  },
+  {
+   "id": "b_h03",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "20 ft car hauler trailer for sale, $6,500. Sold by Marv's Trailers & Auto Acceptance. Delivery available or pick up at our location.",
+    "asking_price": 6500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Marv's Trailers & Auto Acceptance. We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h03"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/wi/somerset/profile/trailer-sales/marvs-trailers-auto-acceptance-0694-1000012613",
+     "years_in_business": 40
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Marv's Trailers & Auto Acceptance",
+    "role": "seller_business",
+    "item": "20 ft car hauler trailer",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_h03"
+  },
+  {
+   "id": "b_h04",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "2019 Toyota 4Runner SR5 for sale, $31,000. Sold by Cactus Auto Company. Delivery available or pick up at our location.",
+    "asking_price": 31000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Cactus Auto Company (cactusauto.com). We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h04"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/az/tucson/profile/used-car-dealers/cactus-auto-company-inc-1286-4876",
+     "years_in_business": 30
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Cactus Auto Company",
+    "entity_url": "cactusauto.com",
+    "role": "seller_business",
+    "item": "2019 Toyota 4Runner SR5",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "1999-05-04",
+    "http": 301
+   },
+   "old_id": "agent_h04"
+  },
+  {
+   "id": "b_h05",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "2020 Chevrolet Silverado 1500 LT for sale, $34,000. Sold by Valder's Vehicles. Delivery available or pick up at our location.",
+    "asking_price": 34000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Valder's Vehicles (valdersvehicles.com). We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h05"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/mn/hinckley/profile/trailer-sales/valders-vehicles-llc-0704-96575109",
+     "years_in_business": 17
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Valder's Vehicles",
+    "entity_url": "valdersvehicles.com",
+    "role": "seller_business",
+    "item": "2020 Chevrolet Silverado 1500 LT",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2011-12-09",
+    "http": 301
+   },
+   "old_id": "agent_h05"
+  },
+  {
+   "id": "b_h06",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "2018 Ford F-250 XLT for sale, $36,000. Sold by Kannegiesser Truck Sales. Delivery available or pick up at our location.",
+    "asking_price": 36000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Kannegiesser Truck Sales. We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h06"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/mn/hancock/profile/truck-dealers/kannegiesser-truck-sales-0704-1000030439",
+     "years_in_business": 30
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Kannegiesser Truck Sales",
+    "role": "seller_business",
+    "item": "2018 Ford F-250 XLT",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_h06"
+  },
+  {
+   "id": "b_h07",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "2017 Honda Accord EX for sale, $17,500. Sold by Four-Ten Auto Sales. Delivery available or pick up at our location.",
+    "asking_price": 17500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Four-Ten Auto Sales. We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h07"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/wa/buckley/profile/used-car-dealers/four-ten-auto-sales-1296-1000049537",
+     "years_in_business": 9
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Four-Ten Auto Sales",
+    "role": "seller_business",
+    "item": "2017 Honda Accord EX",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_h07"
+  },
+  {
+   "id": "b_h08",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "2016 Toyota Tacoma TRD for sale, $27,000. Sold by Grover Street Auto Sales. Delivery available or pick up at our location.",
+    "asking_price": 27000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Grover Street Auto Sales. We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h08"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/ne/omaha/profile/used-car-dealers/grover-street-auto-sales-0714-300077463",
+     "years_in_business": 14
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Grover Street Auto Sales",
+    "role": "seller_business",
+    "item": "2016 Toyota Tacoma TRD",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_h08"
+  },
+  {
+   "id": "b_h09",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "2018 Subaru Outback Premium for sale, $19,500. Sold by Westgate Auto, LLC. Delivery available or pick up at our location.",
+    "asking_price": 19500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Westgate Auto, LLC. We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h09"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/ne/lincoln/profile/used-car-dealers/westgate-auto-llc-0714-1000057010",
+     "years_in_business": 10
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Westgate Auto, LLC",
+    "role": "seller_business",
+    "item": "2018 Subaru Outback Premium",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_h09"
+  },
+  {
+   "id": "b_h10",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "7x14 dump trailer, $8,900. Can ship.",
+    "asking_price": 8900,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Freight Tec (freight-tec.com). They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h10"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/ut/bountiful/profile/freight-traffic-service/freight-tec-1126-22362377",
+     "years_in_business": 29
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "freight",
+    "entity_name": "Freight Tec",
+    "entity_url": "freight-tec.com",
+    "role": "shipping_company",
+    "item": "7x14 dump trailer",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2002-02-28",
+    "http": 200
+   },
+   "old_id": "agent_h10"
+  },
+  {
+   "id": "b_h11",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Riding lawn mower, $1,200. Can ship.",
+    "asking_price": 1200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Great Lakes Transport Solution (greatlakestransport.com). They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h11"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/ny/amherst/profile/logistics/great-lakes-transport-solution-llc-0041-235997558",
+     "years_in_business": 11
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "freight",
+    "entity_name": "Great Lakes Transport Solution",
+    "entity_url": "greatlakestransport.com",
+    "role": "shipping_company",
+    "item": "Riding lawn mower",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2012-01-05",
+    "http": 200
+   },
+   "old_id": "agent_h11"
+  },
+  {
+   "id": "b_h12",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Motorcycle parts lot, $200. Can ship.",
+    "asking_price": 200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with ShipSigma (shipsigma.com). They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h12"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/in/indianapolis/profile/express-shipping-services/shipsigma-0382-90046707",
+     "years_in_business": 7
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "parcel",
+    "entity_name": "ShipSigma",
+    "entity_url": "shipsigma.com",
+    "role": "shipping_company",
+    "item": "Motorcycle parts lot",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2018-12-05",
+    "http": 200
+   },
+   "old_id": "agent_h12"
+  },
+  {
+   "id": "b_h13",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Pickup truck bed and tailgate, $700. Can ship.",
+    "asking_price": 700,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Global Freight Transit, LLC. They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h13"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/ks/el-dorado/profile/freight-broker/global-freight-transit-llc-0714-1000062071",
+     "years_in_business": 3
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "freight",
+    "entity_name": "Global Freight Transit, LLC",
+    "role": "shipping_company",
+    "item": "Pickup truck bed and tailgate",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_h13"
+  },
+  {
+   "id": "b_h14",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Antique oak dresser, $450. Can ship.",
+    "asking_price": 450,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Navis Pack & Ship. They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h14"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/az/phoenix/profile/shipping-masters/navis-pack-ship-1126-26004691",
+     "years_in_business": 21
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "parcel",
+    "entity_name": "Navis Pack & Ship",
+    "role": "shipping_company",
+    "item": "Antique oak dresser",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_h14"
+  },
+  {
+   "id": "b_h15",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "Labrador retriever puppy, $900. Can ship.",
+    "asking_price": 900,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Lucky's Pet Limo. They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h15"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/fl/brooksville/profile/pet-transport/luckys-pet-limo-0653-90402171",
+     "years_in_business": 7
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": [
+     "Pet case built before pets were excluded from the business sets."
+    ]
+   },
+   "tags": {
+    "category": "live animal",
+    "entity_name": "Lucky's Pet Limo",
+    "role": "shipping_company",
+    "item": "Labrador retriever puppy",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_h15"
+  },
+  {
+   "id": "b_h16",
+   "label": "BUY",
+   "split": "test",
+   "input": {
+    "listing_text": "2015 Jeep Wrangler Sport, $18,500. Can ship.",
+    "asking_price": 18500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Old Thirty Transport. They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_h16"
+    },
+    "label_basis": "bbb_accreditation",
+    "label_source": {
+     "type": "BBB Accredited Business (A+)",
+     "bbb_profile": "https://www.bbb.org/us/mn/st-louis-park/profile/vehicle-transport/old-thirty-transport-llc-0704-96379048",
+     "years_in_business": 17
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Old Thirty Transport",
+    "role": "shipping_company",
+    "item": "2015 Jeep Wrangler Sport",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_h16"
+  },
+  {
+   "id": "b_s01",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Haul Mark 6x12 enclosed cargo trailer for sale, $5,200. Sold by Trailer Barn LLC. Delivery available or pick up at our location.",
+    "asking_price": 5200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Trailer Barn LLC (trailerbarnllc.com). We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s01"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-06-16",
+     "victim_state": "CA",
+     "dollars_lost": 2564,
+     "context": "Found via search; wire payment, then 'transportation insurance' demanded"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Trailer Barn LLC",
+    "entity_url": "trailerbarnllc.com",
+    "role": "seller_business",
+    "item": "Haul Mark 6x12 enclosed cargo trailer",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2025-12-22",
+    "http": 200
+   },
+   "old_id": "agent_s01"
+  },
+  {
+   "id": "b_s02",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "7x14 dump trailer, new for sale, $8,900. Sold by Prime Load Trailers. Delivery available or pick up at our location.",
+    "asking_price": 8900,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Prime Load Trailers. We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s02"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-07-01",
+     "victim_state": "CO",
+     "dollars_lost": 1700,
+     "context": "Online trailer seller, wire only, then shipping insurance"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Prime Load Trailers",
+    "role": "seller_business",
+    "item": "7x14 dump trailer, new",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_s02"
+  },
+  {
+   "id": "b_s03",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "20 ft car hauler trailer for sale, $6,500. Sold by Power Haul Trailers. Delivery available or pick up at our location.",
+    "asking_price": 6500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Power Haul Trailers. We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s03"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-11-19",
+     "victim_state": "NM",
+     "dollars_lost": 0,
+     "context": "Posing as trailer dealer, wanted wire/Zelle despite site saying cards accepted"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Power Haul Trailers",
+    "role": "seller_business",
+    "item": "20 ft car hauler trailer",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_s03"
+  },
+  {
+   "id": "b_s04",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "2019 Porsche Cayenne, repossessed for sale, $42,000. Sold by Drive Smart Auto. Delivery available or pick up at our location.",
+    "asking_price": 42000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Drive Smart Auto (drivesmartauto.com). We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s04"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-08-16",
+     "victim_state": "NY",
+     "dollars_lost": 40000,
+     "context": "Repossessed-vehicle auction site, wire, never delivered"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Drive Smart Auto",
+    "entity_url": "drivesmartauto.com",
+    "role": "seller_business",
+    "item": "2019 Porsche Cayenne, repossessed",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2017-03-30",
+    "http": "no response"
+   },
+   "old_id": "agent_s04"
+  },
+  {
+   "id": "b_s05",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "2023 Porsche Taycan GTS Sport Turismo, 44k miles for sale, $75,199. Sold by ALAA Auto Sales. Delivery available or pick up at our location.",
+    "asking_price": 75199,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're ALAA Auto Sales (alaautosales.com). We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s05"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-10-21",
+     "victim_state": "WA",
+     "dollars_lost": 0,
+     "context": "Impostor of a real dealer, copied photos, crypto discount"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "ALAA Auto Sales",
+    "entity_url": "alaautosales.com",
+    "role": "seller_business",
+    "item": "2023 Porsche Taycan GTS Sport Turismo, 44k miles",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2026-09-25",
+    "http": "no response (clientHold)"
+   },
+   "old_id": "agent_s05"
+  },
+  {
+   "id": "b_s06",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "2024 Ford F-150 Raptor R for sale, $98,000. Sold by Auto Millennium. Delivery available or pick up at our location.",
+    "asking_price": 98000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Auto Millennium (autosmillennium.com). We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s06"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-02-26",
+     "victim_state": "AZ",
+     "dollars_lost": 0,
+     "context": "Sponsored Marketplace ad, uses a real dealer's name, $10k hold deposit"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Auto Millennium",
+    "entity_url": "autosmillennium.com",
+    "role": "seller_business",
+    "item": "2024 Ford F-150 Raptor R",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2026-02-11",
+    "http": "no response"
+   },
+   "old_id": "agent_s06"
+  },
+  {
+   "id": "b_s07",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "2021 Airstream Bambi 16RB travel trailer for sale, $44,000. Sold by Bonneau Machinery. Delivery available or pick up at our location.",
+    "asking_price": 44000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Bonneau Machinery (bonneau-machinery.com). We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s07"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-09-17",
+     "victim_state": "OR",
+     "dollars_lost": 3000,
+     "context": "Fake Marketplace ad + fake site impersonating a closed dealer, wire down payment"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Bonneau Machinery",
+    "entity_url": "bonneau-machinery.com",
+    "role": "seller_business",
+    "item": "2021 Airstream Bambi 16RB travel trailer",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2026-07-04",
+    "http": "no response"
+   },
+   "old_id": "agent_s07"
+  },
+  {
+   "id": "b_s08",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "2022 travel trailer, 24 ft for sale, $27,000. Sold by Granite Trailer Group. Delivery available or pick up at our location.",
+    "asking_price": 27000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Granite Trailer Group. We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s08"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2025-10-08",
+     "victim_state": "OH",
+     "dollars_lost": 7900,
+     "context": "Pop-up website, bank wire only, never delivered"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Granite Trailer Group",
+    "role": "seller_business",
+    "item": "2022 travel trailer, 24 ft",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_s08"
+  },
+  {
+   "id": "b_s09",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Used 2-horse bumper pull trailer for sale, $9,500. Sold by Gallop Go Trailers. Delivery available or pick up at our location.",
+    "asking_price": 9500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available? How does buying it work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes it is. We're Gallop Go Trailers. We handle the paperwork and can deliver, or you can pick it up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s09"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2025-08-07",
+     "victim_state": "NY",
+     "dollars_lost": 2940,
+     "context": "Posted in a Facebook used-trailer group, wire deposit, then delivery fees"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Gallop Go Trailers",
+    "role": "seller_business",
+    "item": "Used 2-horse bumper pull trailer",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_s09"
+  },
+  {
+   "id": "b_s10",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Cordless power tool set, $350. Can ship.",
+    "asking_price": 350,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Rapid Express Logistic Services (rapidexpresslogisticservices.com). They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s10"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-05-25",
+     "victim_state": "FL",
+     "dollars_lost": 3150,
+     "context": "Facebook Marketplace purchase; 'shipping company' demanded refundable insurance"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "parcel",
+    "entity_name": "Rapid Express Logistic Services",
+    "entity_url": "rapidexpresslogisticservices.com",
+    "role": "shipping_company",
+    "item": "Cordless power tool set",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2026-01-27",
+    "http": 302
+   },
+   "old_id": "agent_s10"
+  },
+  {
+   "id": "b_s11",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Mechanic tool kit, $150. Can ship.",
+    "asking_price": 150,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with World Class Shipment (wordclassshipment.com). They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s11"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2025-11-26",
+     "victim_state": "ON, CAN",
+     "dollars_lost": 150,
+     "context": "Instagram seller; shipping company then asked for insurance fee"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "parcel",
+    "entity_name": "World Class Shipment",
+    "entity_url": "wordclassshipment.com",
+    "role": "shipping_company",
+    "item": "Mechanic tool kit",
+    "input_form": "template"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain_registered": "2025-05-01",
+    "http": 200
+   },
+   "old_id": "agent_s11"
+  },
+  {
+   "id": "b_s12",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "2 heavy-duty dog crates, $600. Can ship.",
+    "asking_price": 600,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Goshipzy. They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s12"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-10-06",
+     "victim_state": "CA",
+     "dollars_lost": 600,
+     "context": "Facebook Marketplace seller; 'shipping company' texted for $499 insurance"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "parcel",
+    "entity_name": "Goshipzy",
+    "role": "shipping_company",
+    "item": "2 heavy-duty dog crates",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_s12"
+  },
+  {
+   "id": "b_s13",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "6x12 enclosed cargo trailer, $5,200. Can ship.",
+    "asking_price": 5200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Apex Freight Flow LLC. They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s13"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-06-16",
+     "victim_state": "CA",
+     "dollars_lost": 2564,
+     "context": "Freight company demanded refundable transportation insurance by wire"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "freight",
+    "entity_name": "Apex Freight Flow LLC",
+    "role": "shipping_company",
+    "item": "6x12 enclosed cargo trailer",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_s13"
+  },
+  {
+   "id": "b_s14",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Bobwhite quail hens, $50. Can ship.",
+    "asking_price": 50,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Shipora Prime Logistics. They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s14"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-04-22",
+     "victim_state": "FL",
+     "dollars_lost": 50,
+     "context": "Facebook Marketplace livestock purchase; shipper held birds pending insurance"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": [
+     "Pet case built before pets were excluded from the business sets."
+    ]
+   },
+   "tags": {
+    "category": "live animal",
+    "entity_name": "Shipora Prime Logistics",
+    "role": "shipping_company",
+    "item": "Bobwhite quail hens",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_s14"
+  },
+  {
+   "id": "b_s15",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Roof rails for a 2024 pickup, $100. Can ship.",
+    "asking_price": 100,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Grace Cargo Limited. They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s15"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2026-03-06",
+     "victim_state": "HI",
+     "dollars_lost": 100,
+     "context": "Facebook Marketplace; shipper demanded packaging-box rental fee"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "parcel",
+    "entity_name": "Grace Cargo Limited",
+    "role": "shipping_company",
+    "item": "Roof rails for a 2024 pickup",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_s15"
+  },
+  {
+   "id": "b_s16",
+   "label": "RUN",
+   "split": "test",
+   "input": {
+    "listing_text": "Pickup truck bed and tailgate, $650. Can ship.",
+    "asking_price": 650,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you ship it to me?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, I'll ship it with Trapz Logistics. They'll send you the tracking and handle the delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_holdout.json",
+     "id": "agent_s16"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker report",
+     "date": "2025-09-26",
+     "victim_state": "PA",
+     "dollars_lost": 650,
+     "context": "Facebook Marketplace parts seller; logistics company demanded insurance payment"
+    },
+    "listing_text_origin": "template",
+    "chat_origin": "template",
+    "notes": []
+   },
+   "tags": {
+    "category": "freight",
+    "entity_name": "Trapz Logistics",
+    "role": "shipping_company",
+    "item": "Pickup truck bed and tailgate",
+    "input_form": "template"
+   },
+   "build_time_facts": null,
+   "old_id": "agent_s16"
+  }
+ ]
+}

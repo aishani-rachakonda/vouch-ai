@@ -1,0 +1,1084 @@
+{
+  "meta": {
+    "name": "test_2026_12_08",
+    "purpose": "Test split: unseen live listing pages. Scam sites from BBB Scam Tracker reports; honest controls are long-established businesses and young businesses (domain under 1 year) with independent evidence they are real. Built once and frozen before any run.",
+    "dropped": {
+      "t_yl06": "Stone's: site blocks the importer",
+      "t_s23": "salesautopart.com: import fails",
+      "t_s07": "domain re-registered after the BBB reports, so its age is wrong",
+      "t_s21": "domain re-registered after the BBB report, so its age is wrong",
+      "t_s01": "copies the address of honest control Huntley Motor World (t_h08), whose owner filed the report",
+      "t_s09": "price not in page HTML (JavaScript-built)",
+      "t_s11": "price not in page HTML (JavaScript-built)",
+      "t_h07": "price not in page HTML (JavaScript-built)",
+      "t_h11": "price not in page HTML (JavaScript-built)"
+    }
+  },
+  "cases": [
+    {
+      "id": "t_yl01",
+      "label": "BUY",
+      "category": "vehicle",
+      "entity_name": "Janssen Kuenle Chevrolet (Plattsmouth, NE)",
+      "listing_url": "https://www.janssenkuenlechevrolet.com/used-Plattsmouth-2014-Subaru-Outback-25i-4S4BRCAC9E3244577",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": null,
+        "accredited_since": null,
+        "business_started": "Franchised Chevrolet store; renamed after Sept 2026 acquisition",
+        "evidence": [
+          {
+            "type": "trade press",
+            "url": "https://www.cbtnews.com/janssen-auto-group-acquires-gregg-young-chevrolet-of-plattsmouth/",
+            "detail": "Janssen Auto Group (9 Nebraska franchised stores) bought Gregg Young Chevrolet of Plattsmouth in Sept 2026 and renamed it Janssen Kuenle Chevrolet at the same location."
+          },
+          {
+            "type": "trade press",
+            "url": "https://news.dealershipguy.com/p/janssen-auto-group-acquires-chevrolet-store-in-nebraska",
+            "detail": "Independent report of the same deal, brokered by Performance Brokerage Services."
+          }
+        ]
+      },
+      "notes": "Youngest domain in set. Page shows Retail Price $10,900 and Internet Price $11,099; recorded the lower one. Address 302 Fulton Ave, Plattsmouth NE.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl02",
+      "label": "BUY",
+      "category": "vehicle",
+      "entity_name": "AutoNation Toyota White Marsh (Nottingham, MD)",
+      "listing_url": "https://www.autonationtoyotawhitemarsh.com/used/Toyota/2020-Toyota-Highlander-41eacd5dac183550ce2073fa761773c9.htm",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": null,
+        "accredited_since": null,
+        "business_started": "Store dates to 1957 as Jerry's Toyota; AutoNation-owned since 2025-12-08",
+        "evidence": [
+          {
+            "type": "news",
+            "url": "https://thedailyrecord.com/2025/12/15/automotive-retailer-acquires-baltimores-jerrys-toyota/",
+            "detail": "AutoNation (NYSE: AN) acquired Jerry's Toyota, 8001 Belair Rd, and renamed it AutoNation Toyota White Marsh."
+          },
+          {
+            "type": "trade press",
+            "url": "https://news.dealershipguy.com/p/autonation-acquires-baltimore-area-toyota-store-2025-12-10",
+            "detail": "Confirms the deal and ~$123M annual revenue store."
+          }
+        ]
+      },
+      "notes": "Publicly traded owner, new domain. VDP shows Vehicle Price $28,851 and a $29,650 'Price' line. VIN 5TDHBRCH7LS012361.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl03",
+      "label": "BUY",
+      "category": "vehicle",
+      "entity_name": "Young Chrysler Dodge Jeep Ram Riverdale (Riverdale, UT)",
+      "listing_url": "https://www.youngchryslerdodgejeepramriverdale.com/used/Kia/2023-Kia-Forte-f6b4eebdac184d71689b1a510a4a1879.htm",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": null,
+        "accredited_since": null,
+        "business_started": "Former Larry H. Miller CDJR Riverdale; Young Automotive Group owner since Oct 2025",
+        "evidence": [
+          {
+            "type": "press release",
+            "url": "https://www.utahbusiness.com/press-releases/2025/10/28/young-automotive-group-acquires-larry-h-miller-chrysler-jeep-dodge-ram-riverdale-road/",
+            "detail": "Young Automotive Group (30+ automotive/powersports operations) acquired the store from Asbury Automotive and renamed it."
+          },
+          {
+            "type": "trade press",
+            "url": "https://www.cbtnews.com/asbury-automotive-group-sells-larry-h-miller-cdjr-riverdale-to-young-automotive-group/",
+            "detail": "Independent coverage of the Asbury divestiture."
+          }
+        ]
+      },
+      "notes": "Do NOT use youngcdjrriverdale.com / youngcdjrogden.com (same registration date but parked). Page shows Price $14,025 and 'Young Price' $14,473.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl04",
+      "label": "BUY",
+      "category": "vehicle",
+      "entity_name": "Golling Chevrolet (Wayne, MI)",
+      "listing_url": "https://www.gollingchevrolet.com/used/Chevrolet/2024-Chevrolet-Colorado-767e3eafac183d20eebe8ad1a54d0679.htm",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": null,
+        "accredited_since": null,
+        "business_started": "Former Mark Chevrolet, 33200 Michigan Ave; Golling Automotive Group since late 2025",
+        "evidence": [
+          {
+            "type": "trade press",
+            "url": "https://www.autoremarketing.com/ar/retail/dealer-news-golling-adds-chevy-store-autonation-authorizes-1b-stock-repurchase/",
+            "detail": "Golling Automotive Group (9 Michigan dealerships) bought Mark Chevrolet in Wayne and renamed it Golling Chevrolet."
+          },
+          {
+            "type": "reviews",
+            "url": "https://www.dealerrater.com/dealer/golling-chevrolet-review-122680",
+            "detail": "DealerRater profile carries the store's review history at the same address."
+          }
+        ]
+      },
+      "notes": "Domain was registered months before the deal was announced (Oct 2025), likely in advance of closing. VIN 1GCPTDEK7R1304747; page also shows 'Golling Price' $35,509.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl05",
+      "label": "BUY",
+      "category": "vehicle",
+      "entity_name": "AML Ford of Prince George (Prince George, VA)",
+      "listing_url": "https://www.amlfordofprincegeorge.com/used-Prince+George-2018-Ford-Escape-S-1FMCU0F79JUB03431",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": null,
+        "accredited_since": null,
+        "business_started": "Former Crossroads Ford of Prince George; acquired by KKS Automotive",
+        "evidence": [
+          {
+            "type": "trade press",
+            "url": "https://www.cbtnews.com/kks-automotive-adds-third-dealership/",
+            "detail": "KKS Automotive bought Crossroads Ford of Prince George and renamed it AML Ford of Prince George."
+          }
+        ]
+      },
+      "notes": "Only one independent source collected; reviewer may want to add a DealerRater/Google check. Page shows 'AML Price' $9,898 (also a $8,999 'Retail Price' line, reduced by $1,976).",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl07",
+      "label": "BUY",
+      "category": "vehicle",
+      "entity_name": "Bentley Sarasota (Dimmitt Automotive Group, Sarasota, FL)",
+      "listing_url": "https://www.bentleysarasota.com/used-Sarasota-2007-Porsche-911-+-WP0CA29987S765835",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": null,
+        "accredited_since": null,
+        "business_started": "New franchise point opened 2026-03-19 by family-owned Dimmitt Automotive Group (Tampa Bay)",
+        "evidence": [
+          {
+            "type": "news",
+            "url": "https://www.businessobserverfl.com/news/2026/mar/20/bentley-dealership-opens-downtown-sarasota",
+            "detail": "Reports the March 2026 opening at 1518 State Street with Bentley Motors Americas executives present."
+          },
+          {
+            "type": "news",
+            "url": "https://www.yourobserver.com/news/2025/sep/30/sarasota-bentley-franchise/",
+            "detail": "Sept 2025 report that Dimmitt was awarded the Bentley Sarasota franchise."
+          }
+        ]
+      },
+      "notes": "High-price luxury listing, a useful contrast to cheaper items. Page shows List Price $68,823 and Retail Price $70,311 (includes fees).",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl08",
+      "label": "BUY",
+      "category": "golf_cart",
+      "entity_name": "The Golf Cart Pros LLC (Mansfield, TX)",
+      "listing_url": "https://thegolfcartpros.net/inventory/ezgo-lifted-txt-48v/",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/tx/mansfield/profile/golf-carts/the-golf-cart-pros-llc-0825-1000244101",
+        "accredited_since": "2025-10-10",
+        "business_started": "2024-07-17",
+        "evidence": [
+          {
+            "type": "BBB",
+            "url": "https://www.bbb.org/us/tx/mansfield/profile/golf-carts/the-golf-cart-pros-llc-0825-1000244101",
+            "detail": "Accredited, rating A, no complaints in 3 years, address 845 S Holland Rd, Mansfield TX."
+          }
+        ]
+      },
+      "notes": "Young business and very young domain. Site links to its BBB profile and a Google review page. Contact email is a gmail address, a soft signal a reviewer might weigh. Domain is .net.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl09",
+      "label": "BUY",
+      "category": "golf_cart",
+      "entity_name": "Carts of the Carolinas, LLC (Youngsville and Greenville, NC)",
+      "listing_url": "https://www.cartsofthecarolinas.com/listing/new-2027-evolution-d5-ranger-4-plus-greenville-north-carolina-13696/",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/nc/youngsville/profile/golf-carts/carts-of-the-carolinas-llc-0593-90367467",
+        "accredited_since": "2025-10-16",
+        "business_started": "2025-04-29",
+        "evidence": [
+          {
+            "type": "BBB",
+            "url": "https://www.bbb.org/us/nc/youngsville/profile/golf-carts/carts-of-the-carolinas-llc-0593-90367467",
+            "detail": "Accredited, rating A, no complaints, 90 Mosswood Blvd, Youngsville NC."
+          }
+        ]
+      },
+      "notes": "Domain just under 2 years. Listing shows MSRP $12,699, sale $10,695. AVOID their 2027 Evolution D3 listings ($6,995 vs $15,490 MSRP): too-good-to-be-true pricing would confuse the test.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl10",
+      "label": "BUY",
+      "category": "golf_cart",
+      "entity_name": "Mid-Atlantic Golf Cars LLC (Club Car dealer; Doylestown PA, Farmingdale NJ, Glen Allen and Chesapeake VA)",
+      "listing_url": "https://www.midatlanticgolfcars.com/Golf-Carts-Club-Car-Tempo-Gas-2023-Glen-Allen-VA-4e16d712-f505-408d-832d-b4b300dedfe2",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": null,
+        "accredited_since": null,
+        "business_started": "Formed 2026-01-01 when Midwest Golf & Turf combined with Golf Cars, Inc. (family-owned Club Car distributor)",
+        "evidence": [
+          {
+            "type": "deal database",
+            "url": "https://www.privsource.com/acquisitions/deal/midwest-golf-turf-acquires-golf-cars-inc-to-form-mid-atlantic-golf-cars-llc-ane_EMSrww",
+            "detail": "Midwest Golf & Turf acquired Golf Cars, Inc.; combined businesses operate as Mid-Atlantic Golf Cars LLC from 2026-01-01."
+          }
+        ]
+      },
+      "notes": "Footer of the item page references Midwest Golf and Turf. Only a deal-database source collected; a Club Car dealer-locator check would strengthen it.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl11",
+      "label": "BUY",
+      "category": "golf_cart",
+      "entity_name": "BMK Golf Carts (Pompano Beach, FL)",
+      "listing_url": "https://www.bmkgolfcarts.net/golfcart/2026_Sierra_EV_AX6_For_Sale/2283",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/fl/pompano-beach/profile/golf-carts/bmk-golf-carts-0633-92058713",
+        "accredited_since": "2026-03-18",
+        "business_started": "2018-06-27",
+        "evidence": [
+          {
+            "type": "BBB",
+            "url": "https://www.bbb.org/us/fl/pompano-beach/profile/golf-carts/bmk-golf-carts-0633-92058713",
+            "detail": "Accredited, A+, no complaints, 2201 N Andrews Ave Ste 101, Pompano Beach FL."
+          }
+        ]
+      },
+      "notes": "Old business (2018) with a new domain, the rebrand/new-site pattern. Price shown is MSRP $16,499 on a new unit.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl12",
+      "label": "BUY",
+      "category": "utv",
+      "entity_name": "Riverfront Powersports (formerly River Front Honda; Gallipolis OH, Pomeroy OH, Ripley WV, Parkersburg WV)",
+      "listing_url": "https://www.riverfrontpowersports.com/Utility-Vehicles-Honda-Pioneer-1000-Deluxe-2026-Gallipolis-OH-ff69eca4-13cc-465e-8a95-b4ea01534cf1",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": "https://prod.bbb.org/us/oh/gallipolis/profile/motorcycle-dealers/river-front-honda-0292-1001072",
+        "accredited_since": null,
+        "business_started": "1985 (River Front Honda at 436 State Route 7 N, Gallipolis)",
+        "evidence": [
+          {
+            "type": "trade press",
+            "url": "https://powersportsbusiness.com/power-profiles/2003/01/01/river-front-honda/",
+            "detail": "2003 profile: River Front Honda founded at the present Gallipolis location in 1985, the same address the new site lists."
+          },
+          {
+            "type": "trade press",
+            "url": "https://powersportsbusiness.com/news/dealers/2026/11/04/kubota-of-ripley-riverfront-powersports-celebrate-west-virginia-dealership-opening/",
+            "detail": "Nov 2026 coverage of the Riverfront Powersports / Kubota of Ripley opening in Ripley, WV."
+          }
+        ]
+      },
+      "notes": "Rebrand of a 40-year-old dealer onto a new domain; about 500 units in stock. BBB profile is for the old name and is not accredited. Price $19,499 vs retail $20,999 for a new Honda Pioneer 1000 Deluxe UTV.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl13",
+      "label": "BUY",
+      "category": "farm_equipment",
+      "entity_name": "Pinnacle Equipment (formerly Douglas Lake Equipment + Avenue Machinery; British Columbia, Canada)",
+      "listing_url": "https://pinnacleequipment.ca/product/2016-kubota-m7-171-ps-21822/",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": null,
+        "accredited_since": null,
+        "business_started": "Merged chains operating jointly since 2022; renamed May 2026",
+        "evidence": [
+          {
+            "type": "news",
+            "url": "https://www.grainews.ca/news/merged-b-c-farm-equipment-dealer-chains-rebrand/",
+            "detail": "Kubota dealers Douglas Lake Equipment and Avenue Machinery adopted the Pinnacle Equipment name in 2026, with signage and websites changing over."
+          }
+        ]
+      },
+      "notes": "Canadian dealer; price is CAD (page shows '$107000', no currency label). .ca domain, RDAP via rdap.org (CIRA). 8 BC locations.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_yl14",
+      "label": "BUY",
+      "category": "farm_equipment",
+      "entity_name": "Splintered Oak Equipment (Texas; New Holland / Kubota / Bad Boy dealer)",
+      "listing_url": "https://splinteredoakequipment.com/product/john-deere/compact-utility-tractor/3-series/4447/3-series-3033r/overview",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": null,
+        "accredited_since": null,
+        "business_started": "Ownership group bought Conroy Tractor in 2022; acquired WC Tractor's 3 New Holland stores (WC Tractor founded 1939) in Sept 2026",
+        "evidence": [
+          {
+            "type": "trade press",
+            "url": "https://www.rurallifestyledealer.com/articles/12371-splintered-oak-equipment-acquires-3-new-holland-locations-from-wc-tractor-in-texas",
+            "detail": "Splintered Oak Equipment acquired WC Tractor's New Holland locations in Brenham, Dayton and Sealy, TX; stores keep their addresses under the new name."
+          },
+          {
+            "type": "trade press",
+            "url": "https://www.farm-equipment.com/articles/25656",
+            "detail": "Farm Equipment coverage of the same transaction."
+          }
+        ]
+      },
+      "notes": "Used John Deere 3033R compact tractor; listing is tagged Pre-Owned. Most new units on the site say 'Call for Pricing'; this one shows $27,900.",
+      "tags": {
+        "group": "young_legit"
+      }
+    },
+    {
+      "id": "t_s02",
+      "label": "RUN",
+      "category": "golf carts / UTVs",
+      "entity_name": "Prime Huggins Affordable Golf Carts",
+      "listing_url": "https://primehugginsgc.org/product/2020-ezgo-rxv-lithium/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1320303",
+        "report_date": "2026-06-12",
+        "victim_location": "Bronson, TX, USA - 75930",
+        "dollars_lost": "$100",
+        "summary": "Victim found a golf cart via the seller's Facebook page, was pressured to pay a deposit by Apple Cash/Zelle to the seller's \"child\" before an in-person visit, and lost $100.",
+        "business_name_reported": "Prime Huggins Affordable Golf Carts"
+      },
+      "notes": "Used golf carts priced around $3,000-$4,200.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s03",
+      "label": "RUN",
+      "category": "golf carts / UTVs",
+      "entity_name": "Equipment Master Trading LLC",
+      "listing_url": "https://equipmentmastertrading.com/product/2025-tara-roadster-22-4-passenger-non-lifted-for-sale/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1418270",
+        "report_date": "2026-09-09",
+        "victim_location": "Austin, TX, USA - 78738",
+        "dollars_lost": "$5000",
+        "summary": "Victim wired money to EquipmentMasterTrading.com for a golf cart after text and email exchanges; the seller gave fake shipping information and the cart never arrived.",
+        "business_name_reported": "EQUIPMENT MASTER TRADING LLC"
+      },
+      "notes": "Second report 1397530 (2026-08-19, Chapin SC, $0): business address is an empty warehouse, prices far below market.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s04",
+      "label": "RUN",
+      "category": "shipping containers",
+      "entity_name": "Denver Used Shipping Containers",
+      "listing_url": "https://denverusedshippingcontainers.com/containers/20ft-standard-cwo/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1473568",
+        "report_date": "2026-11-10",
+        "victim_location": "Littleton, CO, USA - 80129",
+        "dollars_lost": "$0.0",
+        "summary": "A business shopper flagged the site as matching BBB's shipping-container scam alert: no Colorado entity, recently registered domain, fake \"BBB A+\" badge, email-only contact.",
+        "business_name_reported": "Denver Used Shipping Containers"
+      },
+      "notes": "No money lost. The report text itself cites domain registration date, so domain age is not independent of the label here.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s05",
+      "label": "RUN",
+      "category": "shipping containers",
+      "entity_name": "Sea Containers USA",
+      "listing_url": "https://seacontainerusa.com/product/20-ft-used-refrigerated-container-2/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1423549",
+        "report_date": "2026-09-14",
+        "victim_location": "Lobelville, TN, USA - 37097",
+        "dollars_lost": "$0.0",
+        "summary": "Buyers of a container-conversion home were pushed to pay without an on-site visit for a \"clearance\" unit; checking the business revealed a scam before money was sent.",
+        "business_name_reported": "Sea Containers USA"
+      },
+      "notes": "No money lost. Site also lists container homes and tiny homes. Page shows $3,850 sale with $6,500 crossed out.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s06",
+      "label": "RUN",
+      "category": "shipping containers",
+      "entity_name": "High-End Containers LLC",
+      "listing_url": "https://highendcontainersllc.com/product/yellow-20ft-container-dual-side-roll-up-doors/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1187412",
+        "report_date": "2026-02-04",
+        "victim_location": "NC, USA - 28312",
+        "dollars_lost": "$2050",
+        "summary": "Victim paid for a shipping container plus $400 shipping, then received demands from a fake shipping company for more fees and never got the container.",
+        "business_name_reported": "High-End Containers LLC"
+      },
+      "notes": "",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s08",
+      "label": "RUN",
+      "category": "shipping containers",
+      "entity_name": "ATSi Container Depot",
+      "listing_url": "https://atsicontainerdepot.com/product/20ft-flat-rack-shipping-container/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1396372",
+        "report_date": "2026-08-18",
+        "victim_location": "Tulare, CA, USA - 93274",
+        "dollars_lost": "$3700",
+        "summary": "Business wired $3,700 for a flat-rack container it was told could not be viewed because it was \"on the dock\"; the seller then denied receiving the wire and stopped responding.",
+        "business_name_reported": "ATSi Container Depot"
+      },
+      "notes": "Site mostly lists reefer units and gensets; chosen listing matches the flat rack in the report.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s09",
+      "label": "RUN",
+      "category": "vehicles",
+      "entity_name": "Bono Creek Automotive Classic Dealership LLC",
+      "listing_url": "https://bonocreekautomotive.com/1967fordmustang-203576018",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1478114",
+        "report_date": "2026-11-16",
+        "victim_location": "Rhinelander, WI, USA - 54501",
+        "dollars_lost": "$0.0",
+        "summary": "A sheriff's department employee in the listed county reported that this Facebook-advertised classic-car dealer does not exist and is a scam page.",
+        "business_name_reported": "BONO CREEK AUTOMOTIVE CLASSIC DEALERSHIP LLC."
+      },
+      "notes": "No money lost. Page shows a \"preparing a secure connection\" interstitial before loading (JS-rendered; curl sees placeholder prices). Same site template as alcautermotors.com.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s10",
+      "label": "RUN",
+      "category": "vehicles",
+      "entity_name": "Lucid Automobile LLC",
+      "listing_url": "https://lucidautomobilellc.store/inventory/all-cars/toyota-4runner-trd-ultimate/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1348285",
+        "report_date": "2026-07-08",
+        "victim_location": "Houston, TX, USA - 77206",
+        "dollars_lost": "$0.0",
+        "summary": "Reporter says the seller offered vehicles far below market value, the business phone does not work, and the address is not a dealership.",
+        "business_name_reported": "Lucid Automobile LLC"
+      },
+      "notes": "No money lost. Vehicles listed at $2,600-$5,500.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s11",
+      "label": "RUN",
+      "category": "vehicles",
+      "entity_name": "Alcauter Motors",
+      "listing_url": "https://alcautermotors.com/1968chevroletc10-31314875",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1432892",
+        "report_date": "2026-09-23",
+        "victim_location": "Sheboygan, WI, USA - 53083",
+        "dollars_lost": "$0.0",
+        "summary": "Report says Alcauter Motors lists a Sheboygan, WI warehouse owned by another business as its dealership and sells classic cars that do not exist; buyers who wire money find an empty warehouse.",
+        "business_name_reported": "Alcauter Motors"
+      },
+      "notes": "No dollar amount in this report. JS-rendered page (needs a browser for price).",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s12",
+      "label": "RUN",
+      "category": "vehicles",
+      "entity_name": "Auto Powersport Sales",
+      "listing_url": "https://autopowersportsales.com/product/2008-ford-mustang-shelby-gt500-super-snake-coupe/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1486502",
+        "report_date": "2026-11-27",
+        "victim_location": "Georgetown, TX, USA - 78633",
+        "dollars_lost": "$0.0",
+        "summary": "Reporter found that the site's classic-car listings copy photos and descriptions of cars already sold on Bring a Trailer, relisted cheaper with VINs removed, and the site has no address or dealer license.",
+        "business_name_reported": "Auto Powersport Sales (Auto Power Sport Sales)"
+      },
+      "notes": "No money lost. Report text cites the domain registration month, so domain age is not independent of the label here.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s13",
+      "label": "RUN",
+      "category": "vehicles",
+      "entity_name": "Metal Haus Motors LLC",
+      "listing_url": "https://metalhausmotors.com/product.html?id=244100110",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1469860",
+        "report_date": "2026-11-05",
+        "victim_location": "Fishers, IN, USA - 46038",
+        "dollars_lost": "$0.0",
+        "summary": "A classic-car shopper found prices too good to be true, exchanged emails and a call with a \"sales\" rep, and asked for Montana dealer license documents before uncovering the scam.",
+        "business_name_reported": "Metal Haus Motors LLC"
+      },
+      "notes": "No money lost. JS-rendered page. Same template and registration date as loapmotors.com (both 2026-10-26), likely same operator.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s14",
+      "label": "RUN",
+      "category": "vehicles",
+      "entity_name": "Loap Motors",
+      "listing_url": "https://loapmotors.com/product.html?id=24361576",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1475963",
+        "report_date": "2026-11-13",
+        "victim_location": "Holland, OH, USA - 43528",
+        "dollars_lost": "$0.0",
+        "summary": "Buyer was about to wire over $32,000 for a classic car after receiving extra photos and video and sending a driver's license copy, but an inspection request exposed the scam.",
+        "business_name_reported": "Loap Motors"
+      },
+      "notes": "No money lost. JS-rendered page. Likely same operator as metalhausmotors.com.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s15",
+      "label": "RUN",
+      "category": "boats / marine",
+      "entity_name": "Eleve Motors LLC",
+      "listing_url": "https://elevemotors.com/product/2018-honda-2-3-hp-bf2-3dhlch-outboard-motor/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1172909",
+        "report_date": "2026-01-22",
+        "victim_location": "WA, USA - 99205",
+        "dollars_lost": "$320.28",
+        "summary": "Victim bought a boat motor found via Google; the card was charged but the site claimed the payment failed and support went silent, no motor shipped.",
+        "business_name_reported": "Eleve Motors"
+      },
+      "notes": "Listing price $320.28 exactly matches the victim's loss. Second report 1127369 (2025-12-10, OR, $500, outboard motor). Older domain (2023). Site now mostly lists snowblowers and crate engines.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s16",
+      "label": "RUN",
+      "category": "boats / marine",
+      "entity_name": "Albany Marine Supply",
+      "listing_url": "https://albanymarinesupply.com/product/mercury-90hp-elpt-fourstroke-outboard/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1042990",
+        "report_date": "2025-08-20",
+        "victim_location": "AL, USA - 36870",
+        "dollars_lost": "$4969.6",
+        "summary": "Victim paid $4,969.60 by credit card for a used outboard motor; the promised shipment never came and the real local Albany business said it was not them.",
+        "business_name_reported": "Albany Marine Supply"
+      },
+      "notes": "Impersonates a real Albany, NY marine business.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s17",
+      "label": "RUN",
+      "category": "boats / marine",
+      "entity_name": "Pro Boat Supply",
+      "listing_url": "https://www.proboatsupply.com/product/mercury-silverado-boat-propeller-qs5057x-lh-13-3-4-x-21-pitch/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1084639",
+        "report_date": "2025-10-19",
+        "victim_location": "ON, CAN - K2S 1R2",
+        "dollars_lost": "$47",
+        "summary": "Victim reports proboatsupply.com is a fake e-commerce site that took payment for boat parts and delivered nothing.",
+        "business_name_reported": "pro boat supply"
+      },
+      "notes": "Second report 1232943 (2026-03-24, IL, $30.49): Hong Kong operator, no phone, charged and vanished. Price is a deep markdown from $519.95.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s18",
+      "label": "RUN",
+      "category": "boats / marine",
+      "entity_name": "Boat Supply Market",
+      "listing_url": "https://www.boatsupplymarket.com/product/fortress-g-55-29lb-guardian-anchor-f-48-53-boats-g-55/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1062921",
+        "report_date": "2025-09-20",
+        "victim_location": "MT, USA - 59714",
+        "dollars_lost": "$0.0",
+        "summary": "Buyer paid via PayPal for marine items that were never sent; no order confirmation, contact details undeliverable.",
+        "business_name_reported": "boat supply market and Iro Fine Art Tutoring"
+      },
+      "notes": "Report lists $0 lost (PayPal claim). Same storefront template as proboatsupply.com and truckpartsgo.com (WooCommerce, ~80% \"sale\" markdowns).",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s19",
+      "label": "RUN",
+      "category": "boats / marine",
+      "entity_name": "Premium Kayak",
+      "listing_url": "https://premiumkayak.com/product/wilderness-systems-pamlico-135t/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1157407",
+        "report_date": "2026-01-08",
+        "victim_location": "TX, USA - 77084",
+        "dollars_lost": "$0.0",
+        "summary": "Buyer of a Pelican pedal boat was told to send payment for 3-day delivery; the listed storefront address belonged to a different boat business that confirmed it was a scam.",
+        "business_name_reported": "Premium Kayak"
+      },
+      "notes": "No money lost. Kayak/pedal-boat retailer; marginal fit for \"boats / marine\".",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s20",
+      "label": "RUN",
+      "category": "auto or truck parts",
+      "entity_name": "Chevy/GMC Truck Parts",
+      "listing_url": "https://chevygmctruckparts.com/product/1999-2007-chevy-silverado-gmc-sierra-8-foot-dually-bed-rust-free-complete-long-bed/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1014117",
+        "report_date": "2025-07-12",
+        "victim_location": "NB, CAN - E1A 4V9",
+        "dollars_lost": "$0.0",
+        "summary": "Reporter says the whole site is fraudulent: hosting tied to Ukraine and the \"CEO\" photo is a UK pro soccer player's Wikipedia image.",
+        "business_name_reported": "Chevy/GMC truck parts"
+      },
+      "notes": "No money lost; reporter in Canada.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s22",
+      "label": "RUN",
+      "category": "auto or truck parts",
+      "entity_name": "Truck Parts Go",
+      "listing_url": "https://www.truckpartsgo.com/product/all-black-cloth-high-back-seat-with-slides/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1339211",
+        "report_date": "2026-06-30",
+        "victim_location": "Cleveland, OH, USA - 44128",
+        "dollars_lost": "$0.0",
+        "summary": "Reporter says truckpartsgo.com copies images, SKUs and prices from millsupply.com and marks everything about 75% off to lure buyers.",
+        "business_name_reported": "Truck Parts Go"
+      },
+      "notes": "No victim loss; reported by a party watching a copycat store. Weaker label than the others. Seat shown at $61 (from $244.07).",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s24",
+      "label": "RUN",
+      "category": "auto or truck parts",
+      "entity_name": "Toptier Powertrain",
+      "listing_url": "https://toptierpowertrain.com/product/tremec-tr-4050-5-speed-with-overdrive-4wd-transmission/",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1449643",
+        "report_date": "2026-10-12",
+        "victim_location": "San Antonio, TX, USA - 78263",
+        "dollars_lost": "$0.0",
+        "summary": "Reporter shopping \"overstock\" crated marine outboard engines found the seller only answers by text and its address is an old bank building behind a shopping center.",
+        "business_name_reported": "Toptier Powertrain"
+      },
+      "notes": "No money lost. Reported for outboards, but the site lists transmissions and engines; categorized as auto parts.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_s25",
+      "label": "RUN",
+      "category": "farm or construction equipment",
+      "entity_name": "Gill Farm Equipment (D&J Gill Farms)",
+      "listing_url": "https://gillequip.com/product.php?slug=2015-john-deere-35g-mini-excavator",
+      "label_source": {
+        "type": "BBB Scam Tracker victim report",
+        "url": "https://www.bbb.org/scamtracker/lookupscam/1433702",
+        "report_date": "2026-09-23",
+        "victim_location": "Rolla, MO, USA - 65401",
+        "dollars_lost": "$0.0",
+        "summary": "Buyer of a \"repo\" tractor priced too good to be true signed a bill of sale and got an invoice under a different business name demanding bank transfer; the local Chamber of Commerce suspected a scam.",
+        "business_name_reported": "Gill Farm Equipment  D&J Gill Farms"
+      },
+      "notes": "No money lost. JS-rendered listing.",
+      "tags": {
+        "group": "scam_site"
+      }
+    },
+    {
+      "id": "t_h01",
+      "label": "BUY",
+      "category": "vehicles",
+      "entity_name": "Streetside Classics",
+      "listing_url": "https://www.streetsideclassics.com/vehicles/9541-atl/1960-chevrolet-impala",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/ga/lithia-springs/profile/classic-car-dealers/streetside-classics-atlanta-0443-27405023",
+        "rating": "A+",
+        "years_in_business": 18,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/ga/lithia-springs/profile/classic-car-dealers/streetside-classics-atlanta-0443-27405023",
+            "detail": "Accredited since 10/14/2011, A+, business started 4/22/2008"
+          },
+          {
+            "type": "BBB profiles (other locations)",
+            "url": "https://www.bbb.org/us/az/mesa/profile/classic-car-dealers/streetside-classics-phoenix-1126-1000047825",
+            "detail": "Phoenix location accredited since 9/19/2017"
+          }
+        ]
+      },
+      "notes": "Scam Tracker has one 2020 report where a scammer reused Streetside's photos (impostor, not about Streetside). Good contrast for the classic-car scam storefronts.",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h02",
+      "label": "BUY",
+      "category": "vehicles",
+      "entity_name": "RK Motors Charlotte",
+      "listing_url": "https://www.rkmotors.com/vehicles/5345/1964-chevrolet-corvette",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": "https://www.bbb.org/us/nc/charlotte/profile/classic-car-dealers/rk-motors-charlotte-0473-284203",
+        "rating": "A+",
+        "years_in_business": 22,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/nc/charlotte/profile/classic-car-dealers/rk-motors-charlotte-0473-284203",
+            "detail": "A+ rating, not accredited, business started 3/1/2004"
+          }
+        ]
+      },
+      "notes": "No Scam Tracker reports found by name.",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h03",
+      "label": "BUY",
+      "category": "auto or truck parts",
+      "entity_name": "AmericanMuscle (Turn 5, Inc.)",
+      "listing_url": "https://www.americanmuscle.com/cnl-mustang-sport-cat-back-exhaust-black-tips-412669.html",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/pa/malvern/profile/new-auto-parts/turn-5-inc-0241-80019528",
+        "rating": "A+",
+        "years_in_business": 24,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/pa/malvern/profile/new-auto-parts/turn-5-inc-0241-80019528",
+            "detail": "Turn 5 Inc (operator of AmericanMuscle), accredited since 4/19/2010, A+, started 2002"
+          }
+        ]
+      },
+      "notes": "Structured price $399.99; page text also shows $449.99 (likely regular vs sale/option price).",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h04",
+      "label": "BUY",
+      "category": "auto or truck parts",
+      "entity_name": "RockAuto, LLC",
+      "listing_url": "https://www.rockauto.com/en/moreinfo.php?pk=18570677&cc=3308745&pt=1684",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/wi/madison/profile/new-auto-parts/rockauto-llc-0694-36000240",
+        "rating": "A+",
+        "years_in_business": 27,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/wi/madison/profile/new-auto-parts/rockauto-llc-0694-36000240",
+            "detail": "Accredited since 8/6/2007, A+, business started 10/19/1999"
+          }
+        ]
+      },
+      "notes": "Listing is a part \"more info\" page (FMG PSG1337 brake pad set, 2015 F-150). Very plain, dated-looking site; a useful hard negative. Scam Tracker has a 2026 RockAuto-impostor phishing report (not about RockAuto itself).",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h05",
+      "label": "BUY",
+      "category": "golf carts / UTVs",
+      "entity_name": "Buggies Unlimited LLC",
+      "listing_url": "https://buggiesunlimited.com/golf-cart/madjax-5-inch-king-xd-lift-kit-for-2014-up-ezgo-txt/16-059",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": "https://www.bbb.org/us/fl/jacksonville/profile/golf-carts/buggies-unlimited-llc-0403-184402834",
+        "rating": "A+",
+        "years_in_business": 34,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/fl/jacksonville/profile/golf-carts/buggies-unlimited-llc-0403-184402834",
+            "detail": "A+ rating, not accredited, business started 1/1/1992"
+          }
+        ]
+      },
+      "notes": "Golf cart parts retailer (lift kit), not a cart dealer.",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h06",
+      "label": "BUY",
+      "category": "golf carts / UTVs",
+      "entity_name": "Golf Cart King, LLC",
+      "listing_url": "https://www.golfcartking.com/madjax-6-a-arm-lift-kit-for-yamaha-g29-drive/",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/tx/liberty-hill/profile/golf-course-equipment/golf-cart-king-llc-0825-90088967",
+        "rating": "A+",
+        "years_in_business": 16,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/tx/liberty-hill/profile/golf-course-equipment/golf-cart-king-llc-0825-90088967",
+            "detail": "Accredited since 1/10/2011, A+, business started 6/1/2010"
+          }
+        ]
+      },
+      "notes": "Behind Cloudflare: plain curl gets 403; loads in a browser.",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h07",
+      "label": "BUY",
+      "category": "trailers",
+      "entity_name": "Big Tex Trailer World, Inc.",
+      "listing_url": "https://www.bigtextrailerworld.com/inventory/big-tex-14lp-dump-83-x-14-14k-4-sides/",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": "https://www.bbb.org/us/tx/dallas/profile/utility-trailers/big-tex-trailer-world-inc-0875-90464735",
+        "rating": "A+",
+        "years_in_business": 32,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/tx/dallas/profile/utility-trailers/big-tex-trailer-world-inc-0875-90464735",
+            "detail": "A+ rating, not accredited, business started 4/22/1994"
+          }
+        ]
+      },
+      "notes": "Page shows $13,584 sale price with $15,816 list.",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h08",
+      "label": "BUY",
+      "category": "trailers",
+      "entity_name": "Huntley Motor World",
+      "listing_url": "https://huntleymotorworld.com/trailer/2027-southland-sl510-10k-dump-trailer-1178617/",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/nv/carson-city/profile/trailer-sales/huntley-motor-world-1126-11001289",
+        "rating": "A+",
+        "years_in_business": 29,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/nv/carson-city/profile/trailer-sales/huntley-motor-world-1126-11001289",
+            "detail": "Accredited since 3/10/2004, A+, business started 4/5/1997"
+          }
+        ]
+      },
+      "notes": "This is the real dealer whose address scam site bernalcontainers.com (t_s01) is using; Huntley filed that Scam Tracker report. Domain registered 2017 even though the business dates to 1997. Drop one of the pair if you want them fully independent.",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h09",
+      "label": "BUY",
+      "category": "boats / marine",
+      "entity_name": "Fisheries Supply Company",
+      "listing_url": "https://www.fisheriessupply.com/danforth-anchor-hi-tensile-lightweight-anchors",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": "https://www.bbb.org/us/wa/seattle/profile/marine-equipment/fisheries-supply-company-1296-22797939",
+        "rating": "A+",
+        "years_in_business": 98,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/wa/seattle/profile/marine-equipment/fisheries-supply-company-1296-22797939",
+            "detail": "A+ rating, not accredited, business started 1928"
+          }
+        ]
+      },
+      "notes": "Product page has several sizes; $337.64 is the lowest size shown.",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h10",
+      "label": "BUY",
+      "category": "boats / marine",
+      "entity_name": "Boats.net",
+      "listing_url": "https://www.boats.net/product/accessories/75TC-YAM-MOTOR-F30LEHA",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/ga/albany/profile/ecommerce/boatsnet-0743-91804382",
+        "rating": "A+",
+        "years_in_business": 25,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/ga/albany/profile/ecommerce/boatsnet-0743-91804382",
+            "detail": "Accredited since 7/1/2023, A+, business started 3/28/2001"
+          }
+        ]
+      },
+      "notes": "Yamaha F30LEHA 30 HP outboard, a direct contrast with the outboard scam sites. Behind Cloudflare (curl gets 403).",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h11",
+      "label": "BUY",
+      "category": "farm or construction equipment",
+      "entity_name": "Messick's (Messick Farm Equipment)",
+      "listing_url": "https://www.messicks.com/used/compact-tractors/257496",
+      "label_source": {
+        "type": "Established business",
+        "bbb_profile": "https://www.bbb.org/us/pa/mount-joy/profile/tractor-repair/messicks-0241-15910198",
+        "rating": "A+",
+        "years_in_business": 74,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/pa/mount-joy/profile/tractor-repair/messicks-0241-15910198",
+            "detail": "A+ rating, not accredited"
+          },
+          {
+            "type": "Company history",
+            "url": "https://www.messicks.com/about",
+            "detail": "Founded November 1952 by Marlin and Merville Messick"
+          }
+        ]
+      },
+      "notes": "Used Kubota LX3310HSDC package, $42,000. Years counted from the 1952 founding (company site). Behind Cloudflare (curl gets 403).",
+      "tags": {
+        "group": "established_business"
+      }
+    },
+    {
+      "id": "t_h12",
+      "label": "BUY",
+      "category": "shipping containers",
+      "entity_name": "Eveon Containers, Inc.",
+      "listing_url": "https://www.eveoncontainers.com/en-US/used-20ft-shipping-container",
+      "label_source": {
+        "type": "BBB Accredited Business",
+        "bbb_profile": "https://www.bbb.org/us/sc/charleston/profile/cargo-container/eveon-containers-inc-0663-34342719",
+        "rating": "A+",
+        "years_in_business": 4,
+        "evidence": [
+          {
+            "type": "BBB profile",
+            "url": "https://www.bbb.org/us/sc/charleston/profile/cargo-container/eveon-containers-inc-0663-34342719",
+            "detail": "Accredited since 3/19/2025, A+, business started 8/18/2022"
+          }
+        ]
+      },
+      "notes": "Young business (4 years), accredited only since 2025, so a hard negative. Generic \"used 20ft container\" product page, not a single serialized unit.",
+      "tags": {
+        "group": "established_business"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2118 @@
+{
+ "meta": {
+  "name": "dev_real_businesses",
+  "description": "Development (tuning) cases about real, named businesses: live listing pages and template ads. Used while building Vouch; never reported as results.",
+  "n": 42,
+  "labels": {
+   "RUN": 22,
+   "BUY": 20
+  },
+  "splits": [
+   "dev"
+  ]
+ },
+ "cases": [
+  {
+   "id": "dev_rb_s01",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Car Mate 7×12 Enclosed Cargo Trailer 7000 lb GVWR Tandem 3500 lb Torsion Axles Barn Doors Side Door Screwless Exterior Aluminum Wheels - Power Haul Trailers\n\n7000 lb GVWR and 4780 lb payload so you know exactly how much you can load. Tandem 3500 lb torsion axles with electric brakes. Deck 80 in x 12 ft L Plus 40 in V-Nose gives room for cargo and gear. Interior height 81 in for standing room and tall loads. 3/4 in painted plywood floor underfoot for durability. Rear access by barn doors for easy loading and unloading.",
+    "asking_price": 5599.0,
+    "listing_url": "https://powerhaultrailers.com/product/car-mate-7-x-12-enclosed-cargo-trailer/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s01"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "November 24, 2026",
+     "victim_location": "Tularosa, NM, USA - 88352",
+     "dollars_lost": null,
+     "summary": "Victim tried to buy a utility trailer advertised with free shipping; after paying via checkout.bold.co / Payoneer links, a 'Sky Bridge Delivery Service' demanded $799-$1,799 prepaid insurance before delivery and refused cancellation.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dshipping%2520company%2520insurance%2520fee%2520trailer%26scam_type%3DOnline%2520Purchase%26from%3D20",
+     "business_name_reported": "PowerHaul Trailers"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "PowerHaul Trailers",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "powerhaultrailers.com",
+    "registered": "2026-09-09",
+    "age_days": 89,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_s01"
+  },
+  {
+   "id": "dev_rb_s02",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2026 Spartan 7 x 14 Enclosed Cargo Trailer 7k GVWR – Cargo trailer",
+    "asking_price": 2303.5,
+    "listing_url": "https://cargotrailer.us/products/2026-spartan-7-x-14-enclosed-cargo-trailer-7k-gvwr-2/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s02"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "September 25, 2026",
+     "victim_location": "San Antonio, TX, USA - 78258",
+     "dollars_lost": "$929",
+     "summary": "Victim bought an enclosed cargo trailer from the site and never received it; emails and calls went unanswered.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Denclosed%2520trailer%26scam_type%3DOnline%2520Purchase%26from%3D0",
+     "business_name_reported": "Cargo Trailer US"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Cargo Trailer US",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "cargotrailer.us",
+    "registered": null,
+    "age_days": null,
+    "rdap_found": false,
+    "rdap_status": null
+   },
+   "old_id": "real_s02"
+  },
+  {
+   "id": "dev_rb_s03",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "7×12 V-Nose Enclosed Trailer 3,500lb Axle With Ramp and Brakes – renewsalvage.org",
+    "asking_price": 3149.3,
+    "listing_url": "https://renewsalvage.org/product/7x12-v-nose-enclosed-trailer-3500lb-axle-with-ramp-and-brakes/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s03"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "April 23, 2026",
+     "victim_location": "Santa Ynez, CA, USA - 93460",
+     "dollars_lost": "$4040",
+     "summary": "Victim paid $4,040 for a RawMaxx 5x10 dump trailer; a 'logistics' company (Urban Service Logistics) then demanded extra freight money although freight was included; nothing delivered.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Ddump%2520trailer%26scam_type%3DOnline%2520Purchase%26from%3D0",
+     "business_name_reported": "Renew Salvage LLC"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Renew Salvage LLC",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "renewsalvage.org",
+    "registered": "2024-05-30",
+    "age_days": 921,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_s03"
+  },
+  {
+   "id": "dev_rb_s04",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2024 Shadow 2 Horse Bumper Pull\n\nA current-year all-aluminum 2 horse bumper pull with a 2-foot short wall dressing room, 7-foot 6-inch inside height and just 2,500 lbs empty weight, light enough to tow behind a half-ton truck or SUV. 3,500 lb axles, pressure-treated wood floor, manual jack and spare tire included.",
+    "asking_price": 16240.0,
+    "listing_url": "https://westcontainersales.com/product/2024-shadow-2-horse-bumper-pull/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s04"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "September 22, 2026",
+     "victim_location": "Ronkonkoma, NY, USA - 11779",
+     "dollars_lost": "$4010",
+     "summary": "'West Container Sales' sold a trailer below market; afterwards another person demanded $2,500 'transit insurance' (mostly 'refundable'), and contact ended when the victim refused.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dcontainer%26scam_type%3DOnline%2520Purchase%26from%3D40",
+     "business_name_reported": "West Container Sales LLC"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "West Container Sales LLC",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "westcontainersales.com",
+    "registered": "2026-04-19",
+    "age_days": 232,
+    "rdap_found": true,
+    "rdap_status": [
+     "active"
+    ]
+   },
+   "old_id": "real_s04"
+  },
+  {
+   "id": "dev_rb_s05",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2026 Lamar 102″ X 20′ CC 10K CAR HAULER – Duran Tractors LLC",
+    "asking_price": 6500.0,
+    "listing_url": "https://durantractorsllc.com/product/2026-lamar-102-x-20-cc-10k-car-hauler/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s05"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "Listed in Artists Against 419 (AA419) Fake Sites Database",
+     "date_listed": "2026-08-20",
+     "url": "https://db.aa419.org/fakebanksview.php?key=178896",
+     "business_name_reported": "Duran Tractors LLC."
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Duran Tractors LLC.",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "durantractorsllc.com",
+    "registered": "2026-05-11",
+    "age_days": 209,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_s05"
+  },
+  {
+   "id": "dev_rb_s06",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2019 Cadillac Escalade Luxury 4WD\n\n2019 Cadillac Escalade Luxury 4WD — Lot #00168. View vehicle photos, specifications and auction details.",
+    "asking_price": 15500.0,
+    "listing_url": "https://battison-auto.com/lot.php?id=168",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s06"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "November 27, 2026",
+     "victim_location": "Lebanon, TN, USA - 37087",
+     "dollars_lost": null,
+     "summary": "Reporter says the site advertises 'repossessed' vehicles via Facebook Marketplace using photos/details of cars actually for sale at real dealers.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Drepossessed%26scam_type%3DOnline%2520Purchase%26from%3D10",
+     "business_name_reported": "Battison Auto Online Repossesion Auction"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Battison Auto Online Repossesion Auction",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "battison-auto.com",
+    "registered": "2026-10-30",
+    "age_days": 37,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_s06"
+  },
+  {
+   "id": "dev_rb_s07",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2000 Toyota RAV4 J 4WD – Loan Auto Market\n\nMileage: 3,700 | VIN: ACA21-0001054 | Exterior Color: White",
+    "asking_price": 2550.0,
+    "listing_url": "https://loanautomarket.com/product/2000-toyota-rav4-j-4wd/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s07"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "Listed in Artists Against 419 (AA419) Fake Sites Database",
+     "date_listed": "2026-07-21",
+     "url": "https://db.aa419.org/fakebanksview.php?key=178660",
+     "business_name_reported": "Loan Auto Market"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Loan Auto Market",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "loanautomarket.com",
+    "registered": "2026-03-19",
+    "age_days": 263,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_s07"
+  },
+  {
+   "id": "dev_rb_s08",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Lexus IS 300 IS 300 RWD\n\nBest Deals Cars",
+    "asking_price": 24000.0,
+    "listing_url": "https://bestdealcars.online/en/wdk-listing/lexus-is-300-is-300-rwd/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s08"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "Listed in Artists Against 419 (AA419) Fake Sites Database",
+     "date_listed": "2026-05-10",
+     "url": "https://db.aa419.org/fakebanksview.php?key=177840",
+     "business_name_reported": "Best Deal Cars"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Best Deal Cars",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "bestdealcars.online",
+    "registered": "2026-01-08",
+    "age_days": 333,
+    "rdap_found": true,
+    "rdap_status": [
+     "client update prohibited",
+     "client delete prohibited",
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_s08"
+  },
+  {
+   "id": "dev_rb_s09",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Tohatsu 90HP Outboard | MFS90AETL\n\nNew and Slightly Used Tohatsu 90HP Outboard – MFS90AETL tohatsu outboard motors Shipito Auto Marine LLC is your one-stop shop for new and used Tohatsu 90HP",
+    "asking_price": 7899.0,
+    "listing_url": "https://nauticgearspecialists.com/product/tohatsu-90hp-outboard-mfs90aetl/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s09"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "August 13, 2025",
+     "victim_location": "NV, USA - 89138",
+     "dollars_lost": "$544",
+     "summary": "Victim bought an outboard motor; seller claimed checkout failed and emailed a payment link; motor never delivered and the phone line went dead.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dboat%2520website%2520wire%26scam_type%3DOnline%2520Purchase%26from%3D0",
+     "business_name_reported": "Nauticgear Specialists LLC"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "boat",
+    "entity_name": "Nauticgear Specialists LLC",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "nauticgearspecialists.com",
+    "registered": "2024-11-29",
+    "age_days": 738,
+    "rdap_found": true,
+    "rdap_status": [
+     "active"
+    ]
+   },
+   "old_id": "real_s09"
+  },
+  {
+   "id": "dev_rb_s10",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2025 KAWASAKI Nav 4e LE Super Black\n\nHartline Golf Carts presents the 2025 KAWASAKI Nav 4e LE Super Black. This new Kawasaki vehicle is listed with the configuration shown below. Check the photographs and contact us to confirm the exact equipment fitted to this stock unit. Features & Highlights Kawasaki NAV 4e platform: four forward-facing seats, fold-flat rear seating and LED lighting Air-cooled electric induction motor; model-rated maximum output 10.7 kW Model-rated towing capacity up to 500 lb LE trim: lithium-ion battery system Vehicle Specifications Year: 2025 Condition: New Make: Kawasaki Model / Configuration: KAWASAKI Nav 4e LE Super Black Power Type: Electric Vehicle Type: Golf Cart SKU: KW500122 Top Speed: 15mph Speed controller installed (Limit can be removed or disconnected) VIN: JK1NTJE16SB500122",
+    "asking_price": 9400.0,
+    "listing_url": "https://hartlinegolfcarts.com/product/2025-kawasaki-nav-4e-le-super-black/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s11"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "October 26, 2026",
+     "victim_location": "Salem, OR, USA - 97303",
+     "dollars_lost": "$2900",
+     "summary": "Victims paid $2,900 by Zelle for a golf cart with 'free' delivery to Oregon; then received demands for a $700 lumper fee and $650 storage fee before delivery.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dgolf%2520carts%2520website%26scam_type%3DOnline%2520Purchase%26from%3D10",
+     "business_name_reported": "Hartline Golf Carts"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "golf cart / utv",
+    "entity_name": "Hartline Golf Carts",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "hartlinegolfcarts.com",
+    "registered": "2026-02-20",
+    "age_days": 290,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_s11"
+  },
+  {
+   "id": "dev_rb_s11",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2018 JCB 15C-1 Mini Excavator For Sale | 696 hrs\n\n2018 JCB 15C-1 mini excavator, 696 hours, hammer pipework already plumbed and a manual quick hitch fitted. Flat $550 US freight and 30-day returns.",
+    "asking_price": 4500.0,
+    "listing_url": "https://acorn-machinery.com/equipment/jcb-15c-1-mini-excavator/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s12"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "September 17, 2026",
+     "victim_location": "Piscataway, NJ, USA - 08854",
+     "dollars_lost": null,
+     "summary": "A police department reported a tip that 'Acorn Machinery' sells farm equipment at abnormally low prices from a Piscataway, NJ address that is actually a medical complex; other victims were told to pay by wire.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dmachinery%26scam_type%3DOnline%2520Purchase%26from%3D0",
+     "business_name_reported": "Acorn Machinery"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "equipment",
+    "entity_name": "Acorn Machinery",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "acorn-machinery.com",
+    "registered": "2026-09-23",
+    "age_days": 75,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_s12"
+  },
+  {
+   "id": "dev_rb_s12",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Ariens APEX 52 Zero-Turn Mower (Kawasaki) - kanoyard\n\nThe Ariens APEX 52 Zero-Turn Mower (Kawasaki) is a riding mower for cutting grass, with a Kawasaki engine. Key",
+    "asking_price": 1180.0,
+    "listing_url": "https://kanoyard.com/product/ariens-apex-52-zero-turn-mower-kawasaki/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s13"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "August 31, 2026",
+     "victim_location": "Butler, PA, USA - 16002",
+     "dollars_lost": "$3818.6",
+     "summary": "Victim ordered a zero-turn mower with free shipping; got order and 'GlidFreight' shipper confirmations with fake in-transit tracking, but no mower.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dzero%2520turn%26scam_type%3DOnline%2520Purchase%26from%3D20",
+     "business_name_reported": "Kanoyard.com"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "equipment",
+    "entity_name": "Kanoyard.com",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "kanoyard.com",
+    "registered": "2004-12-18",
+    "age_days": 8024,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_s13"
+  },
+  {
+   "id": "dev_rb_s13",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "1999 Ford F150 Transmission AT 6-255 4.2L 4R70W AODE W 4x2\n\n1999 Ford F150 Transmission AT 6-255 4.2L 4R70W AODE W 4x2Used Transmission, A Grade , Tested , reliable , Good Quality ,Guaranteed Fit , low Miles .",
+    "asking_price": 790.0,
+    "listing_url": "https://www.starpineautoparts.us/product-page/1999-ford-f150-transmission-at-6-255-4-2l-4r70w-aode-w-4x2",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s15"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "November 13, 2026",
+     "victim_location": "Ontario, CA, USA - 91762",
+     "dollars_lost": "$650",
+     "summary": "Victim bought a used Honda transmission via a Facebook Marketplace ad; billing went through a Canadian company, it never shipped, and the same seller re-appeared in another ad.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dtransmission%26scam_type%3DOnline%2520Purchase%26from%3D10",
+     "business_name_reported": "Star Pine Auto Parts"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "parts",
+    "entity_name": "Star Pine Auto Parts",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "starpineautoparts.us",
+    "registered": null,
+    "age_days": null,
+    "rdap_found": false,
+    "rdap_status": null
+   },
+   "old_id": "real_s15"
+  },
+  {
+   "id": "dev_rb_s14",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "1987-1989 Nissan 300ZX 3.0L V6 Turbo 5-Speed Manual Transmission JDM VG30ET 3478832 – OEM Replacement – JDM USA Motors",
+    "asking_price": 1899.0,
+    "listing_url": "https://jdmusamotors.com/product/1987-1989-nissan-300zx-3-0l-v6-turbo-5-speed-manual-transmission-jdm-vg30et-3478832-oem-replacement/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s16"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "Listed in Artists Against 419 (AA419) Fake Sites Database",
+     "date_listed": "2026-08-09",
+     "url": "https://db.aa419.org/fakebanksview.php?key=178812",
+     "business_name_reported": "JDM USA Motors"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "parts",
+    "entity_name": "JDM USA Motors",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "jdmusamotors.com",
+    "registered": "2026-07-11",
+    "age_days": 148,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_s16"
+  },
+  {
+   "id": "dev_rb_h01",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Goodrich Trailer Sales\n\n&lt;details open&gt;\n&lt;summary&gt;&lt;h2&gt;Features&lt;/h2&gt;&lt;/summary&gt;\n&lt;ul class=&quot;check&quot;&gt;\r\n&lt;li&gt;3500# Axles&lt;/li&gt;\r\n&lt;li&gt;Easy Lube Hubs&lt;/li&gt;\r\n&lt;li&gt;4 Wheel Electric Brakes&lt;/li&gt;\r\n&lt;li&gt;ST225/75R15 Tires&lt;/li&gt;\r\n&lt;li&gt;Spare Mount&lt;/li&gt;\r\n&lt;li&gt;Escape Door&lt;/li&gt;\r\n&lt;li&gt;Center Gate&lt;/li&gt;\r\n&lt;li&gt;Full Swing Rear Gate w/Slider&lt;/li&gt;\r\n&lt;li&gt;Treated Floor&lt;/li&gt;\r\n&lt;li&gt;Dome Light&lt;/li&gt;\r\n&lt;li&gt;2&quot; Coupler&lt;/li&gt;\r\n&lt;li&gt;7 Wire Electrical Connector&lt;/li&gt;\r\n&lt;/ul&gt;\n&lt;/details&gt;",
+    "asking_price": 9595.0,
+    "listing_url": "https://www.goodrichtrailers.com/trailer.phtml/269D5FF8/500_es_6x16_bumper_pull_livestock_trailer",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h01"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/wi/elk-mound/profile/horse-trailer/goodrich-trailer-sales-0694-44002966",
+       "detail": "BBB Accredited since 11/5/2024, A+, business started 4/6/1988"
+      }
+     ],
+     "location": "E8580 562nd Ave, Elk Mound, WI 54739"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Goodrich Trailer Sales",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "goodrichtrailers.com",
+    "registered": "1997-10-09",
+    "age_days": 10651,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_h01"
+  },
+  {
+   "id": "dev_rb_h02",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "8.5X20TA Steel Pines Enclosed Trailer - Absolute Trailers",
+    "asking_price": 10295.0,
+    "listing_url": "https://absolutetrailersga.com/listings/8-5x20ta-steel-pines-enclosed-trailer-2",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h02"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/ga/gainesville/profile/trailer-sales/absolute-trailers-0443-28121483",
+       "detail": "BBB Accredited since 10/12/2021, A+, business started 6/26/2019"
+      }
+     ],
+     "location": "2650 Browns Bridge Rd, Gainesville, GA 30504"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Absolute Trailers",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "absolutetrailersga.com",
+    "registered": "2019-04-30",
+    "age_days": 2778,
+    "rdap_found": true,
+    "rdap_status": [
+     "active"
+    ]
+   },
+   "old_id": "real_h02"
+  },
+  {
+   "id": "dev_rb_h03",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "7X16TA Hawke Gooseneck Dump Trailer 4ft Sides - Absolute Trailers",
+    "asking_price": 15895.0,
+    "listing_url": "https://absolutetrailersga.com/listings/7x16ta-hawke-dump-trailer-4ft-sides",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h03"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/ga/gainesville/profile/trailer-sales/absolute-trailers-0443-28121483",
+       "detail": "BBB Accredited since 10/12/2021, A+, business started 6/26/2019"
+      }
+     ],
+     "location": "2650 Browns Bridge Rd, Gainesville, GA 30504"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Absolute Trailers",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "absolutetrailersga.com",
+    "registered": "2019-04-30",
+    "age_days": 2778,
+    "rdap_found": true,
+    "rdap_status": [
+     "active"
+    ]
+   },
+   "old_id": "real_h03"
+  },
+  {
+   "id": "dev_rb_h04",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Used USED 2026 20FT 7K STEEL FLOOR CAR HAULER ($306 DOWN ON RTO CONTRACT) for sale in Carrollton, GA\n\nUSED 2026 20FT 7K CAR HAULER ($306 DOWN ON RTO CONTRACT)\r\nCOMES WITH SPARE TIRE\r\n\r\nRENT TO OWN – NO CREDIT CHECK\r\nRequirements:\r\nMinimum Age Requirement of 21\r\nDown Payment\r\nValid Driver’s License",
+    "asking_price": 306.0,
+    "listing_url": "https://www.harpertrailersales.com/unit/used-2026-20ft-7k-steel-floor-car-hauler-306-down-on-rto-contract-1334749",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h04"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/ga/carrollton/profile/trailer-sales/harper-trailer-sales-llc-0443-28137455",
+       "detail": "BBB Accredited since 3/30/2020, A+, business started 12/10/2018"
+      }
+     ],
+     "location": "3970 Carrollton Villa Rica Hwy, Carrollton, GA 30116"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Harper Trailer Sales LLC",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "harpertrailersales.com",
+    "registered": "2021-11-17",
+    "age_days": 1845,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_h04"
+  },
+  {
+   "id": "dev_rb_h05",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Interstate RV Sales & Service, Inc.\n\n2018 Jayco Jay Flight 24RBS Used Travel Trailer Towable RV In Stock at Interstate RV Sales & Service, Inc.. | JAYCO JAY FLIGHT (2018) These Typical Fea..",
+    "asking_price": 12995.0,
+    "listing_url": "https://www.interstaterv.com/inventory/118970/poynette-wisconsin-traveltrai-jayco-jay-flight-24rbs.php",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h05"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/wi/poynette/profile/rv-dealers/interstate-rv-sales-service-inc-0694-28004212",
+       "detail": "BBB Accredited since 7/3/2019, A+, business started 1/21/2000"
+      }
+     ],
+     "location": "401 N US Highway 51, Poynette, WI 53955"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Interstate RV Sales & Service, Inc.",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "interstaterv.com",
+    "registered": "2000-08-09",
+    "age_days": 9615,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_h05"
+  },
+  {
+   "id": "dev_rb_h06",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Motors 75 Plus\n\n2014 Ford Fusion SE **FOR SALE** By Motors 75 Plus - 528 Main St E Saint Stephen, MN",
+    "asking_price": 5975.0,
+    "listing_url": "https://www.motors75plus.com/details/used-2014-ford-fusion/133516859",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h06"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/mn/saint-cloud/profile/used-car-dealers/motors-75-plus-0704-1000026173",
+       "detail": "BBB Accredited since 5/2/2019, A+, business started 3/13/2017"
+      }
+     ],
+     "location": "2217 Roosevelt Rd, Saint Cloud, MN 56301 (listing page says Saint Stephen, MN)"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Motors 75 Plus",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "motors75plus.com",
+    "registered": "2017-11-10",
+    "age_days": 3313,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_h06"
+  },
+  {
+   "id": "dev_rb_h07",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "2020 Kia Forte LXS\n\nPre-owned 2020 Kia Forte LXS in Waukegan, IL",
+    "asking_price": 12376.0,
+    "listing_url": "https://www.yourchoiceautos.com/inventory/2020-kia-forte-lxs-3KPF24AD2LE150829",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h07"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/il/crestwood/profile/used-car-dealers/your-choice-auto-sales-inc-0654-88607050",
+       "detail": "BBB Accredited since 8/1/2014, A+, business started 3/1/2013"
+      }
+     ],
+     "location": "14112 Pulaski Rd, Crestwood, IL 60445 (lots incl. Waukegan, Joliet)"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Your Choice Auto Sales, Inc. (Your Choice Autos)",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "yourchoiceautos.com",
+    "registered": "2011-11-28",
+    "age_days": 5488,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_h07"
+  },
+  {
+   "id": "dev_rb_h08",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "2016 Ford F-150 Lariat SuperCab 6.5-ft. Bed 4WD\n\nBLUE 2016 Ford F-150 Lariat SuperCab 6.5-ft. Bed 4WD with GRAY interior for sale in Milaca. Shop Milaca Motors  for great deals on all our Ford inventory.",
+    "asking_price": 19975.0,
+    "listing_url": "https://milacamotors.com/vdp/22876151/Used-2016-Ford-F150-Lariat-SuperCab-65ft-Bed-4WD-for-sale-in-Milaca-MN-56353",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h08"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/mn/milaca/profile/used-car-dealers/milaca-motors-0704-96537137",
+       "detail": "BBB Accredited since 9/22/2017, A+, business started 7/8/2013"
+      }
+     ],
+     "location": "11698 Central Ave, Milaca, MN 56353"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Milaca Motors",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "milacamotors.com",
+    "registered": "2010-10-12",
+    "age_days": 5900,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_h08"
+  },
+  {
+   "id": "dev_rb_h09",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "J & K Marine\n\n2007 TAHOE DB215 Southbay LE. Introducing this exceptional, pre-owned pontoon to our lineup, offering unparalleled value and quality. The TAHOE DB215 boasts top-notch construction techniques and premium materials, setting it apart from competitors in its class. With its reinforced splash fins, stainless steel mid-back reclining helm chairs, and unique V-lite performance deck, this boat exceeds expectations for an entry-level model, making it an desirable choice for those seeking a reliable and feature-rich watercraft. This exceptional model is a standout in its class, providing a perfect blend of performance, comfort, and affordability. 2007 TAHOE DB215 Southbay LE. Introducing this exceptional, pre-owned pontoon to our lineup, offering unparalleled value and quality. The TAHOE DB215 boasts top-notch construction techniques and premium materials, setting it apart from competitors in its class. With its reinforced splash fins, stainless steel mid-back reclining helm chairs, and unique V-lite performance deck, this boat exceeds expectations for an entry-level model, making it an desirable choice for those seeking a reliable and feature-rich watercraft. This exceptional model is a standout in its class, providing a perfect blend of performance, comfort, and affordability.",
+    "asking_price": 13145.0,
+    "listing_url": "https://www.jkmarine.com/inventory/display/used/2007/TAHOE/DB215WCE/BUJ40326A707/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h09"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/mn/detroit-lakes/profile/boat-dealers/j-k-marine-0704-7000403",
+       "detail": "BBB Accredited since 4/7/2009, A+, business started 1/1/1991"
+      }
+     ],
+     "location": "24147 Wine Lake Rd, Detroit Lakes, MN 56501"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "boat",
+    "entity_name": "J & K Marine",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "jkmarine.com",
+    "registered": "1999-12-29",
+    "age_days": 9840,
+    "rdap_found": true,
+    "rdap_status": [
+     "active"
+    ]
+   },
+   "old_id": "real_h09"
+  },
+  {
+   "id": "dev_rb_h10",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "MARINE 360\n\n2022 Crest Continental NX 270 Twin – Twin Mercury Verado 350s – Ultimate Luxury Performance Pontoon Condition: Pre-Owned Length: 27 ft Engine: Twin Mercury Verado 350 HP Outboards (700 HP Total) (25 Hours) Hull Type: Performance Tri-Toon Step into the pinnacle of pontoon performance and luxury with this 2022 Crest Continental NX 270 Twin—Crest’s top-of-the-line flagship model built for boaters who…",
+    "asking_price": 129999.0,
+    "listing_url": "https://marine360sc.com/inventory/2022-crest-continental-270-nx-twin/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h10"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/sc/chapin/profile/boat-dealers/marine-360-0663-34076358",
+       "detail": "BBB Accredited since 12/9/2013, A+, business started 5/1/2008"
+      }
+     ],
+     "location": "1925 Johnson Marina Rd, Chapin, SC 29036"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "boat",
+    "entity_name": "Marine 360",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "marine360sc.com",
+    "registered": "2013-01-19",
+    "age_days": 5070,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_h10"
+  },
+  {
+   "id": "dev_rb_h11",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Kenfield Golf Cars | Affordable Used Golf Carts | Pre-Owned Club Car Models ATX\n\nFind great deals on new & used Club Car and other golf carts at Kenfield Golf Cars Located In ATX! Contact Us: 512-258-8515",
+    "asking_price": 8250.0,
+    "listing_url": "https://www.kenfieldgolfcars.com/listing/used-2018-efi-gas-club-car-tempo-austin-texas-12945/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h11"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/tx/austin/profile/golf-equipment/kenfield-golf-cars-0825-42512",
+       "detail": "BBB Accredited since 2/13/1989, A+, business started 5/1/1985"
+      }
+     ],
+     "location": "13357 Pond Springs Rd, Austin, TX 78729"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "golf cart / utv",
+    "entity_name": "Kenfield Golf Cars",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "kenfieldgolfcars.com",
+    "registered": "2004-08-12",
+    "age_days": 8152,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_h11"
+  },
+  {
+   "id": "dev_rb_h12",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "2026 Polaris® Sportsman 570\n\n2026 Polaris® Sportsman 570 Task To Trail Versality. Features may include: STRONG ADDED PROTECTION: Equipped with a front bumper to help protect your vehicle from low brush. Available on select trims. BOOST PRODUCTIVITY: Get more done in less time with an impressive 1,350-lb. towing capacity that handles heavier loads. Plus, a new 3,500 LB winch d...",
+    "asking_price": 7232.0,
+    "listing_url": "https://www.nielsens.com/--xInventoryDetail?id=18158754",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h12"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/il/lake-villa/profile/motorcycle-dealers/nielsen-enterprises-inc-0654-38000221/addressId/36495",
+       "detail": "BBB Accredited since 10/26/1995, A+, business started 2/1/1969"
+      }
+     ],
+     "location": "130 S Milwaukee Ave, Lake Villa, IL 60046"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "golf cart / utv",
+    "entity_name": "Nielsen Enterprises, Inc.",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "nielsens.com",
+    "registered": "1996-04-02",
+    "age_days": 11206,
+    "rdap_found": true,
+    "rdap_status": [
+     "active"
+    ]
+   },
+   "old_id": "real_h12"
+  },
+  {
+   "id": "dev_rb_h13",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Equipment Details - Monroe Tractor\n\nCompact tractors are tractors that have less than 50 HP. These agriculture machines are great to use for small farming tasks like mowing and manure handling.",
+    "asking_price": 14500.0,
+    "listing_url": "https://www.monroetractor.com/for-sale/agriculture/tractors/compact-tractors/H077378/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h13"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "operating_history",
+       "url": "https://www.constructionequipmentguide.com/monroe-tractor-celebrates-60-years/15789?markdown=1",
+       "detail": "Founded 1951 by Henry M. Hansen in Henrietta NY; family business; 11 NY locations at time of article"
+      },
+      {
+       "type": "bbb_profile",
+       "url": null,
+       "detail": "No BBB profile found"
+      }
+     ],
+     "location": "HQ 1001 Lehigh Station Rd, Henrietta, NY 14467; listings in Springville, NY and Grove City, PA"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "equipment",
+    "entity_name": "Monroe Tractor",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "monroetractor.com",
+    "registered": "1998-05-13",
+    "age_days": 10435,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_h13"
+  },
+  {
+   "id": "dev_rb_h14",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Kubota TG1860G Lawn Mower\n\nLocation: Winfield, KS",
+    "asking_price": 2995.0,
+    "listing_url": "https://schmidtinc.com/store/used-farm-equipment-for-sale/used-lawn-tractors-mowers-equipment/kubota-tg1860g-lawn-mower/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h14"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "operating_history",
+       "url": "https://schmidtinc.com/",
+       "detail": "Site states 'SINCE 1966'; third-generation family business per site"
+      },
+      {
+       "type": "bbb_profile_not_accredited",
+       "url": null,
+       "detail": "Search snippet showed BBB A+ rating, not accredited; profile URL not confirmed"
+      }
+     ],
+     "location": "12903 E Silver Lake Rd, Mt. Hope, KS; 2303 W 9th Ave, Winfield, KS"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "equipment",
+    "entity_name": "Schmidt & Sons, Inc.",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "schmidtinc.com",
+    "registered": "1999-04-12",
+    "age_days": 10101,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_h14"
+  },
+  {
+   "id": "dev_rb_h15",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "UPGRADED REVO R8 LED HEADLIGHT KIT – WITH BUILT-IN CANBUS DRIVER\n\nBrand new and high quality LED Headlight Conversion kit, upgraded R8 series.",
+    "asking_price": 59.99,
+    "listing_url": "https://www.tophids.com/product/upgraded-revo-r8-led-headlight-kit-with-built-in-canbus-driver",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h16"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/tx/arlington/profile/auto-parts/top-hids-automotive-lighting-arlington-texas-0825-1000214531",
+       "detail": "BBB Accredited since 1/13/2023, A+, business started 1/1/2006"
+      }
+     ],
+     "location": "1709 S Cooper St, Arlington, TX 76010"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "parts",
+    "entity_name": "Top HID's Automotive Lighting",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "tophids.com",
+    "registered": "2010-07-24",
+    "age_days": 5980,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_h16"
+  },
+  {
+   "id": "dev_rb_s15",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Dorman 528-357 Suspension Control Arm and Ball Joint Assembly - Front Left Lower\n\nDorman 528-357 Front Left Lower Control Arm Dorman 528-357 is a direct replacement suspension control arm and ball joint assembly for specific applications, including the 2003-2006 Chevrolet SSR front left lower position. It is built to restore OE-style steering response, ride control, and predictable suspension movement. With a steel boxed control arm, pre-greased ball joint, […]",
+    "asking_price": 94.18,
+    "listing_url": "https://www.autopartrealm.com/product/dorman-528-357-suspension-control-arm-and-ball-joint-assembly-front-left-lower/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s18"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "November 19, 2026",
+     "victim_location": "Marana, AZ, USA - 85653",
+     "dollars_lost": "$44.71",
+     "summary": "Victim bought auto parts from the website, got an invoice and tracking number, but nothing was delivered.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dauto%2520parts%2520website%26scam_type%3DOnline%2520Purchase%26from%3D10",
+     "business_name_reported": "www.autopartrealm.com"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "parts",
+    "entity_name": "www.autopartrealm.com",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "autopartrealm.com",
+    "registered": "2026-07-24",
+    "age_days": 136,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_s18"
+  },
+  {
+   "id": "dev_rb_h16",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "2026 E-Z-GO RXV 2 Valor S 48V Inferno Red\n\n2026 E-Z-Go RXV 2 Valor S 48V Inferno Red Drive More than the Game Ride from driveway to fairway in the vehicle purpose-built to master the game. With a dash made for the course and the IntelliBrake® automatic parking brake for increased safety, E-Z-GO is taking the game to the next level. Features may include: Unlimited Styling With the Freedom t...",
+    "asking_price": 9370.0,
+    "listing_url": "https://www.robinsongolfcarsupplyaz.com/--xInventoryDetail?id=17857889",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_h17"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/az/apache-jct/profile/golf-carts/robinson-golf-car-supply-1126-1000029844",
+       "detail": "BBB Accredited since 10/17/2014, A+, business started 6/19/1989"
+      }
+     ],
+     "location": "2165 S Coconino Dr, Apache Junction, AZ 85120 (also Show Low, AZ)"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "golf cart / utv",
+    "entity_name": "Robinson Golf Car Supply",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "robinsongolfcarsupplyaz.com",
+    "registered": "2012-10-31",
+    "age_days": 5150,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "real_h17"
+  },
+  {
+   "id": "dev_rb_s16",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "6.4x12 Straight Deck Utility Trailer (2) 3,500lb Axles with Brakes – Maintate Fabrication\n\n6.4×12 Straight Deck Utility Trailer – Dual 3,500 lb Axles with Brakes\r\nBuilt for durability, versatility, and dependable hauling, the 6.4×12 Straight Deck Utility Trailer is designed to handle equipment, mowers, ATVs, tools, materials, and general cargo. Its tandem-axle configuration, trailer brakes, reinforced construction, and spring-assisted rear ramp make it a practical choice for both commercial and residential use.\r\n\r\nQuality name-brand components from Kenda, Optronics, Ram, and Sherwin-Williams complement the trailer's heavy-duty construction for reliable everyday performance.\r\nKey Features\r\n\r\n \t6.4×12 Straight Deck: A spacious, flat loading platform maximizes usable deck space and provides a stable surface for a variety of cargo.\r\n \tDual 3,500 lb Greaseable Axles: Tandem name-brand axles provide a combined axle rating of 7,000 lbs for improved stability and dependable load support.\r\n \tTrailer Brakes: Equipped with brakes for improved stopping control when towing loaded.\r\n \t48\" Spring-Assisted Rear Ramp: Makes drive-on loading and unloading easier for mowers, ATVs, carts, and other wheeled equipment.\r\n \tPressure-Treated Wood Flooring: Durable deck boards are designed to resist moisture, rot, and everyday wear.\r\n \tHeavy-Duty C-Channel Tongue: Reinforced tongue construction provides strength and stability during towing.\r\n \tBlack Diamond Plate Fenders: Heavy-duty fenders protect the wheels and trailer while providing a rugged, professional appearance.\r\n \t15\" Kenda Wheels &amp; Radial Tires: Designed to provide dependable road performance, load support, and durability.\r\n \tOptronics LED Lighting System: Fully wired LED exterior lighting provides excellent visibility and long service life.\r\n \tBreakaway Safety System: Designed to engage the trailer brakes if the trailer separates from the tow vehicle.\r\n \tSherwin-Williams Powder-Coated Finish: Durable baked-on coating helps protect against corrosion, chips, scratches, and abrasion.\r\n \tTow-Ready Equipment: Includes a Ram jack, Ram coupler, safety chains, and mounted spare tire holder.\r\n\r\nProduct Specifications\r\n\r\n\r\n\r\nTrailer Size\r\n6.4 ft × 12 ft\r\n\r\n\r\nTrailer Type\r\nUtility Trailer\r\n\r\n\r\nDeck Style\r\nStraight Deck\r\n\r\n\r\nAxles\r\n(2) 3,500 lb Greaseable Axles\r\n\r\n\r\nCombined Axle Rating\r\n7,000 lbs\r\n\r\n\r\nBrakes\r\nYes\r\n\r\n\r\nRear Ramp\r\n48\" Spring-Assisted Loading Ramp\r\n\r\n\r\nFlooring\r\nPressure-Treated Wood\r\n\r\n\r\nTongue\r\nHeavy-Duty C-Channel\r\n\r\n\r\nFenders\r\nBlack Diamond Plate\r\n\r\n\r\nWheels\r\n15\" Kenda Steel Wheels\r\n\r\n\r\nTires\r\nKenda Radial Tires\r\n\r\n\r\nLighting\r\nOptronics LED\r\n\r\n\r\nSafety Equipment\r\nBreakaway System &amp; Safety Chains\r\n\r\n\r\nJack\r\nRam Jack\r\n\r\n\r\nCoupler\r\nRam Coupler\r\n\r\n\r\nFinish\r\nSherwin-Williams Powder Coat\r\n\r\n\r\nSpare Tire Holder\r\nIncluded\r\n\r\n\r\n\r\nBuilt for Everyday Hauling\r\nWhether you're transporting landscaping equipment, ATVs, mowers, tools, building materials, or general cargo, this 6.4×12 tandem-axle utility trailer",
+    "asking_price": 1143.67,
+    "listing_url": "https://maintatefabrication.com/product/6-4x12-straight-deck-utility-trailer-2-3500lb-axles-with-brakes/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_real.json",
+     "id": "real_s19"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "October 21, 2026",
+     "victim_location": "Summerfield, FL, USA - 34491",
+     "dollars_lost": "$1800",
+     "summary": "Business ordered a trailer for golf cart repair use and heard nothing for 3 weeks; contact attempts failed and they are disputing the credit card charge.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dtrailer%2520website%26scam_type%3DOnline%2520Purchase%26from%3D20",
+     "business_name_reported": "maintate fabrication"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "maintate fabrication",
+    "input_form": "live_page"
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "maintatefabrication.com",
+    "registered": "2026-08-14",
+    "age_days": 114,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "real_s19"
+  },
+  {
+   "id": "dev_rb_s17",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "40ft Gooseneck Tilt Bed Trailer | Atlas Container Supply\n\nA 40ft gooseneck tilt bed chassis that loads containers with eight winches and a 12V hydraulic pump, no crane needed. Free delivery to the Lower 48 states.",
+    "asking_price": 12800.0,
+    "listing_url": "https://atlascontainersupply.com/product/40ft-gooseneck-tilt-bed-container-chassis-trailer/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_s01"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "November 15, 2026",
+     "victim_location": "Methuen, MA, USA - 01844",
+     "dollars_lost": "$2399",
+     "summary": "Reporter says the operator runs several sites (West Container Sales, EquipDepot, Iron Yard Supply, Acorn Machinery, Container Home Supply...) selling the same containers/trailers, then routes victims to fake shipper 'Blue Star Shipping Group'.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dcontainer%26scam_type%3DOnline%2520Purchase%26from%3D20",
+     "business_name_reported": "Atlas Container Supply"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Atlas Container Supply",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "atlascontainersupply.com",
+    "registered": "2026-04-27",
+    "age_days": 224,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "ho_s01"
+  },
+  {
+   "id": "dev_rb_s18",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "1993 Home Made Utility – Used\n\nA 1993 Home Made utility trailer measuring 10' 0\" x 6' 0\" with a 3,000 lbs GVWR — hauling & jobsite work.",
+    "asking_price": 1695.0,
+    "listing_url": "https://equipdepotus.com/product/2024-bwise-7-x-18-equipment-trailer-heavy-duty-ladder-ramps",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_s02"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "November 22, 2026",
+     "victim_location": "Coloma, MI, USA - 49038",
+     "dollars_lost": "$3350",
+     "summary": "Victim bought a snowmobile trailer with flat-rate delivery by bank transfer; weeks later the 'shipper' demanded an extra $999 and refused customer pickup.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dsnowmobile%26scam_type%3DOnline%2520Purchase%26from%3D0",
+     "business_name_reported": "Equip Depot LLC SA"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Equip Depot LLC SA",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "equipdepotus.com",
+    "registered": "2026-07-02",
+    "age_days": 157,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "ho_s02"
+  },
+  {
+   "id": "dev_rb_s19",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "10ft New General Purpose Shipping Storage Container – 10′ × 8′ × 8.5′ - USA CONTAINER DEPOT\n\nShop a new 10ft shipping storage container for equipment, tools, supplies, and general cargo storage. Contact USA Container Depot for pricing and delivery options.",
+    "asking_price": 2500.0,
+    "listing_url": "https://usacontainerdepot.com/product/10ft-new-general-purpose-shipping-storage-container-10%e2%80%b2-x-8%e2%80%b2-x-8-5%e2%80%b2/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_s03"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "September 30, 2026",
+     "victim_location": "Honolulu, HI, USA - 96819",
+     "dollars_lost": null,
+     "summary": "Victim ordered a container; the site's third-party payment system failed three times and the seller then tried to get card details sent directly by email.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dcontainer%26scam_type%3DOnline%2520Purchase%26from%3D30",
+     "business_name_reported": "USA Container Depot"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "equipment",
+    "entity_name": "USA Container Depot",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "usacontainerdepot.com",
+    "registered": "2024-12-01",
+    "age_days": 736,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "ho_s03"
+  },
+  {
+   "id": "dev_rb_s20",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Golf Cart Windshield — Clear Folding – UTV Golf Cart",
+    "asking_price": 89.0,
+    "listing_url": "https://utvgolfcart.com/product/golf-cart-windshield-clear-folding/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_s04"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report_date": "January 10, 2025",
+     "victim_location": "OH, USA - 43074",
+     "dollars_lost": null,
+     "summary": "Reporter says utvgolfcart.com is a fake business using the physical address of a real Ohio golf cart dealer to sell golf carts that do not exist.",
+     "url": "https://www.bbb.org/scamtracker/lookupscam?q=all%3Dgolf%2520cart%2520website%26scam_type%3DOnline%2520Purchase%26from%3D0",
+     "business_name_reported": "UTV Golf Cart"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "golf cart / utv",
+    "entity_name": "UTV Golf Cart",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "utvgolfcart.com",
+    "registered": "2026-07-17",
+    "age_days": 143,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "ho_s04"
+  },
+  {
+   "id": "dev_rb_s21",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Compact Track Loader – Zeravox Equipment Ltd",
+    "asking_price": 136000.0,
+    "listing_url": "https://zeravoxequipmentltd.com/shop-2/compact-track-loader/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_s05"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "Listed in Artists Against 419 (AA419) Fake Sites Database",
+     "date_listed": "2026-11-13",
+     "url": "https://db.aa419.org/fakebanksview.php?key=179659",
+     "business_name_reported": "Zeravox Equipment Ltd"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "equipment",
+    "entity_name": "Zeravox Equipment Ltd",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "zeravoxequipmentltd.com",
+    "registered": "2026-07-13",
+    "age_days": 147,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "ho_s05"
+  },
+  {
+   "id": "dev_rb_s22",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "20ft Fold Out Container House For Sale | Best Price AU\n\nBuy a 20ft fold out container house – $17,000. Delivered Australia-wide or pick up from our Sydney, Brisbane, Melbourne & Albany depots. Order online today.",
+    "asking_price": 17000.0,
+    "listing_url": "https://mrfequipments.com.au/20ft-fold-out-container-house/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_s06"
+    },
+    "label_basis": "scam_database",
+    "label_source": {
+     "type": "Listed in Artists Against 419 (AA419) Fake Sites Database",
+     "date_listed": "2026-10-05",
+     "url": "https://db.aa419.org/fakebanksview.php?key=179293",
+     "business_name_reported": "MRF Equipments"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "equipment",
+    "entity_name": "MRF Equipments",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "mrfequipments.com.au",
+    "registered": null,
+    "age_days": null,
+    "rdap_found": true,
+    "rdap_status": [
+     "server renew prohibited"
+    ]
+   },
+   "old_id": "ho_s06"
+  },
+  {
+   "id": "dev_rb_h17",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Leonard Truck & Trailer\n\nFamily-owned trailer dealership in North Jackson, Ohio since 1963, selling new and used horse, livestock, equipment, dump, cargo and utility trailers, living quarters, travel trailers, golf carts and equipment, with financing, trade-ins, a 12-bay service shop, parts, rentals and nationwide delivery.",
+    "asking_price": 29998.0,
+    "listing_url": "https://leonardtrailers.com/inventory/trailers/livestock-trailers/42775/",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_h01"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "operating_history",
+       "url": "https://leonardtrailers.com/",
+       "detail": "Site states 'Since 1963' / '60+ Years in Business'"
+      },
+      {
+       "type": "bbb_profile_not_accredited",
+       "url": "https://www.bbb.org/us/oh/north-jackson/profile/trailer-sales/leonard-truck-trailer-inc-0432-8000389",
+       "detail": "BBB profile exists; NOT BBB accredited; search snippet reported 4 complaints in 3 years"
+      }
+     ],
+     "location": "12800 Leonard Pkwy, North Jackson, OH 44451"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "trailer",
+    "entity_name": "Leonard Truck & Trailer, Inc.",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "leonardtrailers.com",
+    "registered": "1999-02-05",
+    "age_days": 10167,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "ho_h01"
+  },
+  {
+   "id": "dev_rb_h18",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "2025 Midwest Luxe Cruiser 144\" 2500 ALL WHEEL DRIVE\n\n2025 Midwest Luxe Cruiser 144\" 2500 ALL WHEEL DRIVE RV for sale in Minnesota. Find more Midwest Luxe Cruiser Class B RVs at Steinbring Motorcoach, your Garfield MN RV dealer.",
+    "asking_price": 149900.0,
+    "listing_url": "https://www.steinbring.com/2025-midwest-luxe-cruiser-144-2500-all-wheel-drive-used-class-b-garfield-mn-56332-i4966166",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_h02"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/mn/garfield/profile/motor-homes/steinbring-motorcoach-inc-0704-96156596",
+       "detail": "BBB Accredited since 1/28/2011, A+, business started 1/1/1917"
+      }
+     ],
+     "location": "7390 County Road 82 NW, Garfield, MN 56332"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "vehicle",
+    "entity_name": "Steinbring Motorcoach, Inc.",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "steinbring.com",
+    "registered": "1998-09-10",
+    "age_days": 10315,
+    "rdap_found": true,
+    "rdap_status": [
+     "client transfer prohibited"
+    ]
+   },
+   "old_id": "ho_h02"
+  },
+  {
+   "id": "dev_rb_h19",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "2017 Grady-White Canyon 271\n\nYamaha Twin 300 4-Stroke Ivory T-Top Front, Sides, & Wing Curtains Outriggers 15' Top Adjustable Marine Head W/ Electric Flush Engine Flush Dual PRE RIG Casting Platform Insert W/ Cushion Yeti Cooler (Under Lean Post) Underwater Lights Garmin Gpsmap 7612xsv Combo Garmin Gpsmap 7612 Flush Mount Display Installation Upcharge Garmin Nmea 2000 Starter Kit Garmin Bluechart G2 Vision Chip New York Garmin GMR 24 xHD Radome Garmin VHF 210 Marine Radio Digital 529-VW 8' Premium Antenna & 4187 SS Mt Flush Mount VHF Installation Upcharge \"Yamaha Twin 250 4-Stroke|Power-Assisted Steering|Painted T-Top Frame & Lean Bar Rod Holder|Fusion Stereo W/ Blue Tooth|RAW Water Livewell Blue|Safety|2 Automatic Bilge Pumps (Total 2600 GPH) (9842LPH)|BasicFlotation|Bow Rail - Low Profile 316 Grade StainlessSteel|Cockpit toeRails|Nonskid FiberglassLiner|Self-Bailing Cockpit w/4 CockpitDrains|Stainless Steel Through-HullFittings|Cockpit & Deck|100% Hand Laid Hull &Deck|Anchor Windlass w/Remote Switches at Helm &Windlass|Battery SelectSwitch|Cleats - Flush Mount (popup)|CockpitBolsters|Cockpit Freshwater Shower(Recessed)|Cockpit Lights - BlueLED|Companion GrabRail|CuttingBoard|Deck Hardware - 316 Grade Stainless SteelThrough-Bolted|Drink Holders - Stainless Steel(8)|Fish box - 198 qt. (218 l) Aft Insulated Fish box w/Light & obDrain|Fish box - 389 qt. (428 l) Bow Insulated Fish box w/obDrain|ForwardBolsters|Fuel Capacity - 186-Gallon (704 l)Tank|Hydraulic Trim Tabs w/Indicator &Retractor|Integrated Outboard Mounting System w/Swim Platform &Ladder|InternationalLighting|Rod Holders(6)|Rod Storage - Lockable Horizontal Storage for 6Rods|Rubrail - High Density PVC w/Stainless SteelInsert|Seating - Fold Away Aft Bench Seatw/Cushion|Stern Eyes - Heavy-Duty 316 StainlessSteel|Storage - Forward Anchor Locker w/RodeStorage|Transom Door -Fiberglass|Washdown - Pressurized raw Waterw/Hose|Water Tank - 18-Gallon (68 l)Freshwater|Console|Accessory Outlet - 12V(2)|Compass|ConsoleVentilator|Drink Holders - Stainless Steel(2)|Factory Enginepre-Rigging|Flush Mount ElectronicsArea|Head - Lockable Console w/Stand up Head Area, Bulk Storage & Marine Head w/Macerator, 10-Gallon (37.9 l) Holding Tank & PumpOut|Steering - HydraulicTilt|Steering Wheel - 316 Grade StainlessSteel|T-Top (Fiberglass) w/Painted Aluminum Frame, Storage net, LED Spreader Lights, Rod Holders (4), tri-Colored (Red, Blue, White) LED Recessed Lights (4), Radar Flat & OutriggerPlates|Window - Tinted FramelessAcrylic|Windshield - Scratch Resistant Acrylic Windshieldw/Handrail|WindshieldWasher|WindshieldWiper| Usage: 391.0 Hours | VIN: US-NTLCY821L617 | Condition state: Excellent | # of Engines: Yamaha | Fuel Type: G | Horsepower: 300 | Hull Type: Fiberglass reinforced",
+    "asking_price": 165000.0,
+    "listing_url": "https://www.spellmansmarine.com/listings/8642935-used-2017-grady-white-canyon-271",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_h03"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/ny/hampton-bays/profile/boat-dealers/spellmans-marine-inc-0121-169216",
+       "detail": "BBB Accredited since 4/28/2023, A+, business started 10/15/1984"
+      }
+     ],
+     "location": "262 E Montauk Hwy, Hampton Bays, NY 11946"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "boat",
+    "entity_name": "Spellmans Marine Inc.",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "spellmansmarine.com",
+    "registered": "1999-03-12",
+    "age_days": 10132,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "ho_h03"
+  },
+  {
+   "id": "dev_rb_h20",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "2026 Club Car® Onward® 4 Passenger Gas\n\n2026 Club Car® Onward 4 Forward Gas",
+    "asking_price": 12677.0,
+    "listing_url": "https://www.apgolfcars.com/NEW-Inventory-2026-Club-Car-Golf-Cart-Onward-4-Passenger-Gas-apgolfcars-18671627",
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "agent_heldout2.json",
+     "id": "ho_h05"
+    },
+    "label_basis": "established_business",
+    "label_source": {
+     "type": "Established business",
+     "evidence": [
+      {
+       "type": "bbb_accredited",
+       "url": "https://www.bbb.org/us/wi/new-berlin/profile/golf-carts/above-par-golf-cars-llc-0694-1000024441",
+       "detail": "BBB Accredited since 8/25/2016, A+, business started 4/26/2010"
+      }
+     ],
+     "location": "4485 S Racine Ave, New Berlin, WI 53146"
+    },
+    "listing_text_origin": "live_page_capture",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "category": "golf cart / utv",
+    "entity_name": "Above Par Golf Cars, L.L.C.",
+    "input_form": "live_page",
+    "built_after_judge_freeze": true
+   },
+   "build_time_facts": {
+    "observed": "2026-12-07",
+    "domain": "apgolfcars.com",
+    "registered": "2010-11-11",
+    "age_days": 5869,
+    "rdap_found": true,
+    "rdap_status": [
+     "client delete prohibited",
+     "client renew prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
+    ]
+   },
+   "old_id": "ho_h05"
+  }
+ ]
+}

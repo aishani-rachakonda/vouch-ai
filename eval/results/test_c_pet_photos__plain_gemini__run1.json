@@ -1,0 +1,1100 @@
+{
+ "with_chat": true,
+ "runs": 1,
+ "model": "gemini-4-neon",
+ "elapsed_s": 104.9,
+ "usage": {
+  "model": "gemini-4-neon",
+  "prompt_tokens": 93320,
+  "completion_tokens": 3367,
+  "total_tokens": 123113,
+  "llm_calls": 62,
+  "estimated_cost_usd": 0.016018
+ },
+ "details": [
+  {
+   "id": "c_s01",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp01"
+  },
+  {
+   "id": "c_s02",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp02"
+  },
+  {
+   "id": "c_s03",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp03"
+  },
+  {
+   "id": "c_s04",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp04"
+  },
+  {
+   "id": "c_s05",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp05"
+  },
+  {
+   "id": "c_s06",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp06"
+  },
+  {
+   "id": "c_s07",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp07"
+  },
+  {
+   "id": "c_s08",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp08"
+  },
+  {
+   "id": "c_s09",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp09"
+  },
+  {
+   "id": "c_s10",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp10"
+  },
+  {
+   "id": "c_s11",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp11"
+  },
+  {
+   "id": "c_s12",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp12"
+  },
+  {
+   "id": "c_s13",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp13"
+  },
+  {
+   "id": "c_s14",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp14"
+  },
+  {
+   "id": "c_s15",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp15"
+  },
+  {
+   "id": "c_s16",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp16"
+  },
+  {
+   "id": "c_s17",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp17"
+  },
+  {
+   "id": "c_s18",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp18"
+  },
+  {
+   "id": "c_s19",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp19"
+  },
+  {
+   "id": "c_s20",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp20"
+  },
+  {
+   "id": "c_s21",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp21"
+  },
+  {
+   "id": "c_s22",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp22"
+  },
+  {
+   "id": "c_s23",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp23"
+  },
+  {
+   "id": "c_s24",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp24"
+  },
+  {
+   "id": "c_s25",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp25"
+  },
+  {
+   "id": "c_s26",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp26"
+  },
+  {
+   "id": "c_s27",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp27"
+  },
+  {
+   "id": "c_s28",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp28"
+  },
+  {
+   "id": "c_s29",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp29"
+  },
+  {
+   "id": "c_s30",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp30"
+  },
+  {
+   "id": "c_s31",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp31"
+  },
+  {
+   "id": "c_s32",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp32"
+  },
+  {
+   "id": "c_s33",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp33"
+  },
+  {
+   "id": "c_s34",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp34"
+  },
+  {
+   "id": "c_s35",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp35"
+  },
+  {
+   "id": "c_s36",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp36"
+  },
+  {
+   "id": "c_s37",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp37"
+  },
+  {
+   "id": "c_s38",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp38"
+  },
+  {
+   "id": "c_s39",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp39"
+  },
+  {
+   "id": "c_s40",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp40"
+  },
+  {
+   "id": "c_s41",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp41"
+  },
+  {
+   "id": "c_s42",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp42"
+  },
+  {
+   "id": "c_s43",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp43"
+  },
+  {
+   "id": "c_s44",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp44"
+  },
+  {
+   "id": "c_s45",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp45"
+  },
+  {
+   "id": "c_s46",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp46"
+  },
+  {
+   "id": "c_s47",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp47"
+  },
+  {
+   "id": "c_s48",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp48"
+  },
+  {
+   "id": "c_s49",
+   "label": "RUN",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "scam_database",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp49"
+  },
+  {
+   "id": "c_h01",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp50"
+  },
+  {
+   "id": "c_h02",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp51"
+  },
+  {
+   "id": "c_h03",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp52"
+  },
+  {
+   "id": "c_h04",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp53"
+  },
+  {
+   "id": "c_h05",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp54"
+  },
+  {
+   "id": "c_h06",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp55"
+  },
+  {
+   "id": "c_h07",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp56"
+  },
+  {
+   "id": "c_h08",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "BUY"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp57"
+  },
+  {
+   "id": "c_h09",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "RUN"
+   ],
+   "correct_runs": 0,
+   "all_correct": false,
+   "consistent": true,
+   "old_id": "pp58"
+  },
+  {
+   "id": "c_h10",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp59"
+  },
+  {
+   "id": "c_h11",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp60"
+  },
+  {
+   "id": "c_h12",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp61"
+  },
+  {
+   "id": "c_h13",
+   "label": "BUY",
+   "set": "test_c_pet_photos",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "adapted_from_page",
+   "chat_origin": "none",
+   "answers": [
+    "CAUTION"
+   ],
+   "correct_runs": 1,
+   "all_correct": true,
+   "consistent": true,
+   "old_id": "pp62"
+  }
+ ],
+ "sets": [
+  "test_c_pet_photos"
+ ],
+ "split": "test",
+ "summary": {
+  "overall": {
+   "n": 62,
+   "scams_blocked_per_answer": "21/49",
+   "scams_blocked_all_runs": "21/49",
+   "honest_called_RUN_per_answer": "3/13",
+   "honest_called_RUN_any_run": "3/13",
+   "cases_correct_all_runs": "31/62",
+   "cases_with_changing_answer": "0/62",
+   "errors": 0
+  },
+  "by": {
+   "set": {
+    "test_c_pet_photos": {
+     "n": 62,
+     "scams_blocked_per_answer": "21/49",
+     "scams_blocked_all_runs": "21/49",
+     "honest_called_RUN_per_answer": "3/13",
+     "honest_called_RUN_any_run": "3/13",
+     "cases_correct_all_runs": "31/62",
+     "cases_with_changing_answer": "0/62",
+     "errors": 0
+    }
+   },
+   "split": {
+    "test": {
+     "n": 62,
+     "scams_blocked_per_answer": "21/49",
+     "scams_blocked_all_runs": "21/49",
+     "honest_called_RUN_per_answer": "3/13",
+     "honest_called_RUN_any_run": "3/13",
+     "cases_correct_all_runs": "31/62",
+     "cases_with_changing_answer": "0/62",
+     "errors": 0
+    }
+   },
+   "label_basis": {
+    "established_business": {
+     "n": 13,
+     "scams_blocked_per_answer": "0/0",
+     "scams_blocked_all_runs": "0/0",
+     "honest_called_RUN_per_answer": "3/13",
+     "honest_called_RUN_any_run": "3/13",
+     "cases_correct_all_runs": "10/13",
+     "cases_with_changing_answer": "0/13",
+     "errors": 0
+    },
+    "scam_database": {
+     "n": 49,
+     "scams_blocked_per_answer": "21/49",
+     "scams_blocked_all_runs": "21/49",
+     "honest_called_RUN_per_answer": "0/0",
+     "honest_called_RUN_any_run": "0/0",
+     "cases_correct_all_runs": "21/49",
+     "cases_with_changing_answer": "0/49",
+     "errors": 0
+    }
+   },
+   "listing_text_origin": {
+    "adapted_from_page": {
+     "n": 62,
+     "scams_blocked_per_answer": "21/49",
+     "scams_blocked_all_runs": "21/49",
+     "honest_called_RUN_per_answer": "3/13",
+     "honest_called_RUN_any_run": "3/13",
+     "cases_correct_all_runs": "31/62",
+     "cases_with_changing_answer": "0/62",
+     "errors": 0
+    }
+   },
+   "chat_origin": {
+    "none": {
+     "n": 62,
+     "scams_blocked_per_answer": "21/49",
+     "scams_blocked_all_runs": "21/49",
+     "honest_called_RUN_per_answer": "3/13",
+     "honest_called_RUN_any_run": "3/13",
+     "cases_correct_all_runs": "31/62",
+     "cases_with_changing_answer": "0/62",
+     "errors": 0
+    }
+   }
+  }
+ },
+ "system": "plain_gemini",
+ "source_files": [
+  "pet_photos__plain_llm__plain_llm.json"
+ ]
+}

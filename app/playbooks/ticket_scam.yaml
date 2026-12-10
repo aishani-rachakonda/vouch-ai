@@ -1,0 +1,27 @@
+id: ticket_scam
+name: Event ticket scam
+one_liner: A seller offers concert, sports or event tickets that are fake, already sold to others, or never sent.
+applies_when: Buying event tickets from a person or an unfamiliar resale website.
+stages:
+  hook: Tickets to a sold-out or popular event, often posted in fan groups or comments.
+  trust: Screenshots of tickets, a story about not being able to attend, sometimes a hacked friend's account.
+  pressure: Many people want them; the event is soon.
+  payment: Zelle, Venmo friends-and-family, Cash App or gift cards; tickets "sent after payment".
+tells:
+  - {text: Insists on payment by friends-and-family transfer, gift card or crypto, weight: hard}
+  - {text: Offers only a screenshot or PDF instead of an official ticket transfer, weight: hard}
+  - {text: Refuses the official resale platform's transfer, weight: soft}
+  - {text: Price well below face value for a sold-out event, weight: soft}
+required_checks:
+  - {tool: web_search, why: Check the seller's name or the resale website for scam reports.}
+  - {tool: lookup_domain, why: A new resale website is a warning sign.}
+next_steps:
+  before_paying:
+    - Buy through the venue, the official ticket seller or its official resale platform.
+    - Only accept a ticket transfer through the official app, never a screenshot.
+    - Pay by credit card so you can dispute the charge.
+  if_already_paid:
+    - Contact your bank or payment app today to report fraud.
+    - Report it at ReportFraud.ftc.gov.
+sources:
+  - {title: "FTC: Successfully scoring summer concert tickets", url: "https://consumer.ftc.gov/consumer-alerts/2025/06/successfully-scoring-summer-concert-tickets"}

@@ -1,0 +1,24 @@
+id: fake_payment_confirmation
+name: Fake payment confirmation (when you're selling)
+one_liner: A "buyer" sends a fake Zelle, PayPal or bank email saying the payment is stuck until the seller pays to upgrade an account.
+applies_when: The user is the SELLER and receives an email or screenshot about a payment instead of seeing the money in their own account.
+stages:
+  hook: A buyer eager to pay right away without meeting.
+  trust: An email or screenshot that looks like it comes from Zelle, PayPal or a bank.
+  pressure: The payment is "pending" until the seller upgrades to a business account or pays a fee.
+  payment: The seller sends money to "unlock" a payment that never existed.
+tells:
+  - {text: Says the payment is pending until the seller upgrades an account or pays a fee, weight: hard}
+  - {text: Payment proof arrives as an email or screenshot rather than in the seller's own app, weight: soft}
+  - {text: Buyer offers to cover the upgrade cost if the seller refunds them, weight: hard}
+required_checks:
+  - {tool: web_search, why: Check the sender's email address and the wording against known scams.}
+next_steps:
+  before_paying:
+    - Check your own payment app or bank account; Zelle and PayPal never ask you to pay to receive money.
+    - Never send money to "unlock" a payment.
+  if_already_paid:
+    - Contact your bank or payment app today to report fraud.
+    - Report it at ReportFraud.ftc.gov and BBB Scam Tracker.
+sources:
+  - {title: "BBB: Spot a crafty scam targeting Facebook Marketplace sellers", url: "https://www.bbb.org/article/scams/27212-scam-alert-how-to-spot-shady-buyers-on-facebook-marketplace"}

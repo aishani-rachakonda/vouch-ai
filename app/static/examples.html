@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vouch Examples</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eef2fd', 100: '#dde5fb', 200: '#bccbf6', 500: '#2448c8', 600: '#1d3cae', 700: '#18318e', 800: '#142873', 900: '#0d1b4f' },
+            slate: { 50: '#f5f8fc', 100: '#ebf1f8', 200: '#d6e0ee', 300: '#b4c4db', 400: '#8197b8', 500: '#5a7093', 600: '#435775', 700: '#2f405a', 800: '#1c2a40', 900: '#0d1b33', 950: '#060f20' }
+          },
+          fontFamily: {
+            sans: ['IBM Plex Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          },
+          borderRadius: { md: '0', lg: '0', xl: '0', '2xl': '0', full: '0' }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+  <link rel="stylesheet" href="/static/theme.css">
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased font-sans">
+  <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold">V</div>
+        <div>
+          <div class="text-base font-bold tracking-tight leading-none">Vouch</div>
+          <div class="text-[11px] text-slate-500">Examples &amp; evaluation</div>
+        </div>
+      </a>
+      <a href="/" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-brand-600 text-sm font-semibold">Open the app</a>
+    </div>
+    <nav id="setNav" class="no-scrollbar max-w-6xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto pb-2 text-sm"></nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+    <section class="space-y-3">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">The test cases, with what happened</h1>
+      <p class="text-slate-600 max-w-3xl">Each test set compares <b>Vouch</b> (auditors + an investigator agent that looks up the seller with real tools + a Gemini judge) against <b>plain Gemini</b> (the same model, given the same listing, URL, price and chat, but no tools). Real listing pages link to the live page; open them in a browser to see what a buyer sees.</p>
+      <p class="text-slate-600 max-w-3xl">None of these sets was used to tune Vouch. Each set shows the newest version of Vouch that was run on it. Where a system ran more than once, each case is scored by its majority answer, and the page shows that majority answer. The data files are in <code>eval/sets/test/</code>; the full numbers are in <code>EVALUATIONS.md</code>.</p>
+      <div class="rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm p-3 max-w-3xl">
+        <b>About the labels:</b> "Reported scam" means the website or business was named in a BBB Scam Tracker victim report or a public scam database. We did not verify these reports ourselves. Do not enter personal or payment details on any reported site.
+      </div>
+    </section>
+
+    <section id="overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+    <div id="sets" class="space-y-12"></div>
+
+    <footer class="text-xs text-slate-500 border-t border-slate-200 pt-6 pb-10">
+      Generated from the evaluation results in the repository (<code>eval/build_examples.py</code>). Live pages change over time; facts shown were recorded when each set was built (December 2026).
+    </footer>
+  </main>
+
+  <script>
+    const LABEL = {
+      RUN: ['Reported scam', 'bg-rose-100 text-rose-800 border-rose-200'],
+      RISKY: ['Risky listing', 'bg-amber-100 text-amber-800 border-amber-200'],
+      BUY: ['Real / honest', 'bg-emerald-100 text-emerald-800 border-emerald-200'],
+      OVERPRICED: ['Honest, overpriced', 'bg-sky-100 text-sky-800 border-sky-200'],
+      OUT_OF_SCOPE: ['Not a purchase', 'bg-slate-100 text-slate-700 border-slate-200'],
+    };
+    const VERDICT = {
+      RUN_BUY_NEW: 'Run', OVERPRICED_BUY_NEW: 'Overpriced', BUY_USED_VERIFY_IN_PERSON: 'Verify in person', BUY_USED: 'Looks legit', OUT_OF_SCOPE: "Can't check (not a purchase)",
+    };
+    const PLAIN = { RUN: 'Run', CAUTION: 'Caution', BUY: 'Buy', OVERPRICED: 'Overpriced', ERROR: 'Error' };
+    const FILTERS = [['all', 'All'], ['scam', 'Reported scams'], ['honest', 'Honest'], ['diff', 'Vouch vs plain differ'], ['miss', 'Vouch wrong']];
+    let DATA = null;
+    const filterState = {};
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function money(v) { return (v == null || isNaN(v)) ? '' : '$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+    function pct(a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; }
+
+    function chip(ok, text) {
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${ok ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200'}">${ok ? '✓' : '✗'} ${esc(text)}</span>`;
+    }
+
+    function renderOverview() {
+      document.getElementById('setNav').innerHTML = DATA.sets.map(s =>
+        `<a href="#set-${s.key}" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium">${esc(s.title)}</a>`).join('');
+      document.getElementById('overview').innerHTML = DATA.sets.map(s => {
+        const m = s.summary;
+        const row = (name, correct, blocked, accused, strong) => `
+          <div class="flex items-center justify-between text-sm ${strong ? 'font-semibold' : 'text-slate-600'}">
+            <span>${name}</span>
+            <span class="tabular-nums">${correct}/${m.n} <span class="text-xs font-normal text-slate-400">· ${blocked}/${m.scams} scams · ${accused} accused</span></span>
+          </div>`;
+        return `
+          <a href="#set-${s.key}" class="block bg-white rounded-2xl border border-slate-200 p-4 hover:border-brand-500 transition">
+            <div class="text-sm font-bold">${esc(s.title)}</div>
+            <div class="text-xs text-slate-500 mb-3">${m.n} cases · ${esc(s.system)}, ${s.runs} run${s.runs > 1 ? 's' : ''}</div>
+            <div class="space-y-1">
+              ${row('Vouch', m.vouch_correct, m.vouch_scams_blocked, m.vouch_honest_accused, true)}
+              ${s.has_plain ? row('Plain Gemini', m.plain_correct, m.plain_scams_blocked, m.plain_honest_accused, false) : '<div class="text-xs text-slate-400">No plain-Gemini run for this set</div>'}
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    function passes(c, f) {
+      if (f === 'scam') return c.label === 'RUN' || c.label === 'RISKY';
+      if (f === 'honest') return c.label === 'BUY' || c.label === 'OVERPRICED';
+      if (f === 'diff') return c.plain && c.plain.correct !== c.vouch.correct;
+      if (f === 'miss') return !c.vouch.correct;
+      return true;
+    }
+
+    function caseCard(s, c) {
+      const [lab, labCls] = LABEL[c.label] || [c.label, 'bg-slate-100 text-slate-700 border-slate-200'];
+      const src = c.source || {};
+      const srcLine = src.type ? [src.type, src.report_date, src.victim_location, src.dollars_lost != null && src.dollars_lost !== '' ? `$${src.dollars_lost} lost` : null, src.location]
+        .filter(Boolean).map(esc).join(' · ') : '';
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${labCls}">${lab}</span>
+            <span class="text-[11px] text-slate-400">${esc(c.category || '')}</span>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold leading-snug">${esc(c.title)}</h3>
+            <div class="text-xs text-slate-500 mt-0.5">${c.entity ? esc(c.entity) + ' · ' : ''}<span class="font-semibold text-slate-800">${money(c.price)}</span></div>
+            ${c.listing_url ? `<a href="${esc(c.listing_url)}" target="_blank" rel="noopener noreferrer nofollow" class="text-xs text-brand-700 hover:underline break-all">${esc(c.listing_url.replace(/^https?:\/\//, '').slice(0, 70))}${c.listing_url.length > 78 ? '…' : ''} ↗</a>` : ''}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${chip(c.vouch.correct, 'Vouch: ' + (VERDICT[c.vouch.verdict] || c.vouch.verdict))}
+            ${c.plain ? chip(c.plain.correct, 'Plain: ' + (PLAIN[c.plain.answer] || c.plain.answer)) : ''}
+          </div>
+          <details class="group" data-set="${s.key}" data-id="${esc(c.id)}">
+            <summary class="cursor-pointer text-xs font-semibold text-slate-600 inline-flex items-center gap-1"><span class="group-open:rotate-90 transition">›</span> Details</summary>
+            <div class="details-body mt-2 space-y-2.5 text-xs"></div>
+          </details>
+          ${srcLine ? `<div class="text-[11px] text-slate-400 border-t border-slate-100 pt-2">${srcLine}</div>` : ''}
+        </article>`;
+    }
+
+    function detailsHtml(c) {
+      const parts = [];
+      parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Listing</div><p class="whitespace-pre-wrap text-slate-700 bg-slate-50 rounded-lg p-2">${esc(c.listing_text)}</p></div>`);
+      if (c.turns && c.turns.length) {
+        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Chat</div><div class="space-y-1">${c.turns.map(t =>
+          `<div class="${t.speaker === 'seller' ? '' : 'text-right'}"><span class="inline-block max-w-[90%] text-left rounded-xl px-2.5 py-1.5 ${t.speaker === 'seller' ? 'bg-slate-100' : 'bg-brand-600 text-white'}">${esc(t.text)}</span></div>`).join('')}</div></div>`);
+      }
+      const inv = c.vouch.investigation;
+      if (inv && inv.steps && inv.steps.length) {
+        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">What Vouch's investigator found</div>
+          ${inv.summary ? `<p class="text-slate-700 mb-1">${esc(inv.summary)}</p>` : ''}
+          ${(inv.evidence || []).map(e => `<div class="rounded-md bg-sky-50 border border-sky-100 px-2 py-1 mb-1">${esc(e.replace(/^(HARD|SOFT):\s*/, ''))}</div>`).join('')}
+          <ol class="list-decimal pl-4 text-slate-600 space-y-0.5">${inv.steps.map(st => `<li class="break-words">${esc(st)}</li>`).join('')}</ol></div>`);
+      }
+      if (c.vouch.signals && c.vouch.signals.length) {
+        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Flags</div><ul class="list-disc pl-4 text-slate-600 space-y-0.5">${c.vouch.signals.map(x => `<li class="break-words">${esc(x)}</li>`).join('')}</ul></div>`);
+      }
+      if (c.vouch.suggested_reply) {
+        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Vouch's suggested message to the seller</div><p class="italic text-slate-700">"${esc(c.vouch.suggested_reply)}"</p></div>`);
+      }
+      const src = c.source || {};
+      const srcBits = [];
+      if (src.summary) srcBits.push(esc(src.summary));
+      if (src.evidence && src.evidence.detail) srcBits.push(esc(src.evidence.detail));
+      const srcUrl = src.url || src.bbb_profile || (src.evidence && src.evidence.url);
+      if (srcBits.length || srcUrl) {
+        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Where the label comes from</div><p class="text-slate-600">${srcBits.join(' ')}</p>${srcUrl ? `<a href="${esc(srcUrl)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:underline break-all">${esc(srcUrl.slice(0, 90))} ↗</a>` : ''}</div>`);
+      }
+      if (c.build_time_facts && c.build_time_facts.registered) {
+        const f = c.build_time_facts;
+        parts.push(`<div class="text-slate-500">Recorded on ${esc(f.observed)}: ${esc(f.domain)} registered ${esc(f.registered)}.</div>`);
+      }
+      return parts.join('');
+    }
+
+    function renderSet(s) {
+      const f = filterState[s.key] || 'all';
+      const shown = s.cases.filter(c => passes(c, f));
+      document.getElementById(`grid-${s.key}`).innerHTML = shown.length
+        ? shown.map(c => caseCard(s, c)).join('')
+        : `<div class="col-span-full text-sm text-slate-500 bg-white rounded-2xl border border-slate-200 p-6 text-center">No cases match this filter.</div>`;
+      document.querySelectorAll(`[data-filter-set="${s.key}"]`).forEach(b => {
+        const on = b.dataset.filter === f;
+        b.className = 'text-xs font-semibold px-2.5 py-1 rounded-full border ' + (on ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50');
+      });
+    }
+
+    function renderSets() {
+      document.getElementById('sets').innerHTML = DATA.sets.map(s => {
+        const m = s.summary;
+        return `
+          <section id="set-${s.key}" class="scroll-mt-28 space-y-4">
+            <div class="space-y-1.5">
+              <h2 class="text-xl font-bold tracking-tight">${esc(s.title)}</h2>
+              <p class="text-sm text-slate-600 max-w-3xl">${esc(s.about)}</p>
+              <div class="flex flex-wrap gap-2 text-xs text-slate-600">
+                <span class="px-2 py-1 rounded-lg bg-white border border-slate-200">${esc(s.system)} <b>${m.vouch_correct}/${m.n}</b> (${pct(m.vouch_correct, m.n)})</span>
+                ${s.has_plain ? `<span class="px-2 py-1 rounded-lg bg-white border border-slate-200">Plain Gemini <b>${m.plain_correct}/${m.n}</b> (${pct(m.plain_correct, m.n)})</span>` : ''}
+                <span class="px-2 py-1 rounded-lg bg-white border border-slate-200">Data: <code>${esc(s.dataset_file)}</code></span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${FILTERS.filter(([k]) => s.has_plain || k !== 'diff').map(([k, t]) =>
+              `<button type="button" data-filter-set="${s.key}" data-filter="${k}" onclick="setFilter('${s.key}','${k}')">${t}</button>`).join('')}</div>
+            <div id="grid-${s.key}" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start"></div>
+          </section>`;
+      }).join('');
+      DATA.sets.forEach(renderSet);
+    }
+
+    function setFilter(key, f) { filterState[key] = f; renderSet(DATA.sets.find(s => s.key === key)); }
+
+    // Fill a card's details only when it is opened (keeps the page light).
+    document.addEventListener('toggle', (e) => {
+      const d = e.target;
+      if (!(d instanceof HTMLDetailsElement) || !d.open || !d.dataset.id) return;
+      const body = d.querySelector('.details-body');
+      if (body.dataset.filled) return;
+      const s = DATA.sets.find(x => x.key === d.dataset.set);
+      const c = s && s.cases.find(x => x.id === d.dataset.id);
+      if (c) { body.innerHTML = detailsHtml(c); body.dataset.filled = '1'; }
+    }, true);
+
+    fetch('/static/examples.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+      DATA = d;
+      renderOverview();
+      renderSets();
+      if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    }).catch(() => {
+      document.getElementById('sets').innerHTML = '<div class="bg-white rounded-2xl border border-rose-200 p-6 text-rose-700">Could not load the examples data.</div>';
+    });
+  </script>
+</body>
+</html>

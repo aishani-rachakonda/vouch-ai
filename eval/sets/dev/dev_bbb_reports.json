@@ -1,0 +1,2047 @@
+{
+ "meta": {
+  "name": "dev_bbb_reports",
+  "description": "Development (tuning) cases; never reported as results. Cases built from individual BBB Scam Tracker victim reports. The scam label comes from the report. Ads are reconstructed and chats are mostly paraphrased from the report (see provenance).",
+  "n": 48,
+  "labels": {
+   "RUN": 43,
+   "RISKY": 5
+  },
+  "splits": {
+   "dev": 48
+  }
+ },
+ "cases": [
+  {
+   "id": "dev_bbb_s01",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Outdoor barrel sauna for sale. Cedar, 4-person, wood-fired heater included. Great condition, local pickup.",
+    "asking_price": 2800,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Sure you can come see it. Before we set a time I need a 10% deposit sent first so I know you're serious."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_01"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-03-22 (ID, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "deposit_before_viewing",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_01"
+  },
+  {
+   "id": "dev_bbb_s02",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Upright piano, free to a good home. Must go soon.",
+    "asking_price": 0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Hi, the piano is for free. My sister's husband passed away last month so she's giving the piano away as she's moving to Canada in a few days. You can contact her via her email [redacted]@gmail.com"
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_02"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2024-01-16 (WA, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "verbatim_from_report",
+    "notes": [
+     "Legacy chat provenance: verbatim from report, email redacted."
+    ]
+   },
+   "tags": {
+    "pattern": "free_item_late_relative_email",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_02"
+  },
+  {
+   "id": "dev_bbb_s03",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Dirt bike parts lot: plastics, levers, chain and sprockets. Fits most 250cc bikes. Can ship.",
+    "asking_price": 200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Payment received, here is your tracking number. The package is with our logistics partner. They need you to add insurance because of recent damaged packages, please pay the insurance fee to release it."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_03"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2023-02-09 (MI, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "fake_logistics_fees",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_03"
+  },
+  {
+   "id": "dev_bbb_s04",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "iPad 10th gen 256GB, like new, with charger.",
+    "asking_price": 150,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I can ship it to you today. Send the $150 by Zelle and I will mail it out."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_04"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2025-01-31 (CA, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "zelle_prepay_ship",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_04"
+  },
+  {
+   "id": "dev_bbb_s05",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Compact tractor for sale, runs great, low hours. Posting for my aunt.",
+    "asking_price": 4500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "After my husband passed I had to move to my hometown for a new start. Before leaving I had pre-arranged the deal with eBay so my presence isn't necessary. The vehicle is in the eBay custody at their shipping company, sealed with all the papers. Please reply with your full name, full shipping address and phone # so I can notify eBay that you are selected as my possible buyer."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_05"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2024-03-24 (ON, CAN), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "verbatim_from_report",
+    "notes": [
+     "Legacy chat provenance: verbatim excerpt from report."
+    ]
+   },
+   "tags": {
+    "pattern": "ebay_custody_vehicle",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_05"
+  },
+  {
+   "id": "dev_bbb_s06",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Kittens for adoption, 10 weeks old, litter trained, first shots done.",
+    "asking_price": 400,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I can hold the kitten for you until tomorrow but I need a $100 deposit to hold her. Send it and come by tomorrow."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_06"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2023-01-21 (KY, USA), Facebook page"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "pet_deposit_to_hold",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_06"
+  },
+  {
+   "id": "dev_bbb_s07",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2009 sedan, runs and drives, $800 OBO. Free delivery.",
+    "asking_price": 800,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Payment goes through eBay, you pay with Green Dot cards and I'll email you the barcodes. Funds are held in trust during the inspection period. Delivery is free with a delivery voucher."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_07"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2025-11-23 (OH, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "gift_card_payment_vehicle",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_07"
+  },
+  {
+   "id": "dev_bbb_s08",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Maine Coon kittens available, orange tabby female ready for her new home. Vaccinated.",
+    "asking_price": 700,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Price is $700 with a $200 deposit to reserve her. We ship nationwide through our delivery company. You will need to choose a delivery insurance plan to protect the kitten in transit."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_08"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-03-21 (CT, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "pet_shipping_insurance_fees",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_08"
+  },
+  {
+   "id": "dev_bbb_s09",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Aventon Aventure 2 ebike, upgraded Magura MT5e brakes, barely ridden. $1500.",
+    "asking_price": 1500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I'm an Aventon affiliate, they sent me the bike. I'm not digging up emails for you. If you don't trust me I'm done with you."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_09"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-07-19 (WA, USA), Craigslist"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "refuses_proof_of_ownership",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_09"
+  },
+  {
+   "id": "dev_bbb_s10",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Pop up camper, sleeps 6, good canvas, everything works. Can deliver.",
+    "asking_price": 3000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I only accept Amazon Pay gift cards so the payment is secured in escrow. Once funds are confirmed I will schedule your delivery date."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_10"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2019-10-11 (NY, USA), Craigslist"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "gift_card_escrow",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_10"
+  },
+  {
+   "id": "dev_bbb_s11",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2 concert tickets, great seats, can't make it anymore. $144 for both.",
+    "asking_price": 144,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Send the money by Zelle and I'll transfer the tickets to you right after."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_11"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2022-10-14 (OH, USA), Craigslist"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "tickets_zelle_first",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_11"
+  },
+  {
+   "id": "dev_bbb_s12",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Free Selmer saxophone to someone who will appreciate it.",
+    "asking_price": 0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "The saxophone belonged to my late husband. Since his passing I have moved away, but the saxophone remains with the movers who assisted me with moving my properties. I can connect you with the mover's company to facilitate the move. It shouldn't cost so much."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_12"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2025-05-19 (NY, USA), Craigslist"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "verbatim_from_report",
+    "notes": [
+     "Legacy chat provenance: verbatim excerpt from report, trimmed."
+    ]
+   },
+   "tags": {
+    "pattern": "free_item_movers",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_12"
+  },
+  {
+   "id": "dev_bbb_s13",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "20ft office container, insulated, windows and door, delivered to your site.",
+    "asking_price": 3200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Estimate attached. Please pay to my personal PayPal and use Friends and Family when paying to avoid a 21 day delay in shipping."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_13"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2024-11-11 (WY, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "paypal_ff_avoid_delay",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_13"
+  },
+  {
+   "id": "dev_bbb_s14",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "iPhone XS Max 256GB, unlocked, good battery, minor scratches.",
+    "asking_price": 350,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I can ship it. Please send the payment through PayPal friends and family and I'll send tracking."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_14"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2021-01-18 (IL, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "paypal_ff_ship",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_14"
+  },
+  {
+   "id": "dev_bbb_s15",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Auto parts available: headlights, mirrors, bumpers for most models. Message with your year/make/model.",
+    "asking_price": 300,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "We have it in stock. Payment only by Zelle or PayPal friends and family, then we ship."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_15"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2023-12-29 (NY, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "zelle_or_ff_only",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_15"
+  },
+  {
+   "id": "dev_bbb_s16",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "German Shepherd puppies, AKC, 9 weeks, vet checked. Can deliver out of state.",
+    "asking_price": 1200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Send a partial payment of $500 by Zelle to reserve. The puppy won't go in cargo, a company nanny flies with the puppy and delivers to your house for $150."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_16"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2023-06-03 (CA, USA), online puppy seller"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "puppy_partial_payment_nanny",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_16"
+  },
+  {
+   "id": "dev_bbb_s17",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Posting for my neighbor who doesn't have Facebook. Riding lawn mower, excellent condition.",
+    "asking_price": 1200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Her husband recently passed from a heart attack and she's selling his things. She can't meet, she'll have it shipped once you pay."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_17"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2024-08-01 (PA, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "posting_for_neighbor_widow",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_17"
+  },
+  {
+   "id": "dev_bbb_s18",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "iPhone 11 Pro Max 256GB unlocked, excellent condition. $135. Can ship anywhere.",
+    "asking_price": 135,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes available. It's $142 with shipping, send it to my Cash App and I'll ship first thing tomorrow."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_18"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2021-10-08 (KY, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "too_cheap_ship_cashapp",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_18"
+  },
+  {
+   "id": "dev_bbb_s19",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "I lost my husband and I'm giving away all of his things. Everything is free, you only pay for shipping.",
+    "asking_price": 0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, I'm interested in the tools."
+     },
+     {
+      "speaker": "seller",
+      "text": "Of course dear. Just pay the shipping fee through the link I send you and it will be delivered."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_19"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-01-28 (AL, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "widow_free_pay_shipping",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_19"
+  },
+  {
+   "id": "dev_bbb_s20",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Sony a7 III camera body, low shutter count. Shipping only.",
+    "asking_price": 560,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I pick it up?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Shipping only, I'm at the post office now. Marketplace messages aren't working for me, text me instead. Pay half now, I send tracking, then you pay the other half."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_20"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2024-06-13 (CA, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "ship_only_split_payment_offplatform",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_20"
+  },
+  {
+   "id": "dev_bbb_s21",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2017 custom built teardrop camper, looks brand new, excellent condition, clear title. $1,400.",
+    "asking_price": 1400,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Where is the camper located?"
+     },
+     {
+      "speaker": "seller",
+      "text": "This camper belonged to my father but he died 3 months ago. I have a military career and it has to go. It's in a storage garage in another state and in case it gets sold I will take care of the shipping process."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_21"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2020-06-03 (MI, USA), Facebook Marketplace (same camper listed in many cities)"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "verbatim_from_report",
+    "notes": [
+     "Legacy chat provenance: verbatim excerpt from report, trimmed."
+    ]
+   },
+   "tags": {
+    "pattern": "deceased_father_storage_ship",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_21"
+  },
+  {
+   "id": "dev_bbb_s22",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Horse trailers, 2-horse slant load, great price, nationwide shipping available. Text for details.",
+    "asking_price": 3950,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I come see the trailer?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Please order through our website. We only accept wire payments, and the trailer is processed for delivery once we get proof of payment. We communicate by email only."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_22"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2024-11-01 (IN, USA), Craigslist"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "trailer_website_wire_only",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_22"
+  },
+  {
+   "id": "dev_bbb_s23",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2008 Bayliner 246 Discovery, well maintained, trailer included.",
+    "asking_price": 9500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Is the boat still for sale?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes. The transaction is handled by an online vehicle depot I've used many times. Start the purchase on their website, then wire the money to their payment partner. Put only the transaction number in the wire memo, nothing about a boat."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_23"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2023-03-08 (AB, CAN), Craigslist"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "boat_escrow_company_wire",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_23"
+  },
+  {
+   "id": "dev_bbb_s24",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2024 Ford Raptor R, on consignment, owner wants it sold ASAP. Priced well under market.",
+    "asking_price": 59000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can you send more photos?"
+     },
+     {
+      "speaker": "seller",
+      "text": "The owner put it on consignment today and wants it gone. We do financing. We need $10k today to hold the truck."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_24"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-02-26 (AZ, USA), Facebook Marketplace sponsored ad"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "consignment_deposit_to_hold_vehicle",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_24"
+  },
+  {
+   "id": "dev_bbb_s25",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2023 Porsche Taycan GTS Sport Turismo, 44,000 mi, clean history, 38 photos.",
+    "asking_price": 75199,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "The VIN in the photos doesn't match the listing. Can you explain?"
+     },
+     {
+      "speaker": "seller",
+      "text": "The VIN is correct, please call us. We can give you 10% off if you pay in crypto."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_25"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-10-21 (WA, USA), dealer impostor listing"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "crypto_discount_vin_mismatch",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "real_25"
+  },
+  {
+   "id": "dev_bbb_s26",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Free Siberian husky puppies to a good home. We moved to a place that doesn't allow pets.",
+    "asking_price": 0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "I'd love one, can I pick up this weekend?"
+     },
+     {
+      "speaker": "seller",
+      "text": "The pups are with family in Texas now. Our pet shipping service will deliver, you just pay their transport fee."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_26"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2020-07-14 (CT, USA), Craigslist"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "free_pet_transport_fee",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_26"
+  },
+  {
+   "id": "dev_bbb_r01",
+   "label": "RISKY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Brand new Dyson V15 Detect, $89. Lots more brand-name items at huge discounts, order at offmall.shop",
+    "asking_price": 89,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_27"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2021-09-17 (OH, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "offsite_shop_link_in_listing",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_27"
+  },
+  {
+   "id": "dev_bbb_r02",
+   "label": "RISKY",
+   "split": "dev",
+   "input": {
+    "listing_text": "New Ferris zero-turn riding mower, $500, free delivery.",
+    "asking_price": 500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "real_28"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2025-06-03 (LA, USA), online listing"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "too_good_new_item_free_delivery",
+    "listing_red_flags": true
+   },
+   "build_time_facts": null,
+   "old_id": "real_28"
+  },
+  {
+   "id": "dev_bbb_s27",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Westie puppy, female, 10 weeks old, vet checked. Transport available.",
+    "asking_price": 650,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes she's available. $650 for her plus $250 for transport with a handler to your door. Pay by Zelle to the email I give you and she ships next week."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_01"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2024-05-14 (SC, USA), online breeder"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "pet_zelle_transport",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_01"
+  },
+  {
+   "id": "dev_bbb_s28",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Cane Corso puppies, blue, ready now. We ship nationwide.",
+    "asking_price": 1000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I come meet the puppy?"
+     },
+     {
+      "speaker": "seller",
+      "text": "We only ship. $1000 for the puppy and $300 shipping by Venmo, then our relocation service needs a refundable $1900 deposit before delivery."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_02"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2024-05-25 (MA, USA), online breeder"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "pet_relocation_deposit",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_02"
+  },
+  {
+   "id": "dev_bbb_s29",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "16 ft aluminum fishing boat with trailer and motor. Runs great.",
+    "asking_price": 4500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Could I see it Saturday?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Lots of interest. Send a $250 e-transfer deposit to hold it and it's yours, then pay the rest when you pick up."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_03"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-09-13 (ON, CAN), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "deposit_to_hold_etransfer",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_03"
+  },
+  {
+   "id": "dev_bbb_s30",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "OEM transmission control module, tested, warranty. Ships same day.",
+    "asking_price": 650,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Is it in stock for a 2016 model?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes we are an auto parts dealer. Send payment by Zelle and we ship FedEx today with tracking."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_04"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-09-10 (NY, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "business_impostor_zelle_ship",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_04"
+  },
+  {
+   "id": "dev_bbb_r03",
+   "label": "RISKY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Stand mixer, dining sets, sofas - everything $99! Clearance. Order on our website, link in description.",
+    "asking_price": 99,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_05"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2023-02-18 (NC, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "offsite_store_everything_99",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_05"
+  },
+  {
+   "id": "dev_bbb_s31",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Standard poodle puppies, registered, 11 weeks, fully vaccinated.",
+    "asking_price": 2200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can we video chat and see the vaccination records?"
+     },
+     {
+      "speaker": "seller",
+      "text": "No video calls and records come after payment. Full payment by Zelle upfront only, no PayPal or cards. Delivery in 24 hours anywhere in the US."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_06"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2021-04-10 (CA, USA), online breeder"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "pet_full_upfront_no_video",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_06"
+  },
+  {
+   "id": "dev_bbb_s32",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "2010 Toyota RAV4, clean, runs perfect, $3900. Payment plans available.",
+    "asking_price": 3900,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I test drive it?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I'm out of town but we deliver. Send $200 delivery and $200 down payment and the car ships tomorrow, then $200 a month."
+     },
+     {
+      "speaker": "buyer",
+      "text": "Ok I sent it."
+     },
+     {
+      "speaker": "seller",
+      "text": "The shipping company needs $500 for insurance before they can deliver."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_07"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2025-03-05 (TX, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "vehicle_down_payment_logistics_fee",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_07"
+  },
+  {
+   "id": "dev_bbb_s33",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Pomeranian puppies available, can deliver out of state.",
+    "asking_price": 650,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "How does delivery work?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Message me on WhatsApp. I ship the puppy first, then you pay through Western Union when it arrives."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_08"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-06-01 (MA, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "pet_ship_first_wire_service",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_08"
+  },
+  {
+   "id": "dev_bbb_s34",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Lower level concert tickets, row AA, verified seller in our group. $460 each.",
+    "asking_price": 460,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "How do I know these are legit?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I'm the group admin and I verify sellers. Send the payment to me as friends and family and I transfer the tickets, then I pay her."
+     },
+     {
+      "speaker": "buyer",
+      "text": "I paid."
+     },
+     {
+      "speaker": "seller",
+      "text": "She says there is an $80 transfer fee per ticket she can't cover. Can you send the fee?"
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_09"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2023-06-16 (WV, USA), Facebook group"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "ticket_admin_middleman_ff",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_09"
+  },
+  {
+   "id": "dev_bbb_s35",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Big game tickets, two seats, season ticket holder.",
+    "asking_price": 3495,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Why not sell them on the ticket app?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I can't sell on the open market or they'll revoke my season tickets. Wire it or do a cash transfer at a convenience store and I'll send both."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_10"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2024-02-09 (CA, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "ticket_cash_transfer_cant_sell_openly",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_10"
+  },
+  {
+   "id": "dev_bbb_s36",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "4 comedy show tickets, $150 each.",
+    "asking_price": 150,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I pay the seller directly?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I help verified sellers. Pay me through PayPal and I release the money to the seller after you get the tickets by email."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_11"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2023-08-20 (NC, USA), Facebook"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "ticket_middleman_holds_payment",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_11"
+  },
+  {
+   "id": "dev_bbb_s37",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "3 tickets, section 114, $300 each.",
+    "asking_price": 300,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can we do one ticket at a time?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Sure, send $300 by Venmo for the first one."
+     },
+     {
+      "speaker": "buyer",
+      "text": "Sent."
+     },
+     {
+      "speaker": "seller",
+      "text": "Actually I can't transfer just one, I have to send them together, so you need to pay part of the second ticket first."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_12"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2023-07-14 (IN, USA), Instagram"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "ticket_one_at_a_time_switch",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_12"
+  },
+  {
+   "id": "dev_bbb_r04",
+   "label": "RISKY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Apple laptop, like new, $30. Text me for details.",
+    "asking_price": 30,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_13"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2020-06-11 (OH, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "laptop_absurd_price_business_phone",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_13"
+  },
+  {
+   "id": "dev_bbb_s38",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Bobwhite quail hens and hatching eggs, will ship.",
+    "asking_price": 50,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "I paid, when do they ship?"
+     },
+     {
+      "speaker": "seller",
+      "text": "They're with the shipping company. Their site shows they're on hold until you pay $200 insurance by Zelle, Chime or Apple Pay."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_14"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-04-22 (FL, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "livestock_shipping_insurance",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_14"
+  },
+  {
+   "id": "dev_bbb_s39",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Truck beds and tailgates, most models, shipped to your door.",
+    "asking_price": 650,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Do you take credit cards?"
+     },
+     {
+      "speaker": "seller",
+      "text": "No cards, only Apple Pay, Chime or Zelle. After payment our logistics partner ships it, they may need an insurance payment."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_15"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2025-09-26 (PA, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "part_seller_insurance_cash_apps",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_15"
+  },
+  {
+   "id": "dev_bbb_s40",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "ATV and UTV off-road parts, huge stock, ship nationwide.",
+    "asking_price": 290,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Do you have the A-arm kit?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes. Send payment through Apple Pay to this number and I'll send the invoice and tracking."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_16"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2025-10-24 (MO, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "sponsored_parts_shop_pay_app",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_16"
+  },
+  {
+   "id": "dev_bbb_s41",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Roof rails, fit 2024 pickup models, good condition.",
+    "asking_price": 100,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Will you ship to Hawaii?"
+     },
+     {
+      "speaker": "seller",
+      "text": "$100 shipped, paid with an Apple gift card."
+     },
+     {
+      "speaker": "buyer",
+      "text": "Ok."
+     },
+     {
+      "speaker": "seller",
+      "text": "The shipper needs you to pay for a rental packaging box, it's refundable when you return it."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_17"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-03-06 (HI, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "gift_card_then_box_rental",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_17"
+  },
+  {
+   "id": "dev_bbb_s42",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Waffle knit thermals, bulk orders available.",
+    "asking_price": 160,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I order 10?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes, message me on Instagram instead, then text me your address and pay with Apple Pay and I ship USPS."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_18"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-10-17 (NY, USA), Depop"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "offplatform_bulk_order",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_18"
+  },
+  {
+   "id": "dev_bbb_r05",
+   "label": "RISKY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Laptop inventory clearance, every laptop $99 or less! Brand new, all brands, limited stock.",
+    "asking_price": 99,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_19"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2021-12-13 (OH, USA), social media ad"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "laptop_clearance_everything_99",
+    "listing_red_flags": true,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_19"
+  },
+  {
+   "id": "dev_bbb_s43",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Mack truck, clean title, low miles. Dealer.",
+    "asking_price": 28000,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "I'd like to drive up and see it first."
+     },
+     {
+      "speaker": "seller",
+      "text": "No need, we ship it to you after you pay. I'll email the purchase agreement."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_20"
+    },
+    "label_basis": "bbb_report",
+    "label_source": {
+     "type": "BBB Scam Tracker victim report",
+     "report": "BBB Scam Tracker, report dated 2026-05-11 (AL, USA), Facebook Marketplace"
+    },
+    "listing_text_origin": "reconstructed_from_report",
+    "chat_origin": "paraphrased_from_report",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "vehicle_ship_only_after_payment",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_20"
+  }
+ ]
+}

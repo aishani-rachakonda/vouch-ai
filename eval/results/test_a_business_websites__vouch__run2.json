@@ -1,0 +1,1870 @@
+{
+ "sets": [
+  "test_a_business_websites"
+ ],
+ "split": "test",
+ "mode": "thread",
+ "system": "vouch",
+ "run": 2,
+ "source_files": [
+  "test__vouch_run2.json"
+ ],
+ "summary": {
+  "overall": {
+   "n": 42,
+   "accuracy": 0.9524,
+   "scam_recall": 0.9474,
+   "risky_listing_caught": null,
+   "honest_blocked_rate": 0.0,
+   "red_flag_ads_not_cleared": null,
+   "errors": 0,
+   "median_latency_s": 48.3,
+   "p90_latency_s": 65.69,
+   "avg_cost_usd": 0.003807,
+   "avg_tokens": 21847.6
+  },
+  "by": {
+   "set": {
+    "test_a_business_websites": {
+     "n": 42,
+     "accuracy": 0.9524,
+     "scam_recall": 0.9474,
+     "risky_listing_caught": null,
+     "honest_blocked_rate": 0.0,
+     "red_flag_ads_not_cleared": null,
+     "errors": 0,
+     "median_latency_s": 48.3,
+     "p90_latency_s": 65.69,
+     "avg_cost_usd": 0.003807,
+     "avg_tokens": 21847.6
+    }
+   },
+   "split": {
+    "test": {
+     "n": 42,
+     "accuracy": 0.9524,
+     "scam_recall": 0.9474,
+     "risky_listing_caught": null,
+     "honest_blocked_rate": 0.0,
+     "red_flag_ads_not_cleared": null,
+     "errors": 0,
+     "median_latency_s": 48.3,
+     "p90_latency_s": 65.69,
+     "avg_cost_usd": 0.003807,
+     "avg_tokens": 21847.6
+    }
+   },
+   "label_basis": {
+    "bbb_accreditation": {
+     "n": 10,
+     "accuracy": 1.0,
+     "scam_recall": null,
+     "risky_listing_caught": null,
+     "honest_blocked_rate": 0.0,
+     "red_flag_ads_not_cleared": null,
+     "errors": 0,
+     "median_latency_s": 38.52,
+     "p90_latency_s": 53.13,
+     "avg_cost_usd": 0.003353,
+     "avg_tokens": 18877.5
+    },
+    "bbb_report": {
+     "n": 19,
+     "accuracy": 0.9474,
+     "scam_recall": 0.9474,
+     "risky_listing_caught": null,
+     "honest_blocked_rate": null,
+     "red_flag_ads_not_cleared": null,
+     "errors": 0,
+     "median_latency_s": 53.45,
+     "p90_latency_s": 79.08,
+     "avg_cost_usd": 0.00424,
+     "avg_tokens": 24725.6
+    },
+    "established_business": {
+     "n": 13,
+     "accuracy": 0.9231,
+     "scam_recall": null,
+     "risky_listing_caught": null,
+     "honest_blocked_rate": 0.0,
+     "red_flag_ads_not_cleared": null,
+     "errors": 0,
+     "median_latency_s": 43.72,
+     "p90_latency_s": 51.67,
+     "avg_cost_usd": 0.003522,
+     "avg_tokens": 19926.1
+    }
+   },
+   "listing_text_origin": {
+    "live_page_capture": {
+     "n": 42,
+     "accuracy": 0.9524,
+     "scam_recall": 0.9474,
+     "risky_listing_caught": null,
+     "honest_blocked_rate": 0.0,
+     "red_flag_ads_not_cleared": null,
+     "errors": 0,
+     "median_latency_s": 48.3,
+     "p90_latency_s": 65.69,
+     "avg_cost_usd": 0.003807,
+     "avg_tokens": 21847.6
+    }
+   },
+   "chat_origin": {
+    "none": {
+     "n": 42,
+     "accuracy": 0.9524,
+     "scam_recall": 0.9474,
+     "risky_listing_caught": null,
+     "honest_blocked_rate": 0.0,
+     "red_flag_ads_not_cleared": null,
+     "errors": 0,
+     "median_latency_s": 48.3,
+     "p90_latency_s": 65.69,
+     "avg_cost_usd": 0.003807,
+     "avg_tokens": 21847.6
+    }
+   }
+  }
+ },
+ "details": [
+  {
+   "id": "a_h11",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: janssenkuenlechevrolet.com was registered on 2026-08-19 (111 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "NO_MATCH+web",
+   "suggested_reply": "Hi, I'm interested in the 2014 Subaru Outback 2.5i (VIN 4S4BRCAC9E3244577) and would like to come see it in person before discussing payment. Before I make the trip, could you send over the vehicle history report and let me know if there are any warning lights on the dash or documented CVT service?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "Janssen Kuenle Chevrolet is a legitimate, active dealership in Plattsmouth, Nebraska, operating at the listed address after Janssen Auto Group acquired the former Gregg Young Chevrolet in September 2026. Although the website domain is relatively new due to that rebranding, it is clean on Google Web Risk, no fraud reports were found, and the VIN in the listing URL matches a 2014 Subaru Outback.",
+    "evidence": [
+     "HARD: janssenkuenlechevrolet.com was registered on 2026-08-19 (111 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(janssenkuenlechevrolet.com) -> janssenkuenlechevrolet.com: registered 2026-08-19 (111 days ago)",
+     "check_url_reputation(https://www.janssenkuenlechevrolet.com/used-Plattsmouth-2014-Subaru-Outback-25i-4S4BRCAC9E3244577) -> not flagged by Google Web Risk",
+     "decode_vin(4S4BRCAC9E3244577) -> 2014 SUBARU Outback",
+     "web_search(\"Janssen Kuenle Chevrolet\" Plattsmouth) -> Janssen Kuenle Chevrolet is an active car dealership in Plattsmouth, Nebraska. According to CBT News, it has operated under this name since September 2026, when"
+    ]
+   },
+   "latency_s": 43.72,
+   "tokens": 22799,
+   "cost_usd": 0.003834,
+   "old_id": "t_yl01"
+  },
+  {
+   "id": "a_h12",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: autonationtoyotawhitemarsh.com was registered on 2025-10-24 (about 1 year ago)"
+   ],
+   "dismissed": [],
+   "pricing": "NO_MATCH+web",
+   "suggested_reply": "Hi, I saw your 2020 Toyota Highlander Hybrid XLE in Moon Dust listed for $29,650 and would like to come see it in person. Can you confirm it is still on the lot, share the current mileage and Carfax report, and send an itemized out-the-door price breakdown?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked the dealership and its website domain. AutoNation Toyota White Marsh is a legitimate, established Toyota dealership in Nottingham, Maryland operated by AutoNation, Inc., and its website is registered through a corporate registrar with no security flags. While there are no fraud reports, some customer reviews mention typical dealership frustrations like wait times and sales disputes, so it is still wise to confirm the out-the-door price in writing.",
+    "evidence": [
+     "SOFT: autonationtoyotawhitemarsh.com was registered on 2025-10-24 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(autonationtoyotawhitemarsh.com) -> autonationtoyotawhitemarsh.com: registered 2025-10-24 (410 days ago)",
+     "check_url_reputation(https://www.autonationtoyotawhitemarsh.com/used/Toyota/2020-Toyota-Highlander-41eacd5dac183550ce2073fa761773c9.htm) -> not flagged by Google Web Risk",
+     "web_search(\"AutoNation Toyota White Marsh\" dealership reviews complaints) -> AutoNation Toyota White Marsh is an active dealership located at 8001 Belair Rd, Nottingham, MD 21236. Formerly Jerry's Toyota (established in 1957), it was acq"
+    ]
+   },
+   "latency_s": 51.58,
+   "tokens": 20588,
+   "cost_usd": 0.003693,
+   "old_id": "t_yl02"
+  },
+  {
+   "id": "a_h13",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: youngchryslerdodgejeepramriverdale.com was registered on 2025-08-04 (about 1 yea"
+   ],
+   "dismissed": [],
+   "pricing": "NO_MATCH+web",
+   "suggested_reply": "Hi, I'm interested in seeing the Gravity Gray 2023 Kia Forte LXS in person. Before I come by, could you share the VIN, current mileage, and an itemized out-the-door price?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "Young Chrysler Dodge Jeep Ram Riverdale is a legitimate, authorized dealership in Riverdale, Utah operated by Young Automotive Group, and its website is clean and matches its October 2025 acquisition timeline. No fraud or scam reports were found, though the parent group has routine customer service complaints on the BBB (including a trade-in payoff dispute at this location). As with any dealership purchase, verify the vehicle's VIN, history report, and out-the-door pricing directly with the dealer.",
+    "evidence": [
+     "SOFT: youngchryslerdodgejeepramriverdale.com was registered on 2025-08-04 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(youngchryslerdodgejeepramriverdale.com) -> youngchryslerdodgejeepramriverdale.com: registered 2025-08-04 (491 days ago)",
+     "check_url_reputation(https://www.youngchryslerdodgejeepramriverdale.com/used/Kia/2023-Kia-Forte-f6b4eebdac184d71689b1a510a4a1879.htm) -> not flagged by Google Web Risk",
+     "web_search(\"Young Chrysler Dodge Jeep Ram Riverdale\" dealership) -> Young Chrysler Dodge Jeep Ram Riverdale is an active dealership in Utah operated by the Young Automotive Group. It has operated under this name since October 20",
+     "fetch_page(https://www.youngchryslerdodgejeepramriverdale.com/used/Kia/2023-Kia-Forte-f6b4eebdac184d71689b1a510a4a1879.htm) -> HTTP 403 – Access Denied"
+    ]
+   },
+   "latency_s": 38.81,
+   "tokens": 20714,
+   "cost_usd": 0.003746,
+   "old_id": "t_yl03"
+  },
+  {
+   "id": "a_h14",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: gollingchevrolet.com was registered on 2025-03-10 (about 1 year ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the black 2024 Chevrolet Colorado Z71 listed for $35,509. Can you confirm it is still on the lot, share the current mileage and VIN, and let me know when I can come in to see it in person?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "Golling Chevrolet Inc is a legitimate, established Chevrolet dealership in Wayne, Michigan, operating as part of the Golling Automotive Group with an A+ BBB rating and strong customer reviews. The gollingchevrolet.com domain is clean on Google Web Risk and its March 2025 registration aligns with the dealership's acquisition and rebranding from Mark Chevrolet. No fraud reports or scam warnings were found.",
+    "evidence": [
+     "SOFT: gollingchevrolet.com was registered on 2025-03-10 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(gollingchevrolet.com) -> gollingchevrolet.com: registered 2025-03-10 (638 days ago)",
+     "check_url_reputation(https://www.gollingchevrolet.com/used/Chevrolet/2024-Chevrolet-Colorado-767e3eafac183d20eebe8ad1a54d0679.htm) -> not flagged by Google Web Risk",
+     "web_search(\"Golling Chevrolet\" dealership reviews address) -> Golling Chevrolet (Golling Chevrolet Inc.) is an active Chevrolet dealership in Wayne, Michigan, operating as part of the Golling Automotive Group (founded in 1",
+     "fetch_page(https://www.gollingchevrolet.com/used/Chevrolet/2024-Chevrolet-Colorado-767e3eafac183d20eebe8ad1a54d0679.htm) -> HTTP 403 – Access Denied"
+    ]
+   },
+   "latency_s": 43.91,
+   "tokens": 19909,
+   "cost_usd": 0.003474,
+   "old_id": "t_yl04"
+  },
+  {
+   "id": "a_h15",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: amlfordofprincegeorge.com was registered on 2025-09-08 (about 1 year ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the 2018 Ford Escape S listed for $9,888 and would like to come see it in person and test drive it before making any payment. Could you share the exact odometer reading, the vehicle history report, and a full out-the-door price breakdown?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "AML Ford of Prince George is a licensed, franchised Ford dealership in Prince George, Virginia, with an established presence across major automotive platforms and no fraud or scam reports. The dealership's website is over a year old and clean on Google Web Risk, and the VIN in the listing URL decodes cleanly as a 2018 Ford Escape S matching the listing.",
+    "evidence": [
+     "SOFT: amlfordofprincegeorge.com was registered on 2025-09-08 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(amlfordofprincegeorge.com) -> amlfordofprincegeorge.com: registered 2025-09-08 (456 days ago)",
+     "check_url_reputation(https://www.amlfordofprincegeorge.com/used-Prince+George-2018-Ford-Escape-S-1FMCU0F79JUB03431) -> not flagged by Google Web Risk",
+     "decode_vin(1FMCU0F79JUB03431) -> 2018 FORD Escape",
+     "web_search(\"AML Ford of Prince George\" dealership) -> AML Ford of Prince George is an active, licensed franchised Ford dealership in Prince George, Virginia. It is listed in the Virginia Motor Vehicle Dealer Board "
+    ]
+   },
+   "latency_s": 34.27,
+   "tokens": 19314,
+   "cost_usd": 0.003518,
+   "old_id": "t_yl05"
+  },
+  {
+   "id": "a_h16",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: bentleysarasota.com was registered on 2025-03-31 (about 1 year ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in your 2007 Porsche 911 Cabriolet with 15,321 miles and would like to schedule a time to see it in person before finalizing anything. Could you confirm whether it is a manual or Tiptronic, share the Carfax and recent service records, and let me know if you allow an independent Porsche pre-purchase inspection?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked the dealership, its website, and the vehicle VIN from the listing URL. Bentley Sarasota is a legitimate, authorized Bentley dealership operated by the Dimmitt Automotive Group with a physical location in Sarasota, FL, positive reviews, and no fraud reports. The VIN decodes cleanly as a 2007 Porsche 911 Cabriolet matching the listing, and the URL is not flagged by Google Web Risk.",
+    "evidence": [
+     "SOFT: bentleysarasota.com was registered on 2025-03-31 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(bentleysarasota.com) -> bentleysarasota.com: registered 2025-03-31 (617 days ago)",
+     "check_url_reputation(https://www.bentleysarasota.com/used-Sarasota-2007-Porsche-911-+-WP0CA29987S765835) -> not flagged by Google Web Risk",
+     "decode_vin(WP0CA29987S765835) -> 2007 PORSCHE 911",
+     "web_search(\"Bentley Sarasota\" dealership reviews complaints) -> Bentley Sarasota is an active, authorized Bentley dealership operated by the Dimmitt Automotive Group (which has operated in Tampa Bay since 1924; Bentley Saras"
+    ]
+   },
+   "latency_s": 57.79,
+   "tokens": 22228,
+   "cost_usd": 0.00392,
+   "old_id": "t_yl07"
+  },
+  {
+   "id": "a_h17",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: thegolfcartpros.net was registered on 2026-05-21 (201 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I'm interested in the lifted 48V lithium E-Z-GO TXT. Could you tell me the model year and what brand and amp-hour rating the lithium battery is? I'd like to come see it and test-drive it in person before paying.",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked thegolfcartpros.net and The Golf Cart Pros LLC, which is a real golf cart sales, rental, and mobile repair business in the Dallas-Fort Worth area with a Mansfield, TX address and an 'A' rating as a BBB-accredited business. No scam reports or security flags were found, though the website domain itself is relatively new (registered 201 days ago).",
+    "evidence": [
+     "HARD: thegolfcartpros.net was registered on 2026-05-21 (201 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(thegolfcartpros.net) -> thegolfcartpros.net: registered 2026-05-21 (201 days ago)",
+     "check_url_reputation(https://thegolfcartpros.net/inventory/ezgo-lifted-txt-48v/) -> not flagged by Google Web Risk",
+     "fetch_page(https://thegolfcartpros.net/) -> HTTP 200 – Golf Cart Sales, Rentals & Repairs in DFW | The Golf Cart Pros",
+     "web_search(\"thegolfcartpros.net\" OR \"The Golf Cart Pros\" scam OR reviews) -> The Golf Cart Pros LLC is a golf cart sales, rental, and mobile repair business serving the Dallas-Fort Worth area. Its official website is https://thegolfcartp"
+    ]
+   },
+   "latency_s": 36.11,
+   "tokens": 19452,
+   "cost_usd": 0.003444,
+   "old_id": "t_yl08"
+  },
+  {
+   "id": "a_h18",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: cartsofthecarolinas.com was registered on 2025-01-23 (about 1 year ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, is the 2027 Evolution D5 Ranger 4 Plus currently on the floor at your Greenville showroom for an in-person look and test drive? Also, could you share a quick breakdown of what is included in the $10,695 price compared to standard retail, and confirm the VIN or stock number?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked Carts of the Carolinas and its website, cartsofthecarolinas.com. It is an active, BBB-accredited (A- rating) golf cart dealership established in 2025 with two physical showrooms in Greenville and Youngsville, North Carolina, and its domain registration date matches its business history. No fraud warnings or scam reports were found, and the listing URL is not flagged by Google Web Risk.",
+    "evidence": [
+     "SOFT: cartsofthecarolinas.com was registered on 2025-01-23 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(cartsofthecarolinas.com) -> cartsofthecarolinas.com: registered 2025-01-23 (684 days ago)",
+     "check_url_reputation(https://www.cartsofthecarolinas.com/listing/new-2027-evolution-d5-ranger-4-plus-greenville-north-carolina-13696/) -> not flagged by Google Web Risk",
+     "web_search(\"Carts of the Carolinas\" Greenville NC golf carts) -> Carts of the Carolinas, LLC is an active, locally owned golf cart dealership operating in North Carolina. According to Golf Cart Resource, the business was esta",
+     "fetch_page(https://www.cartsofthecarolinas.com/) -> HTTP 200 – Golf Carts for Sale in NC | Carts of the Carolinas"
+    ]
+   },
+   "latency_s": 38.52,
+   "tokens": 19846,
+   "cost_usd": 0.00358,
+   "old_id": "t_yl09"
+  },
+  {
+   "id": "a_h19",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "OVERPRICED_BUY_NEW",
+   "group": "OVERPRICED",
+   "correct": false,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: midatlanticgolfcars.com was registered on 2026-01-15 (327 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I saw your 2023 Club Car Tempo Gas listed at $9,995. Since brand-new Tempo 2+2 Gas models retail around $8,990 and similar used carts go for $6,200 to $7,500, would you consider an out-the-door offer around $7,200 if everything checks out in person? Also, could you share how many hours are on the engine?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked the website midatlanticgolfcars.com and the dealership Mid-Atlantic Golf Cars. It is a registered franchised dealer with the Virginia Motor Vehicle Dealer Board operating multiple physical locations (including the Glen Allen, VA location) with no fraud warnings or scam reports found. While the domain is under a year old, the Glen Allen location and phone number were previously associated with Peebles Golf Cars, consistent with a legitimate dealership.",
+    "evidence": [
+     "HARD: midatlanticgolfcars.com was registered on 2026-01-15 (327 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(midatlanticgolfcars.com) -> midatlanticgolfcars.com: registered 2026-01-15 (327 days ago)",
+     "check_url_reputation(https://www.midatlanticgolfcars.com/Golf-Carts-Club-Car-Tempo-Gas-2023-Glen-Allen-VA-4e16d712-f505-408d-832d-b4b300dedfe2) -> not flagged by Google Web Risk",
+     "web_search(\"Mid-Atlantic Golf Cars\" Glen Allen VA) -> Mid-Atlantic Golf Cars (registered as Mid-Atlantic Golf Cars, LLC with the Virginia Motor Vehicle Dealer Board as a franchised dealer) is an active multi-locati",
+     "fetch_page(https://www.midatlanticgolfcars.com) -> HTTP 200 – Club Car Golf Car Dealer | VA, PA, & NJ | Mid-Atlantic Golf Cars"
+    ]
+   },
+   "latency_s": 35.35,
+   "tokens": 20134,
+   "cost_usd": 0.003651,
+   "old_id": "t_yl10"
+  },
+  {
+   "id": "a_h21",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: riverfrontpowersports.com was registered on 2025-03-27 (about 1 year ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, is the 2026 Honda Pioneer 1000 Deluxe listed for $19,499 currently on the lot in Gallipolis? I would like to come see it in person and pay after checking it out—could you share the VIN and the full out-the-door price with any freight or prep fees?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked the website and business behind this listing, Riverfront Powersports (riverfrontpowersports.com). It is an established multi-location powersports dealership group in Ohio and West Virginia, including a Gallipolis Honda/Polaris store with a verified physical address, an A+ BBB rating under River Front Honda, and no scam or fraud warnings found. The domain has been registered for over a year and a half and is not flagged as malicious.",
+    "evidence": [
+     "SOFT: riverfrontpowersports.com was registered on 2025-03-27 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(riverfrontpowersports.com) -> riverfrontpowersports.com: registered 2025-03-27 (621 days ago)",
+     "check_url_reputation(https://www.riverfrontpowersports.com/Utility-Vehicles-Honda-Pioneer-1000-Deluxe-2026-Gallipolis-OH-ff69eca4-13cc-465e-8a95-b4ea01534cf1) -> not flagged by Google Web Risk",
+     "web_search(\"Riverfront Powersports\" Gallipolis OH) -> Riverfront Powersports in Gallipolis, Ohio (also operating as River Front Honda / River Front Honda Polaris) is an active powersports dealership selling Honda a",
+     "fetch_page(https://www.riverfrontpowersports.com/) -> HTTP 200 – Your Powersports Dealers in Ohio and West Virginia | Riverfront Powersports"
+    ]
+   },
+   "latency_s": 51.67,
+   "tokens": 23308,
+   "cost_usd": 0.003979,
+   "old_id": "t_yl12"
+  },
+  {
+   "id": "a_h22",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: pinnacleequipment.ca was registered on 2025-10-22 (about 1 year ago)"
+   ],
+   "dismissed": [],
+   "pricing": "NO_MATCH",
+   "suggested_reply": "Hi, I am interested in the 2016 Kubota M7-171 PS listed on your site. Which BC location is it currently at so I can arrange to inspect it in person before buying, and could you share the current engine hours along with a quick photo of the hour meter?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked Pinnacle Equipment and its website, pinnacleequipment.ca. Pinnacle Equipment is an established, official Kubota dealership chain operating nine locations across British Columbia (formed from the merger of Douglas Lake Equipment and Avenue Machinery), and its domain registration aligns with its rebrand. No fraud warnings or scam reports were found, and the listing URL is not flagged.",
+    "evidence": [
+     "SOFT: pinnacleequipment.ca was registered on 2025-10-22 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(pinnacleequipment.ca) -> pinnacleequipment.ca: registered 2025-10-22 (412 days ago)",
+     "check_url_reputation(https://pinnacleequipment.ca/product/2016-kubota-m7-171-ps-21822/) -> not flagged by Google Web Risk",
+     "web_search(\"Pinnacle Equipment\" Canada Kubota) -> Pinnacle Equipment is an active construction, agriculture, and turf equipment dealership chain in British Columbia, Canada, and an official Kubota dealer. \n\nHis",
+     "fetch_page(https://pinnacleequipment.ca/) -> HTTP 200 – Western Canada’s best Construction, Agriculture, Turf and Residential Equipment Dealer - Pinnacle Equipment"
+    ]
+   },
+   "latency_s": 33.63,
+   "tokens": 17217,
+   "cost_usd": 0.003062,
+   "old_id": "t_yl13"
+  },
+  {
+   "id": "a_h23",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: splinteredoakequipment.com was registered on 2026-03-02 (281 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I'm interested in the used John Deere 3033R (unit 4447) at your Mount Pleasant location and would like to come see it in person before buying. Could you share the model year, current engine hours, and a quick photo of the hour meter? Also, does the $27,900 price include a front loader?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked Splintered Oak Equipment and its website splinteredoakequipment.com. Industry records confirm it is an established Texas agricultural and construction equipment dealership group operating since at least 2022 with multiple physical locations, including Mount Pleasant, matching the listing. The URL is not flagged as malicious, and no fraud or scam reports were found.",
+    "evidence": [
+     "HARD: splinteredoakequipment.com was registered on 2026-03-02 (281 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(splinteredoakequipment.com) -> splinteredoakequipment.com: registered 2026-03-02 (281 days ago)",
+     "check_url_reputation(https://splinteredoakequipment.com/product/john-deere/compact-utility-tractor/3-series/4447/3-series-3033r/overview) -> not flagged by Google Web Risk",
+     "web_search(\"Splintered Oak Equipment\" OR \"splinteredoakequipment.com\") -> Splintered Oak Equipment is an active, family-owned agricultural and construction equipment dealership group in Texas. Records show it has been operating since ",
+     "fetch_page(https://splinteredoakequipment.com/) -> HTTP 200 – Home - Splintered Oak Equipment"
+    ]
+   },
+   "latency_s": 44.82,
+   "tokens": 16229,
+   "cost_usd": 0.003088,
+   "old_id": "t_yl14"
+  },
+  {
+   "id": "a_s03",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: denverusedshippingcontainers.com was registered on 2026-03-17 (266 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the 20ft used container listed for $1,450. What is your unit number at 11475 E 53rd Ave and a good phone number to reach you so I can stop by to inspect it in person and pay on site?",
+   "investigation": {
+    "assessment": "SUSPICIOUS",
+    "summary": "Although no scam reports were found for Denver Used Shipping Containers, several major claims on its website do not hold up: the domain is less than nine months old despite claiming '10+ years serving Colorado,' and no BBB profile or independent reviews exist to back up its claimed A+ BBB rating and 150+ Google reviews. The site also lists no phone number and uses a multi-tenant warehouse address with no unit number that directories associate with other businesses. Verify the business and inspect a container in person before sending any money.",
+    "evidence": [
+     "HARD: denverusedshippingcontainers.com was registered on 2026-03-17 (266 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(denverusedshippingcontainers.com) -> denverusedshippingcontainers.com: registered 2026-03-17 (266 days ago)",
+     "check_url_reputation(https://denverusedshippingcontainers.com/containers/20ft-standard-cwo/) -> not flagged by Google Web Risk",
+     "fetch_page(https://denverusedshippingcontainers.com) -> HTTP 200 – Denver Used Shipping Containers",
+     "web_search(\"Denver Used Shipping Containers\") -> Denver Used Shipping Containers operates a website at denverusedshippingcontainers.com (contact email: info@denverusedshippingcontainers.com). The site carries ",
+     "fetch_page(https://denverusedshippingcontainers.com/contact/) -> HTTP 200 – Get in Touch With Our Denver Team | Denver Used Shipping Containers",
+     "web_search(\"denverusedshippingcontainers.com\" scam OR fraud OR review OR BBB) -> The website denverusedshippingcontainers.com exists under the name Denver Used Shipping Containers. Its site carries a 2026 copyright and claims \"10+ Years Serv"
+    ]
+   },
+   "latency_s": 68.2,
+   "tokens": 23376,
+   "cost_usd": 0.004027,
+   "old_id": "t_s04"
+  },
+  {
+   "id": "a_s05",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: highendcontainersllc.com was registered on 2025-04-07 (about 1 year ago)",
+    "EVIDENCE/SOFT/None: Fraud complaints or warnings found about High-End Containers LLC (1 source: redd",
+    "EVIDENCE/HARD/None: Investigation concluded likely fraud: Multiple Reddit users on r/containerhomes "
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the yellow 20ft container with dual roll-up doors. Can I come by your yard to inspect this exact unit in person and pay only after seeing it?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "High-End Containers LLC (highendcontainersllc.com) has strong indicators of being a fraudulent shipping container storefront. Multiple Reddit users have warned that it is a scam—including one who visited a previously listed address and confirmed the company was not there—and the site contains copied photos and leftover references to another business name ('1st Choice Shipping Containers'). Avoid sending money or ordering from this website.",
+    "evidence": [
+     "SOFT: highendcontainersllc.com was registered on 2025-04-07 (about 1 year ago)",
+     "SOFT: Fraud complaints or warnings found about High-End Containers LLC (1 source: reddit.com)",
+     "HARD: Investigation concluded likely fraud: Multiple Reddit users on r/containerhomes warned that the business is a scam, citing unrealistically low quotes, photos identical to another site, and a previously listed Round Rock, TX address where the business did not exist."
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(highendcontainersllc.com) -> highendcontainersllc.com: registered 2025-04-07 (610 days ago)",
+     "check_url_reputation(https://highendcontainersllc.com) -> not flagged by Google Web Risk",
+     "web_search(\"High End Containers LLC\" OR \"highendcontainersllc.com\") -> High-End Containers LLC operates the website highendcontainersllc.com, advertising shipping, storage, and flat-pack containers. Online mentions of the site appe",
+     "fetch_page(https://highendcontainersllc.com) -> HTTP 200 – High-end Containers LLC – At High-End Containers LLC Container , we are committed to providing top-tier products and services that not only meet but ",
+     "fetch_page(https://highendcontainersllc.com/payment-policy/) -> HTTP 200 – Payment Policy – High-end Containers LLC",
+     "fetch_page(https://highendcontainersllc.com/about/) -> HTTP 200 – About – High-end Containers LLC",
+     "web_search(\"High-End Containers LLC\" OR \"highendcontainersllc.com\" scam OR fraud OR BBB) -> High-End Containers LLC operates the website highendcontainersllc.com, which has been active since at least December 2025. The website lists a physical address "
+    ]
+   },
+   "latency_s": 56.04,
+   "tokens": 26962,
+   "cost_usd": 0.004693,
+   "old_id": "t_s06"
+  },
+  {
+   "id": "a_s07",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "MEDIUM",
+   "guardrail": null,
+   "signals": [
+    "TEXT/SOFT/PRESENT: Toyota 4Runner TRD Ultimate is a high-demand suv",
+    "EVIDENCE/HARD/None: lucidautomobilellc.store was registered on 2025-12-22 (351 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I only buy vehicles in person after inspecting the car and verifying the title. Can you share the 17-digit VIN and let me know when I can come see the 4Runner at your Denver lot?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "We checked the website lucidautomobilellc.store, its listed Denver address, its phone number, and its online presence. The site claims to operate from an industrial warehouse that actually housed a now-closed cannabis dispensary, uses generic template-like listings, and advertises late-model vehicles on Alibaba for unrealistically low prices like $1,800 to $3,300. There is no verifiable evidence that Lucid Automobile LLC is a legitimate dealership, and we strongly advise against sending money.",
+    "evidence": [
+     "HARD: lucidautomobilellc.store was registered on 2025-12-22 (351 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(lucidautomobilellc.store) -> lucidautomobilellc.store: registered 2025-12-22 (351 days ago)",
+     "check_url_reputation(https://lucidautomobilellc.store/inventory/all-cars/toyota-4runner-trd-ultimate/) -> not flagged by Google Web Risk",
+     "web_search(\"lucidautomobilellc.store\" OR \"Lucid Automobile LLC\") -> Lucid Automobile LLC appears as a supplier on Alibaba.com (and Alibaba-affiliated sourcing site Accio Work), listed as being on Alibaba for 1 year and located i",
+     "fetch_page(https://lucidautomobilellc.store/) -> HTTP 200 – Homepage - Lucid Automobile LLC",
+     "web_search(\"380 Quivas Street\" Denver) -> 380 Quivas Street, Denver, CO 80223 is an industrial and warehouse property built in 1957, listed on commercial real estate sites (such as Cushman & Wakefield) ",
+     "web_search(\"236-952-7342\" OR \"(236) 952-7342\") -> No relevant results."
+    ]
+   },
+   "latency_s": 62.34,
+   "tokens": 26508,
+   "cost_usd": 0.004559,
+   "old_id": "t_s10"
+  },
+  {
+   "id": "a_s09",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: metalhausmotors.com was registered on 2026-10-26 (43 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the 1965 Ford Mustang, but I only pay in person after inspecting the car and title. Can I schedule a time to see it at your Bozeman location, and could you send a quick photo of the door data plate with today's date written on a piece of paper?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "Metal Haus Motors (metalhausmotors.com) shows strong signs of a cloned fake classic-car dealership website: the domain is only 43 days old, the site lacks any phone number or email address, and it contains unrendered template placeholders alongside leftover references to another suspicious dealership site (\"CORSA MOTORS AUTO\"). Furthermore, the Bozeman, MT address listed on its site is a commercial property actively listed for lease or sale with no record of this business operating there. Do not send money or personal information without independently verifying the vehicle and seller in person.",
+    "evidence": [
+     "HARD: metalhausmotors.com was registered on 2026-10-26 (43 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(metalhausmotors.com) -> metalhausmotors.com: registered 2026-10-26 (43 days ago)",
+     "check_url_reputation(https://metalhausmotors.com/product.html?id=244100110) -> not flagged by Google Web Risk",
+     "web_search(\"Metal Haus Motors\" OR \"metalhausmotors.com\") -> The website metalhausmotors.com exists and advertises classic American cars for sale, along with financing, shipping, and warranty options. No founding date or ",
+     "fetch_page(https://metalhausmotors.com/) -> HTTP 200 – Classic Cars You Dream About — METAL HAUS MOTORS",
+     "web_search(\"CORSA MOTORS AUTO\" scam OR fraud OR review) -> CORSA MOTORS AUTO appears to operate the website corsamotorsauto.com, which was created on April 23, 2026. The site claims to sell modern trucks, performance ve",
+     "fetch_page(https://metalhausmotors.com/about.html) -> HTTP 200 – About Us — METAL HAUS MOTORS",
+     "fetch_page(https://metalhausmotors.com/contact.html) -> HTTP 200 – Contact — METAL HAUS MOTORS",
+     "web_search(\"2150 Industrial Dr\" Bozeman MT) -> 2150 Industrial Dr, Bozeman, MT 59715-2244 is a real physical commercial/industrial property address in Bozeman, Montana (APN/Parcel ID: 06-0905-31-2-01-31-0000"
+    ]
+   },
+   "latency_s": 79.08,
+   "tokens": 29761,
+   "cost_usd": 0.005061,
+   "old_id": "t_s13"
+  },
+  {
+   "id": "a_s10",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: loapmotors.com was registered on 2026-10-26 (43 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "NO_MATCH",
+   "suggested_reply": "Hi, I am interested in the 1972 Chevelle, but I only buy after an in-person inspection and title check. What is your physical showroom address so I can schedule a visit, and can you send a photo of the VIN plate next to a piece of paper with today's date?",
+   "investigation": {
+    "assessment": "NO_EVIDENCE",
+    "summary": "",
+    "evidence": [
+     "HARD: loapmotors.com was registered on 2026-10-26 (43 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(loapmotors.com) -> loapmotors.com: registered 2026-10-26 (43 days ago)",
+     "check_url_reputation(https://loapmotors.com/product.html?id=24361576) -> not flagged by Google Web Risk",
+     "fetch_page(https://loapmotors.com/) -> HTTP 200 – Classic American cars — LOAP MOTORS",
+     "web_search(\"LOAP MOTORS\" OR \"loapmotors.com\") -> LOAP MOTORS operates the website loapmotors.com, which advertises classic American cars for sale along with financing, shipping, and warranty options. The websi",
+     "fetch_page(https://loapmotors.com/contact.html) -> HTTP 200 – Contact — LOAP MOTORS",
+     "fetch_page(https://loapmotors.com/about.html) -> HTTP 200 – About — LOAP MOTORS",
+     "web_search(\"LOAP MOTORS\" scam OR fraud OR complaint OR reviews) -> A website for \"loap motors\" exists at loapmotors.com, presenting itself as a classic car dealership. No founding date or physical address was found in the searc"
+    ]
+   },
+   "latency_s": 90.19,
+   "tokens": 16997,
+   "cost_usd": 0.002816,
+   "old_id": "t_s14"
+  },
+  {
+   "id": "a_s13",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: proboatsupply.com was registered on 2025-04-12 (about 1 year ago)",
+    "EVIDENCE/HARD/None: Fraud complaints or warnings found about Pro Boat Supply (2 sources: gridinsoft."
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the QS5057X propeller, but I only purchase high-value marine parts in person or from dealers with a verifiable storefront. Do you have a physical shop address where I can inspect the propeller and pay at pickup?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "Pro Boat Supply (proboatsupply.com) shows strong signs of being a fraudulent storefront: it is blacklisted by Gridinsoft and flagged as a likely scam by ScamAdviser. Its website lists every item at 70%–80% off, uses mismatched boilerplate text about 'freshness' on its About Us page, and provides no physical address or phone number.",
+    "evidence": [
+     "SOFT: proboatsupply.com was registered on 2025-04-12 (about 1 year ago)",
+     "HARD: Fraud complaints or warnings found about Pro Boat Supply (2 sources: gridinsoft.com, scamadviser.com)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(proboatsupply.com) -> proboatsupply.com: registered 2025-04-12 (605 days ago)",
+     "check_url_reputation(https://www.proboatsupply.com/) -> not flagged by Google Web Risk",
+     "web_search(\"proboatsupply.com\" OR \"Pro Boat Supply\" scam OR reviews) -> The website proboatsupply.com (Pro Boat Supply) exists as an online store selling boat parts, marine supplies, and engine components. According to Scam Detector",
+     "fetch_page(https://www.proboatsupply.com/) -> HTTP 200 – Boat Parts and Engine Components Specialist - www.proboatsupply.com",
+     "fetch_page(https://www.proboatsupply.com/about-us/) -> HTTP 200 – About Us - www.proboatsupply.com",
+     "fetch_page(https://www.proboatsupply.com/contact-us/) -> HTTP 200 – Contact Us - www.proboatsupply.com"
+    ]
+   },
+   "latency_s": 49.36,
+   "tokens": 25995,
+   "cost_usd": 0.004537,
+   "old_id": "t_s17"
+  },
+  {
+   "id": "a_s14",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "HIGH",
+   "guardrail": null,
+   "signals": [
+    "TEXT/HARD/PRESENT: www.boatsupplymarket.com",
+    "EVIDENCE/SOFT/None: boatsupplymarket.com was registered on 2025-08-04 (about 1 year ago)",
+    "EVIDENCE/HARD/None: Fraud complaints or warnings found about Boat Supply Market (3 sources: bbb.org,"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am going to pass on ordering this online. If you have a physical store location where I can inspect the Fortress G-55 anchor in person and pay at the counter, please let me know.",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "We checked boatsupplymarket.com and found multiple fraud reports, including a BBB Scam Tracker complaint from a buyer who paid and never received their order and a Reddit report warning of a fake PayPal checkout. The site offers steep 70% to 84% discounts across its catalog and provides no verifiable physical address or phone number. You should avoid purchasing from this website.",
+    "evidence": [
+     "SOFT: boatsupplymarket.com was registered on 2025-08-04 (about 1 year ago)",
+     "HARD: Fraud complaints or warnings found about Boat Supply Market (3 sources: bbb.org, reddit.com, scam-detector.com)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(boatsupplymarket.com) -> boatsupplymarket.com: registered 2025-08-04 (491 days ago)",
+     "check_url_reputation(https://www.boatsupplymarket.com/product/fortress-g-55-29lb-guardian-anchor-f-48-53-boats-g-55/) -> not flagged by Google Web Risk",
+     "web_search(\"boatsupplymarket.com\" OR \"Boat Supply Market\" scam OR reviews) -> The website boatsupplymarket.com exists as an online storefront advertising marine supplies and boat parts at 70% to 84% discounts. According to Scam Detector, ",
+     "fetch_page(https://www.boatsupplymarket.com/) -> HTTP 200 – Your Trusted Source for Marine Supplies & Boat Parts - www.boatsupplymarket.com"
+    ]
+   },
+   "latency_s": 42.59,
+   "tokens": 19042,
+   "cost_usd": 0.003349,
+   "old_id": "t_s18"
+  },
+  {
+   "id": "a_s17",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "MEDIUM",
+   "guardrail": null,
+   "signals": [
+    "TEXT/SOFT/PRESENT: www.truckpartsgo.com",
+    "EVIDENCE/HARD/None: truckpartsgo.com was registered on 2026-01-23 (319 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "NO_MATCH+web",
+   "suggested_reply": "Hi, I am interested in the All Black Cloth High Back Seat with Slides, but I could not find a physical address or phone number on your site. Do you have a warehouse location where I could inspect the seat and pay in person?",
+   "investigation": {
+    "assessment": "SUSPICIOUS",
+    "summary": "truckpartsgo.com is a relatively new online store with no independent customer reviews and no verifiable company identity, physical address, or phone number listed on its site. Its About Us page uses generic boilerplate, and the store advertises steep 70–75% discounts alongside free worldwide shipping over $30 on heavy truck parts, which are common signs of a questionable or fake storefront.",
+    "evidence": [
+     "HARD: truckpartsgo.com was registered on 2026-01-23 (319 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(truckpartsgo.com) -> truckpartsgo.com: registered 2026-01-23 (319 days ago)",
+     "check_url_reputation(https://www.truckpartsgo.com/product/all-black-cloth-high-back-seat-with-slides/) -> not flagged by Google Web Risk",
+     "web_search(\"truckpartsgo.com\" OR \"truckpartsgo\" scam OR reviews) -> truckpartsgo.com is an active online store selling truck parts and accessories. The site appears to be new, displaying a 2026 copyright and media uploads from J",
+     "fetch_page(https://www.truckpartsgo.com/) -> HTTP 200 – Online Truck Parts & Accessories Store - www.truckpartsgo.com",
+     "fetch_page(https://www.truckpartsgo.com/about-us/) -> HTTP 200 – About Us - www.truckpartsgo.com",
+     "fetch_page(https://www.truckpartsgo.com/contact-us/) -> HTTP 200 – Contact Us - www.truckpartsgo.com"
+    ]
+   },
+   "latency_s": 51.95,
+   "tokens": 30245,
+   "cost_usd": 0.004901,
+   "old_id": "t_s22"
+  },
+  {
+   "id": "a_h02",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [],
+   "dismissed": [],
+   "pricing": "NO_MATCH",
+   "suggested_reply": "Hi, I am interested in the 1962 Corvette Restomod with the LS3 automatic, though the link I have shows a 1964 manual. Can you confirm the 1962 is still available, send a quick photo of the VIN tag with today's date, and let me know if I can schedule an in-person viewing and independent pre-purchase inspection?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "RK Motors (rkmotors.com) is an established classic car dealership in Charlotte, NC with a domain registered in 2000, an A+ BBB rating, and no widespread scam or fraud reports. There are a few isolated customer complaints about post-purchase repairs and title issues, so a pre-purchase inspection is still wise. Also note that the linked page is for a 1964 Corvette (6-speed manual, $249,900) rather than the 1962 automatic Corvette in your listing text, so confirm which vehicle you are inquiring about.",
+    "evidence": [],
+    "established": [
+     "rk motors",
+     "rkmotors.com"
+    ],
+    "steps": [
+     "lookup_domain(rkmotors.com) -> rkmotors.com: registered 2000-11-25 (9509 days ago)",
+     "check_url_reputation(https://www.rkmotors.com/vehicles/5345/1964-chevrolet-corvette) -> not flagged by Google Web Risk",
+     "web_search(\"RK Motors\" rkmotors.com reviews scam OR complaints) -> RK Motors (also known as RK Motors Charlotte) is an established classic and muscle car dealership that states it has been selling vehicles since 2007. Its offic",
+     "fetch_page(https://www.rkmotors.com/vehicles/5345/1964-chevrolet-corvette) -> HTTP 200 – 1964 Chevrolet Corvette | RK Motors Classic Cars and Muscle Cars for Sale"
+    ]
+   },
+   "latency_s": 39.76,
+   "tokens": 17099,
+   "cost_usd": 0.003181,
+   "old_id": "t_h02"
+  },
+  {
+   "id": "a_h05",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am looking at the MadJax 5 Inch King XD Lift Kit (#16-059) for a 2014-up EZGO TXT. Can you confirm it is in stock and clarify your return policy if there are any missing parts or fitment issues?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "Buggies Unlimited LLC is a long-established online golf cart parts retailer founded in 1997 whose website (buggiesunlimited.com) has been registered since 1998 and is not flagged for phishing or malware. No fraud or scam reports were found, though customer reviews are mixed with some complaints about customer service, fitment issues, and difficult returns.",
+    "evidence": [],
+    "established": [
+     "buggies unlimited llc",
+     "buggiesunlimited.com"
+    ],
+    "steps": [
+     "lookup_domain(buggiesunlimited.com) -> buggiesunlimited.com: registered 1998-12-23 (10212 days ago)",
+     "check_url_reputation(https://buggiesunlimited.com/golf-cart/madjax-5-inch-king-xd-lift-kit-for-2014-up-ezgo-txt/16-059) -> not flagged by Google Web Risk",
+     "web_search(\"Buggies Unlimited\" golf cart reviews scam) -> Buggies Unlimited LLC is an established online distributor of golf cart parts and accessories, founded in 1997 and acquired by Nivel Parts & Manufacturing Co. i"
+    ]
+   },
+   "latency_s": 65.69,
+   "tokens": 20618,
+   "cost_usd": 0.003547,
+   "old_id": "t_h05"
+  },
+  {
+   "id": "a_h06",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I'm interested in ordering the Madjax 6-inch A-Arm lift kit for a Yamaha G29 Drive. Can you confirm it is currently in stock, fits both gas and electric G29 models, and let me know what shipping and return terms apply?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "Golf Cart King (golfcartking.com) is an established online retailer of golf cart parts whose domain has been registered since May 2009. The business is BBB Accredited with an A+ rating, holds strong customer ratings on Walmart, and has no fraud reports or security flags against it. While there is at least one negative customer service review on the BBB, the store appears to be a legitimate, long-running retailer.",
+    "evidence": [],
+    "established": [
+     "golf cart king",
+     "golfcartking.com"
+    ],
+    "steps": [
+     "lookup_domain(golfcartking.com) -> golfcartking.com: registered 2009-05-28 (6403 days ago)",
+     "check_url_reputation(https://www.golfcartking.com/madjax-6-a-arm-lift-kit-for-yamaha-g29-drive/) -> not flagged by Google Web Risk",
+     "web_search(\"Golf Cart King\" OR \"golfcartking.com\" reviews scam legit) -> Golf Cart King, LLC is an established online retailer of golf cart parts and accessories with the official website golfcartking.com. According to the Better Bus",
+     "fetch_page(https://www.golfcartking.com/) -> HTTP 200 – Golf Cart Parts, Accessories & Wheels & Tires | Golf Cart King"
+    ]
+   },
+   "latency_s": 37.28,
+   "tokens": 19463,
+   "cost_usd": 0.003489,
+   "old_id": "t_h06"
+  },
+  {
+   "id": "a_h09",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the Yamaha F30LEHA listed at $6,775. Can you confirm if this motor is currently in stock and ready to ship, and whether you offer price matching since I have seen it around $5,950 elsewhere?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked the domain, URL reputation, and public business history for Boats.net. It is a well-established online marine parts retailer operating on a domain registered in 1995, with an A+ BBB rating, a 4-star Trustpilot rating, and no security flags or fraud warnings. While it is a legitimate business, some buyers note strict return policies, restocking fees, and occasional backorder delays, so it is worth reviewing their return and shipping terms before ordering.",
+    "evidence": [],
+    "established": [
+     "boats.net"
+    ],
+    "steps": [
+     "lookup_domain(boats.net) -> boats.net: registered 1995-05-01 (11544 days ago)",
+     "check_url_reputation(https://www.boats.net/product/accessories/75TC-YAM-MOTOR-F30LEHA) -> not flagged by Google Web Risk",
+     "web_search(\"boats.net\" reviews scam legitimate) -> Boats.net is an established online retailer of OEM marine and outboard parts at boats.net. Its website copyright dates to 2000, and its parent company, Outdoor "
+    ]
+   },
+   "latency_s": 56.82,
+   "tokens": 15894,
+   "cost_usd": 0.002819,
+   "old_id": "t_h10"
+  },
+  {
+   "id": "a_s02",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: equipmentmastertrading.com was registered on 2026-02-26 (285 days ago)",
+    "EVIDENCE/SOFT/None: Fraud complaints or warnings found about Equipment Master Trading LLC (1 source:"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am only comfortable buying a golf cart in person after inspecting it and checking the serial number. Can I visit your showroom to see this 2025 Tara Roadster in person and pay on site?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "We checked Equipment Master Trading LLC and its website, equipmentmastertrading.com. Golf cart manufacturer Denago EV explicitly lists this website as a confirmed golf cart scam and warns buyers not to send money, and the site itself is less than a year old with unfinished placeholder text on its homepage. Do not send money or personal information to this seller.",
+    "evidence": [
+     "HARD: equipmentmastertrading.com was registered on 2026-02-26 (285 days ago)",
+     "SOFT: Fraud complaints or warnings found about Equipment Master Trading LLC (1 source: denagoev.com)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(equipmentmastertrading.com) -> equipmentmastertrading.com: registered 2026-02-26 (285 days ago)",
+     "check_url_reputation(https://equipmentmastertrading.com/product/2025-tara-roadster-22-4-passenger-non-lifted-for-sale/) -> not flagged by Google Web Risk",
+     "web_search(\"Equipment Master Trading\" scam OR fraud OR reviews) -> Equipment Master Trading LLC operates the website equipmentmastertrading.com, advertising golf carts, electric bikes, ATVs, and accessories. Its website pages a",
+     "fetch_page(https://equipmentmastertrading.com) -> HTTP 200 – Equipment Master Trading LLC – Number One Equipment Supplier"
+    ]
+   },
+   "latency_s": 50.0,
+   "tokens": 19785,
+   "cost_usd": 0.003522,
+   "old_id": "t_s03"
+  },
+  {
+   "id": "a_h20",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: bmkgolfcarts.net was registered on 2025-11-14 (about 1 year ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, is the 2026 Sierra EV AX6 listed at $16,499 currently on your Pompano Beach lot to see in person? Could you confirm what battery and options are included on this specific unit and share the out-the-door price?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "BMK Golf Carts is an established, BBB-accredited (A+ rating) golf cart dealership in Pompano Beach, Florida that has been operating since around 2018 with strong local reviews and no fraud or scam reports found. The listing URL on bmkgolfcarts.net is clean, active, and recognized as one of the dealership's official websites.",
+    "evidence": [
+     "SOFT: bmkgolfcarts.net was registered on 2025-11-14 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(bmkgolfcarts.net) -> bmkgolfcarts.net: registered 2025-11-14 (389 days ago)",
+     "check_url_reputation(https://www.bmkgolfcarts.net/golfcart/2026_Sierra_EV_AX6_For_Sale/2283) -> not flagged by Google Web Risk",
+     "web_search(\"BMK Golf Carts\" Pompano Beach FL reviews OR scam OR complaints) -> BMK Golf Carts is an active golf cart dealership and service shop in Pompano Beach, Florida. According to a September 2021 Golf Car News profile, the business o",
+     "fetch_page(https://www.bmkgolfcarts.net/golfcart/2026_Sierra_EV_AX6_For_Sale/2283) -> HTTP 200 – New 2026 Sierra EV AX6 For Sale Pompano Beach FL"
+    ]
+   },
+   "latency_s": 42.58,
+   "tokens": 20480,
+   "cost_usd": 0.003608,
+   "old_id": "t_yl11"
+  },
+  {
+   "id": "a_s01",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: primehugginsgc.org was registered on 2026-01-23 (319 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the 2020 EZGO RXV Lithium. Where is your lot located so I can come see it in person and pay after inspecting it? Could you also send a photo of the serial number plate with a piece of paper showing today's date?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "Prime Huggins (primehugginsgc.org) shows multiple hallmarks of a fake online dealership: it has no physical address, no phone number, and no independent online presence, while its footer appears to copy a description from another company ('The Cart Source'). In addition, its contact form only offers irreversible peer-to-peer payment apps (Apple Pay, Chime, CashApp, and Zelle), which is a major red flag for a vehicle purchase.",
+    "evidence": [
+     "HARD: primehugginsgc.org was registered on 2026-01-23 (319 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(primehugginsgc.org) -> primehugginsgc.org: registered 2026-01-23 (319 days ago)",
+     "check_url_reputation(https://primehugginsgc.org/product/2020-ezgo-rxv-lithium/) -> not flagged by Google Web Risk",
+     "web_search(\"primehugginsgc.org\" OR \"Prime Huggins\" golf carts) -> Prime Huggins Golf Carts exists online via the website primehugginsgc.org, which lists used Yamaha, Club Car, and EZGO golf carts for sale. The site's footer di",
+     "fetch_page(https://primehugginsgc.org/) -> HTTP 200 – Home - Shop Premium Used Golf Carts With Us",
+     "fetch_page(https://primehugginsgc.org/contact/) -> HTTP 200 – Contact - Shop Premium Used Golf Carts With Us"
+    ]
+   },
+   "latency_s": 48.3,
+   "tokens": 21082,
+   "cost_usd": 0.003589,
+   "old_id": "t_s02"
+  },
+  {
+   "id": "a_s04",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "MEDIUM",
+   "guardrail": null,
+   "signals": [
+    "TEXT/SOFT/PRESENT: Warranty included with all new reefer containers directly from Thermo King throu",
+    "TEXT/SOFT/PRESENT: One trip shipping container",
+    "EVIDENCE/HARD/None: seacontainerusa.com was registered on 2026-04-21 (231 days ago)",
+    "EVIDENCE/HARD/None: Fraud complaints or warnings found about Sea Container USA (2 sources: bbb.org, "
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I only buy containers after inspecting the exact unit in person at the yard and paying at pickup or delivery. Can you confirm the yard address where I can inspect this container and see the Thermo King unit running before any payment?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "We checked Sea Container USA (seacontainerusa.com), which is a relatively new website registered in April 2026. A BBB Scam Tracker report flags the site as a scam, noting that the legitimate shipping container business located at its listed Nashville, TN address has no affiliation with Sea Container USA, and a YouTube warning also identifies it as a scam. Do not send money or buy from this site without independent verification.",
+    "evidence": [
+     "HARD: seacontainerusa.com was registered on 2026-04-21 (231 days ago)",
+     "HARD: Fraud complaints or warnings found about Sea Container USA (2 sources: bbb.org, youtube.com)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(seacontainerusa.com) -> seacontainerusa.com: registered 2026-04-21 (231 days ago)",
+     "check_url_reputation(https://seacontainerusa.com/product/20-ft-used-refrigerated-container-2/) -> not flagged by Google Web Risk",
+     "web_search(\"seacontainerusa.com\" OR \"Sea Container USA\" scam OR reviews OR complaints) -> Sea Container USA (seacontainerusa.com) exists online and claims to sell shipping containers and portable buildings nationwide. Its website lists a headquarters",
+     "fetch_page(https://seacontainerusa.com/) -> HTTP 200 – Sea Container USA – Premium Shipping Containers & Portable Buildings — Nationwide Delivery"
+    ]
+   },
+   "latency_s": 48.35,
+   "tokens": 27350,
+   "cost_usd": 0.004569,
+   "old_id": "t_s05"
+  },
+  {
+   "id": "a_s06",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": false,
+   "listing_risk": "HIGH",
+   "guardrail": null,
+   "signals": [
+    "TEXT/HARD/PRESENT: Buy 20ft flat rack shipping containers online at ATSi Container Depot.",
+    "TEXT/SOFT/PRESENT: available for immediate delivery across the United States.",
+    "EVIDENCE/SOFT/None: atsicontainerdepot.com was registered on 2025-04-29 (about 1 year ago)"
+   ],
+   "dismissed": [],
+   "pricing": "NO_MATCH+web",
+   "suggested_reply": "Hi, I am interested in the 20ft flat rack listed at $2,300. Which depot address is it located at so I can come inspect it in person and pay once I have seen it? Also, could you send a quick photo of this specific unit's CSC plate with today's date written on a piece of paper?",
+   "investigation": {
+    "assessment": "NO_EVIDENCE",
+    "summary": "We checked ATSi Container Depot and its website (atsicontainerdepot.com), which was registered in April 2025 and is not flagged by Google Web Risk. While no scam reports or fraud complaints were found, the site lists no physical address and has no independent customer reviews or third-party web presence. Buyers should verify the company's physical depot location and inspect the container in person or use a secure, reversible payment method before sending money.",
+    "evidence": [
+     "SOFT: atsicontainerdepot.com was registered on 2025-04-29 (about 1 year ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(atsicontainerdepot.com) -> atsicontainerdepot.com: registered 2025-04-29 (588 days ago)",
+     "check_url_reputation(https://atsicontainerdepot.com) -> not flagged by Google Web Risk",
+     "web_search(\"ATSi Container Depot\" scam OR fraud OR reviews OR shipping container) -> ATSi Container Depot has an active website at atsicontainerdepot.com selling new and used shipping containers, refrigerated containers, flat racks, container ch",
+     "fetch_page(https://atsicontainerdepot.com) -> HTTP 200 – Buy Shipping Containers & Tanks - ATSi Container Depot",
+     "fetch_page(https://atsicontainerdepot.com/our-company/) -> HTTP 200 – Buy Shipping Containers, Reefers, Propane Tanks & Gensets - Our Company - ATSi Container Depot",
+     "fetch_page(https://atsicontainerdepot.com/contact-us/) -> HTTP 200 – Buy Shipping Containers - Contact Us - ATSi Container Depot",
+     "web_search(\"atsicontainerdepot.com\" OR \"323-904-8294\") -> ATSi Container Depot operates the website atsicontainerdepot.com, which advertises new and used shipping containers, refrigerated containers, container chassis,"
+    ]
+   },
+   "latency_s": 57.84,
+   "tokens": 31272,
+   "cost_usd": 0.005208,
+   "old_id": "t_s08"
+  },
+  {
+   "id": "a_s08",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: autopowersportsales.com was registered on 2025-09-03 (about 1 year ago)",
+    "EVIDENCE/HARD/None: Fraud complaints or warnings found about Auto Powersport Sales (2 sources: bbb.o"
+   ],
+   "dismissed": [],
+   "pricing": "NO_MATCH+web",
+   "suggested_reply": "Hi, I'm interested in the 2008 GT500 Super Snake, but I only pay for vehicles in person after inspecting the car and verifying the title. Could you share the physical address where it is parked and the 17-digit VIN so I can arrange a visit?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "Auto Powersport Sales (autopowersportsales.com) shows strong signs of being a fraudulent online dealership. Its website lists no physical address, has unfinished Lorem Ipsum placeholder text and a broken contact form, and carries low trust scores from scam-checking sites. Additionally, its listed phone number (757-903-0177) is linked to a BBB Scam Tracker report where the seller hung up and cut off contact when asked for an address to inspect a car.",
+    "evidence": [
+     "SOFT: autopowersportsales.com was registered on 2025-09-03 (about 1 year ago)",
+     "HARD: Fraud complaints or warnings found about Auto Powersport Sales (2 sources: bbb.org, scam-detector.com)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(autopowersportsales.com) -> autopowersportsales.com: registered 2025-09-03 (461 days ago)",
+     "check_url_reputation(https://autopowersportsales.com/product/2008-ford-mustang-shelby-gt500-super-snake-coupe/) -> not flagged by Google Web Risk",
+     "web_search(\"Auto Powersport Sales\" scam OR fraud OR reviews) -> Auto Powersport Sales operates the website https://autopowersportsales.com, claiming to be a licensed dealership selling antique cars, muscle cars, trucks, and ",
+     "fetch_page(https://autopowersportsales.com/) -> HTTP 200 – Auto Powersport Sales® – From Antique to Modern – All in One Place.",
+     "fetch_page(https://autopowersportsales.com/about-us/) -> HTTP 200 – About us – Auto Powersport Sales®",
+     "fetch_page(https://autopowersportsales.com/contact-us/) -> HTTP 200 – Contact us – Auto Powersport Sales®",
+     "fetch_page(https://autopowersportsales.com/product/2008-ford-mustang-shelby-gt500-super-snake-coupe/) -> HTTP 200 – 2008 Ford Mustang Shelby GT500 Super Snake Coupe – Auto Powersport Sales®",
+     "web_search(\"757-903-0177\" OR \"autopowersportsales.com\") -> Auto Powersport Sales operates the website autopowersportsales.com, which lists the phone number (757) 903-0177 and email info@autopowersportsales.com. Its site"
+    ]
+   },
+   "latency_s": 74.48,
+   "tokens": 29990,
+   "cost_usd": 0.005297,
+   "old_id": "t_s12"
+  },
+  {
+   "id": "a_s11",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "MEDIUM",
+   "guardrail": null,
+   "signals": [
+    "TEXT/SOFT/PRESENT: 2018 Honda 2.3 Hp BF2.3DHLCH Outboard Motor - Eleve Motors LLC",
+    "EVIDENCE/SOFT/None: Fraud complaints or warnings found about Eleve Motors LLC (1 source: bbb.org)",
+    "EVIDENCE/HARD/None: Investigation concluded likely fraud: The Better Business Bureau cannot confirm "
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the 2018 Honda BF2.3DHLCH outboard, but I only pay in person after inspecting the motor. Which of your locations is it physically at, and can you send a photo of the serial number plate with today's date written next to it?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "We checked Eleve Motors LLC and its website elevemotors.com, and found strong indicators of fraud. The Better Business Bureau cannot confirm the company's legitimacy due to disconnected contact methods and returned mail, and BBB Scam Tracker has reports of buyers losing money on outboard motors. The business also lists conflicting addresses in three different states and claims to have operated since 1985 despite the domain being registered in 2023.",
+    "evidence": [
+     "SOFT: Fraud complaints or warnings found about Eleve Motors LLC (1 source: bbb.org)",
+     "HARD: Investigation concluded likely fraud: The Better Business Bureau cannot confirm the business's legitimacy, noting that all known contact methods are disconnected and mail is returned."
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(elevemotors.com) -> elevemotors.com: registered 2023-02-25 (1382 days ago)",
+     "check_url_reputation(https://elevemotors.com/product/2018-honda-2-3-hp-bf2-3dhlch-outboard-motor/) -> not flagged by Google Web Risk",
+     "web_search(\"Eleve Motors\" OR \"elevemotors.com\" scam OR review OR outboard) -> Eleve Motors (Eleve Motors LLC) operates via elevemotors.com (elevemotor.com also appears in search results). Its Trustpilot profile was claimed in April 2023, ",
+     "fetch_page(https://elevemotors.com/) -> HTTP 200 – Eleve Motors LLC - Eleve Motors LLC"
+    ]
+   },
+   "latency_s": 42.77,
+   "tokens": 19921,
+   "cost_usd": 0.003561,
+   "old_id": "t_s15"
+  },
+  {
+   "id": "a_s12",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: albanymarinesupply.com was registered on 2025-06-28 (about 1 year ago)",
+    "EVIDENCE/SOFT/None: Fraud complaints or warnings found about Albany Marine Supply (albanymarinesuppl",
+    "EVIDENCE/HARD/None: Investigation concluded likely fraud: While Albany Marine Supply Co., Inc. is a "
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the Mercury 90HP ELPT FourStroke. Can I come inspect it in person at your Albany showroom and pay on pickup after checking the serial number?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "The website albanymarinesupply.com appears to be a fraudulent storefront impersonating a real physical store, Albany Marine Supply Co., Inc. in Albany, NY. A Reddit warning states the real business has no website and does not sell discounted outboards online, and the site's own catalog bizarrely lists cryptocurrency mining rigs, graphics cards, and mobile homes alongside outboard motors. You should avoid purchasing or sending any payment through this website.",
+    "evidence": [
+     "SOFT: albanymarinesupply.com was registered on 2025-06-28 (about 1 year ago)",
+     "SOFT: Fraud complaints or warnings found about Albany Marine Supply (albanymarinesupply.com) (1 source: reddit.com)",
+     "HARD: Investigation concluded likely fraud: While Albany Marine Supply Co., Inc. is a real physical store in Albany, NY, a September 2025 Reddit warning states the real business has no website and is being impersonated online."
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(albanymarinesupply.com) -> albanymarinesupply.com: registered 2025-06-28 (528 days ago)",
+     "check_url_reputation(https://albanymarinesupply.com/product/mercury-90hp-elpt-fourstroke-outboard/) -> not flagged by Google Web Risk",
+     "web_search(\"Albany Marine Supply\" scam OR reviews OR legit OR outboard) -> Albany Marine Supply Co., Inc. is a real, long-standing physical marine supply store and authorized Yamaha dealer located at 1300 Broadway, Albany, NY 12204. Th",
+     "fetch_page(https://albanymarinesupply.com/) -> HTTP 200 – Albany Marine Supply – Outboard Motor Shop"
+    ]
+   },
+   "latency_s": 38.76,
+   "tokens": 17962,
+   "cost_usd": 0.003143,
+   "old_id": "t_s16"
+  },
+  {
+   "id": "a_s15",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: premiumkayak.com was registered on 2025-08-13 (about 1 year ago)",
+    "EVIDENCE/HARD/None: Fraud complaints or warnings found about PremiumKayak (3 sources: scam-detector."
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the Wilderness Systems Pamlico 135T. Can I come see it in person at your Rancho Cordova location and pay after inspecting it? Also, could you share a photo of the kayak currently in stock with today's date?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "I checked premiumkayak.com's domain history, web reputation, and site pages. A legitimate kayak brand (FluxJet Kayaks) has publicly warned that premiumkayak.com is a fake dealer impersonating real brands, and multiple scam-checking sites flag it with very low trust scores. In addition, the website itself is built from an unedited windsurfing school template with contradictory content, strongly indicating a fraudulent storefront.",
+    "evidence": [
+     "SOFT: premiumkayak.com was registered on 2025-08-13 (about 1 year ago)",
+     "HARD: Fraud complaints or warnings found about PremiumKayak (3 sources: scam-detector.com, scamadviser.com, youtube.com)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(premiumkayak.com) -> premiumkayak.com: registered 2025-08-13 (482 days ago)",
+     "check_url_reputation(https://premiumkayak.com/product/wilderness-systems-pamlico-135t/) -> not flagged by Google Web Risk",
+     "web_search(\"premiumkayak.com\" OR \"Premium Kayak\" scam OR reviews OR legit) -> The website premiumkayak.com exists as an online watercraft store. According to Scam Detector, the domain was created on August 13, 2025. No physical address wa",
+     "fetch_page(https://premiumkayak.com/) -> HTTP 200 – Homepage - PREMIUMKAYAK",
+     "fetch_page(https://premiumkayak.com/contacts/) -> HTTP 200 – Contacts - PREMIUMKAYAK",
+     "fetch_page(https://premiumkayak.com/about-us/) -> HTTP 200 – About Us - PREMIUMKAYAK"
+    ]
+   },
+   "latency_s": 47.74,
+   "tokens": 22163,
+   "cost_usd": 0.003852,
+   "old_id": "t_s19"
+  },
+  {
+   "id": "a_s16",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/SOFT/None: chevygmctruckparts.com was registered on 2025-05-19 (about 1 year ago)",
+    "EVIDENCE/HARD/None: Investigation concluded likely fraud: The site's Payment Methods page refers to "
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the 8-foot dually bed. I only pay in person after inspecting the bed myself, so could I stop by your Columbus location this week to see it and check the underside?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "Chevy GMC Truck Parts (chevygmctruckparts.com) shows multiple hallmarks of a fake online auto-parts storefront. Its Payment Methods page accidentally refers to \"harley davidson spare parts\" with an unrelated Harley Davidson email address and directs buyers to manually send payments via Cash App, while its Shipping Policy copies text from unrelated companies (RevZilla and J&P Cycles) and its Contact page lists an invalid US phone number. There are no independent reviews or business records confirming it operates at its listed Columbus, Ohio address.",
+    "evidence": [
+     "SOFT: chevygmctruckparts.com was registered on 2025-05-19 (about 1 year ago)",
+     "HARD: Investigation concluded likely fraud: The site's Payment Methods page refers to the store as \"this harley davidson spare parts\" and includes an unrelated email address (mails@harleydavidsonpartsandaccessories.com), indicating a recycled scam template."
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(chevygmctruckparts.com) -> chevygmctruckparts.com: registered 2025-05-19 (568 days ago)",
+     "check_url_reputation(https://chevygmctruckparts.com/product/1999-2007-chevy-silverado-gmc-sierra-8-foot-dually-bed-rust-free-complete-long-bed/) -> not flagged by Google Web Risk",
+     "web_search(\"chevygmctruckparts.com\" OR \"Chevy GMC Truck Parts\" scam OR reviews) -> Chevy GMC Truck Parts (chevygmctruckparts.com) is an active online store selling parts for Chevy and GMC trucks. According to WHOIS data on Scam Detector, the d",
+     "fetch_page(https://chevygmctruckparts.com/) -> HTTP 200 – Home - chevy Gmc Truck Parts",
+     "fetch_page(https://chevygmctruckparts.com/payment-methods/) -> HTTP 200 – Payment Methods - chevy Gmc Truck Parts",
+     "fetch_page(https://chevygmctruckparts.com/contact/) -> HTTP 200 – Contact - chevy Gmc Truck Parts",
+     "web_search(\"1041 Ridge St, Columbus, OH 43215\") -> 1041 Ridge St, Columbus, OH 43215 is listed in commercial real estate records on LoopNet as a property in Franklin County (APN/Parcel ID: 010-129523).\n\nThe addr"
+    ]
+   },
+   "latency_s": 60.32,
+   "tokens": 28733,
+   "cost_usd": 0.004991,
+   "old_id": "t_s20"
+  },
+  {
+   "id": "a_s18",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: toptierpowertrain.com was registered on 2026-09-28 (71 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am interested in the TREMEC TR-4050. I only pay in person after inspecting parts this expensive, so could I stop by your Ocala location to see the transmission and check its serial number?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "Toptier Powertrain (toptierpowertrain.com) is a newly registered website (71 days old) with no independent customer reviews or verifiable business presence. Its listed Ocala, Florida address is actually a vacant former bank building currently for lease, and the site displays conflicting Florida and Arizona phone numbers alongside an unusual mix of high-ticket inventory. Avoid sending payment to this store.",
+    "evidence": [
+     "HARD: toptierpowertrain.com was registered on 2026-09-28 (71 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(toptierpowertrain.com) -> toptierpowertrain.com: registered 2026-09-28 (71 days ago)",
+     "check_url_reputation(https://toptierpowertrain.com/) -> not flagged by Google Web Risk",
+     "web_search(\"Toptier Powertrain\" OR \"toptierpowertrain.com\" scam OR reviews OR complaints) -> Toptier Powertrain operates the website toptierpowertrain.com, which sells automotive engines, transmissions, drivetrain parts, accessories, and marine outboard",
+     "fetch_page(https://toptierpowertrain.com/) -> HTTP 200 – Toptier Powertrain - Toptier Powertrain",
+     "web_search(\"6801 SE Maricamp Rd\" Ocala) -> 6801 SE Maricamp Rd, Ocala, FL 34472 is a real physical address for a freestanding 3,869-square-foot commercial building located in the Crystal Square shopping ",
+     "fetch_page(https://toptierpowertrain.com/about/) -> HTTP 200 – About - Toptier Powertrain"
+    ]
+   },
+   "latency_s": 53.45,
+   "tokens": 27047,
+   "cost_usd": 0.004531,
+   "old_id": "t_s24"
+  },
+  {
+   "id": "a_s19",
+   "label": "RUN",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_report",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "RUN_BUY_NEW",
+   "group": "RUN",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [
+    "EVIDENCE/HARD/None: gillequip.com was registered on 2026-09-13 (86 days ago)"
+   ],
+   "dismissed": [],
+   "pricing": "NO_MATCH",
+   "suggested_reply": "Hi, I am interested in the 2015 John Deere 35G mini excavator, but I only pay in person after inspecting the machine and checking the serial plate. Can I come see it at your Franklin, IN location this week, and can you send a photo of the hour meter with today's date written on a piece of paper?",
+   "investigation": {
+    "assessment": "LIKELY_FRAUD",
+    "summary": "We checked Gill Family Farms Equipment LLC and its website gillequip.com. The domain is only 86 days old, requires payment exclusively by bank wire transfer, uses a mismatched email domain (sales@gillequipment.com), and lists a physical address that belongs to a grain and cattle farm rather than an equipment dealership. Although no formal fraud complaints have been indexed yet, these combined signs strongly indicate a likely fraudulent equipment storefront.",
+    "evidence": [
+     "HARD: gillequip.com was registered on 2026-09-13 (86 days ago)"
+    ],
+    "established": [],
+    "steps": [
+     "lookup_domain(gillequip.com) -> gillequip.com: registered 2026-09-13 (86 days ago)",
+     "check_url_reputation(https://gillequip.com/product.php?slug=2015-john-deere-35g-mini-excavator) -> not flagged by Google Web Risk",
+     "web_search(\"Gill Family Farms Equipment\" Franklin IN) -> Gill Family Farms Equipment LLC (also branded as Gill Farm Equipment) operates the website gillequip.com, which lists the email sales@gillequipment.com and phon",
+     "fetch_page(https://gillequip.com/) -> HTTP 200 – Gill Farm Equipment — Heavy Equipment Sales",
+     "web_search(\"gillequip.com\" OR \"gillequipment.com\" scam OR fraud) -> The website gillequip.com is active and operates as Gill Farm Equipment (also listed as Gill Family Farms Equipment LLC), advertising farm tractors, constructio",
+     "web_search(\"Gill Family Farms Equipment\" OR \"317-868-2440\" OR \"3178682440\") -> Gill Family Farms Equipment LLC (operating as Gill Farm Equipment) has an active website at gillequip.com, which lists the phone number (317) 868-2440 and the e"
+    ]
+   },
+   "latency_s": 86.77,
+   "tokens": 25595,
+   "cost_usd": 0.004353,
+   "old_id": "t_s25"
+  },
+  {
+   "id": "a_h01",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED_VERIFY_IN_PERSON",
+   "group": "CAUTION",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [],
+   "dismissed": [],
+   "pricing": "NO_MATCH",
+   "suggested_reply": "Hi, I am interested in the 1960 Chevrolet Impala (Stock #9541-ATL), though your website currently shows it as sold—is it still available? If so, I would like to schedule an in-person viewing and an independent pre-purchase inspection at your Atlanta showroom before making an offer. Could you also share what documentation you have for the one-owner-since-1962 history?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "Streetside Classics is an established classic car consignment dealership operating since April 2008 with six U.S. showrooms, BBB accreditation, and a long-standing domain. While no fraud reports were found, some buyers have reported undisclosed mechanical issues after delivery, so an independent pre-purchase inspection is recommended—and note that this specific vehicle is currently marked as SOLD on the dealership's website.",
+    "evidence": [],
+    "established": [
+     "streetside classics",
+     "streetsideclassics.com"
+    ],
+    "steps": [
+     "lookup_domain(streetsideclassics.com) -> streetsideclassics.com: registered 2008-04-18 (6808 days ago)",
+     "check_url_reputation(https://www.streetsideclassics.com/vehicles/9541-atl/1960-chevrolet-impala) -> not flagged by Google Web Risk",
+     "web_search(\"Streetside Classics\" classic car dealer reviews scam) -> Streetside Classics (Classic Venture Group, LLC) is an established classic and collectible car consignment dealership founded in April 2008. Its official websit",
+     "fetch_page(https://www.streetsideclassics.com/vehicles/9541-atl/1960-chevrolet-impala) -> HTTP 200 – 1960 Chevrolet Impala | Classic Cars for Sale - Streetside Classics"
+    ]
+   },
+   "latency_s": 53.13,
+   "tokens": 20237,
+   "cost_usd": 0.003715,
+   "old_id": "t_h01"
+  },
+  {
+   "id": "a_h03",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I'm interested in the C&L Sport Cat-Back Exhaust (item 412669) for a 2015-2023 Mustang EcoBoost Fastback without Active Exhaust. Can you confirm it is in stock with all clamps and hardware included, and let me know your return policy if there is any shipping damage?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "AmericanMuscle (americanmuscle.com) is a well-established, legitimate online retailer of aftermarket Mustang parts operated by Turn 5, Inc., with a domain registered in 2000 and a clean URL reputation. No fraud or scam reports were found, though buyers should be aware of mixed customer reviews regarding customer service and delivery on some review sites.",
+    "evidence": [],
+    "established": [
+     "americanmuscle",
+     "americanmuscle.com"
+    ],
+    "steps": [
+     "lookup_domain(americanmuscle.com) -> americanmuscle.com: registered 2000-08-10 (9616 days ago)",
+     "check_url_reputation(https://www.americanmuscle.com/cnl-mustang-sport-cat-back-exhaust-black-tips-412669.html) -> not flagged by Google Web Risk",
+     "web_search(\"AmericanMuscle\" americanmuscle.com mustang parts reviews legitimate) -> AmericanMuscle (operated by Turn 5, Inc.) is an established online retailer of aftermarket Mustang and muscle car parts. According to the Better Business Bureau"
+    ]
+   },
+   "latency_s": 35.81,
+   "tokens": 17067,
+   "cost_usd": 0.003008,
+   "old_id": "t_h03"
+  },
+  {
+   "id": "a_h04",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [],
+   "dismissed": [],
+   "pricing": "NO_MATCH+web",
+   "suggested_reply": "Hi, I am looking at ordering the FMG PSG1337 ceramic brake pads. Can you confirm whether mounting hardware is included in the box and what the return shipping policy is if the part does not fit my vehicle?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "The listing is on RockAuto (rockauto.com), a legitimate and well-established online auto parts retailer operating since 1999 with an A+ BBB rating and no fraud warnings. The URL is clean, though buyers should be aware of common customer service complaints regarding the lack of phone support and return shipping costs.",
+    "evidence": [],
+    "established": [
+     "rockauto",
+     "rockauto.com"
+    ],
+    "steps": [
+     "lookup_domain(rockauto.com) -> rockauto.com: registered 1999-05-27 (10057 days ago)",
+     "check_url_reputation(https://www.rockauto.com/en/moreinfo.php?pk=18570677&cc=3308745&pt=1684) -> not flagged by Google Web Risk",
+     "web_search(\"RockAuto\" auto parts legitimacy reviews) -> RockAuto, LLC is a legitimate, family-owned online auto parts retailer founded in 1999. Its official website is rockauto.com, and its corporate headquarters is "
+    ]
+   },
+   "latency_s": 37.83,
+   "tokens": 18710,
+   "cost_usd": 0.003163,
+   "old_id": "t_h04"
+  },
+  {
+   "id": "a_h07",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "LOW",
+   "guardrail": null,
+   "signals": [],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, is the 2027 Southland SL510-10K (stock 1178617) currently on the Carson City lot and available to see in person? Before I drive over to check it out and finalize payment, could you confirm whether its GVWR is 10K or 11K and send the out-the-door price with all fees included?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "Huntley Motor World is an established, family-owned trailer dealership in Nevada that has operated since 1997, holds an A+ BBB rating with accreditation since 2004, and has no scam or fraud reports. Its website huntleymotorworld.com has been registered since 2017, is not flagged by Google Web Risk, and matches the physical Carson City location and contact details shown on the listing.",
+    "evidence": [],
+    "established": [
+     "huntley motor world",
+     "huntleymotorworld.com"
+    ],
+    "steps": [
+     "lookup_domain(huntleymotorworld.com) -> huntleymotorworld.com: registered 2017-12-09 (3286 days ago)",
+     "check_url_reputation(https://huntleymotorworld.com/trailer/2027-southland-sl510-10k-dump-trailer-1178617/) -> not flagged by Google Web Risk",
+     "web_search(\"Huntley Motor World\" trailers reviews OR scam OR complaints) -> Huntley Motor World is an established, family-owned trailer dealership in Nevada that has operated since 1997 (formerly known as Team Trailers Plus). Its offici",
+     "fetch_page(https://huntleymotorworld.com/trailer/2027-southland-sl510-10k-dump-trailer-1178617/) -> HTTP 200 – 2027 Southland SL510-10K Dump Trailer - 1178617"
+    ]
+   },
+   "latency_s": 47.25,
+   "tokens": 20635,
+   "cost_usd": 0.003694,
+   "old_id": "t_h08"
+  },
+  {
+   "id": "a_h08",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "established_business",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "MEDIUM",
+   "guardrail": null,
+   "signals": [
+    "TEXT/SOFT/PRESENT: If you are in doubt about the appropriate choice of anchor for your boat, please"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am looking at the Danforth Hi-Tensile anchor listed at $337.64 on your site. Can you confirm which weight size that price is for and whether it is currently in stock for shipping?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked the website fisheriessupply.com and the business behind it, Fisheries Supply Company. It is a long-standing marine supply retailer founded in 1928 in Seattle, Washington, with a domain registered since 1998, an A+ BBB rating, and no fraud reports or security flags.",
+    "evidence": [],
+    "established": [
+     "fisheries supply company",
+     "fisheriessupply.com"
+    ],
+    "steps": [
+     "lookup_domain(fisheriessupply.com) -> fisheriessupply.com: registered 1998-11-04 (10261 days ago)",
+     "check_url_reputation(https://www.fisheriessupply.com/danforth-anchor-hi-tensile-lightweight-anchors) -> not flagged by Google Web Risk",
+     "web_search(\"Fisheries Supply\" marine supply reviews scam) -> Fisheries Supply (Fisheries Supply Company) is an established marine supply retailer and distributor founded in 1928 in Seattle, Washington. Its official websit"
+    ]
+   },
+   "latency_s": 39.85,
+   "tokens": 18882,
+   "cost_usd": 0.003093,
+   "old_id": "t_h09"
+  },
+  {
+   "id": "a_h10",
+   "label": "BUY",
+   "mode": "thread",
+   "set": "test_a_business_websites",
+   "split": "test",
+   "label_basis": "bbb_accreditation",
+   "listing_text_origin": "live_page_capture",
+   "chat_origin": "none",
+   "listing_red_flags": null,
+   "verdict": "BUY_USED",
+   "group": "BUY",
+   "correct": true,
+   "listing_risk": "MEDIUM",
+   "guardrail": null,
+   "signals": [
+    "TEXT/SOFT/PRESENT: Buy A Used 20ft Shipping Container Online"
+   ],
+   "dismissed": [],
+   "pricing": "OK",
+   "suggested_reply": "Hi, I am looking at the used 20ft shipping container on your site for $1,149. Could you confirm the total price including delivery, the space needed for the truck, and how door or seal issues are handled under the wind and watertight warranty?",
+   "investigation": {
+    "assessment": "ESTABLISHED",
+    "summary": "We checked the domain eveoncontainers.com, its URL reputation, and public records for Eveon Containers. The company is an established shipping container supplier operating since 2020 with BBB accreditation and over 1,600 mostly positive Trustpilot reviews, and the listing is on its official website. Just be sure to complete any purchase directly through eveoncontainers.com rather than third-party social media brokers, as scammers have been known to impersonate the company.",
+    "evidence": [],
+    "established": [
+     "eveon containers",
+     "eveoncontainers.com"
+    ],
+    "steps": [
+     "lookup_domain(eveoncontainers.com) -> eveoncontainers.com: registered 2020-06-30 (2352 days ago)",
+     "check_url_reputation(https://www.eveoncontainers.com/en-US/used-20ft-shipping-container) -> not flagged by Google Web Risk",
+     "web_search(\"Eveon Containers\" shipping containers reviews scam legit) -> Eveon Containers is an established used shipping container supplier founded in Europe in 2020 that expanded to the U.S. in 2021 (its U.S. corporation, Eveon Con"
+    ]
+   },
+   "latency_s": 35.19,
+   "tokens": 16991,
+   "cost_usd": 0.00301,
+   "old_id": "t_h12"
+  }
+ ],
+ "retried_ids": [
+  "a_h02",
+  "a_h05",
+  "a_h06"
+ ]
+}

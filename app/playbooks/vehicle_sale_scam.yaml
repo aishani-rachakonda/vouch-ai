@@ -1,0 +1,31 @@
+id: vehicle_sale_scam
+name: Vehicle sale scam (fake escrow or protection plan)
+one_liner: A "seller" advertises a car, truck, boat or RV they don't own and asks for payment through a fake escrow, shipping company or "eBay Motors protection".
+applies_when: Buying a car, truck, motorcycle, RV, boat or trailer from a private seller or an unfamiliar dealer, especially one who won't meet.
+stages:
+  hook: A vehicle priced well under market value.
+  trust: A sympathetic story (military deployment, divorce, relocation, a relative's car) and a claim that a known company will protect the deal.
+  pressure: Other buyers are waiting; the vehicle is already at a shipping depot; the protection offer expires.
+  payment: Wire transfer, gift cards or a payment app to an "escrow agent" or "eBay Motors" contact that the seller supplies.
+tells:
+  - {text: The seller refuses to meet or let the buyer inspect the vehicle before paying, weight: hard}
+  - {text: Payment through an escrow, shipping or protection company the seller chose, weight: hard}
+  - {text: Claims eBay Motors or another known company protects a sale that is not on that platform, weight: hard}
+  - {text: VIN does not match the year, make or model advertised, weight: hard}
+  - {text: Price far below market value, weight: soft}
+  - {text: Story about deployment, a deceased relative or an urgent move, weight: soft}
+required_checks:
+  - {tool: decode_vin, why: A VIN that decodes to a different vehicle means the listing is false.}
+  - {tool: lookup_domain, why: A young escrow or shipping company website is a strong warning.}
+  - {tool: web_search, why: Search the escrow or shipping company and the seller's name for scam reports.}
+next_steps:
+  before_paying:
+    - See and test-drive the vehicle in person, and check the title matches the seller's ID.
+    - Run the VIN through NHTSA and a vehicle history report.
+    - Never use an escrow or shipping company the seller picked; eBay Motors protection only covers sales made on eBay Motors.
+  if_already_paid:
+    - Contact your bank or the wire service today and ask for a recall of the transfer.
+    - Report it at ic3.gov and ReportFraud.ftc.gov.
+sources:
+  - {title: "FBI: Buying a car online? Read this first", url: "https://www.fbi.gov/news/stories/buying-a-car-online-read-this-first"}
+  - {title: "IC3 public service announcement on online vehicle sale fraud", url: "https://www.ic3.gov/media/2018/180117.aspx"}

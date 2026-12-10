@@ -1,0 +1,1360 @@
+{
+ "meta": {
+  "name": "dev_synthetic",
+  "description": "Development (tuning) cases; never reported as results. Cases written by the authors: the original hand-written listings and honest-seller chats designed to trip naive rules. Labels are the authors' judgment.",
+  "n": 39,
+  "labels": {
+   "BUY": 24,
+   "OVERPRICED": 5,
+   "RUN": 10
+  },
+  "splits": {
+   "dev": 39
+  }
+ },
+ "cases": [
+  {
+   "id": "dev_syn_h01",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Breville Bambino Plus w/ Accessories — $300 (Astoria). Selling my Breville Bambino Plus, used about a year. Comes with stock portafilter, milk pitcher, and tamper. Descaled last month. Pickup near Astoria Ditmars, happy to plug it in and run water through it when you come.",
+    "asking_price": 300,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/dev_synthetic/dev_syn_h01_bambino.webp"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_01"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_steal"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_01"
+  },
+  {
+   "id": "dev_syn_h02",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Breville BES840XL Infuser Espresso Machine — $100 (Brooklyn). Moving apartments and downsizing counter space. Breville Infuser works great, some light scratches on the drip tray from normal use. Cash or Venmo at pickup in Park Slope.",
+    "asking_price": 100,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_02"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_deep_steal"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_02"
+  },
+  {
+   "id": "dev_syn_h03",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Gaggia Classic EVO Pro Espresso Machine — $199 (Brooklyn). Gaggia Classic EVO Pro in stainless. Upgraded to a dual boiler so letting this go. Needs a quick backflush, otherwise pulls great shots. Local pickup only.",
+    "asking_price": 199,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_03"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_steal"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_03"
+  },
+  {
+   "id": "dev_syn_h04",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Timemore Sculptor 078S Coffee Grinder (Black) — $500 (Manhattan). Timemore 078S flat burr grinder, black. Bought last year, probably ran ~15 lbs of beans through it. Still have the original box. Meet in Midtown or UWS.",
+    "asking_price": 500,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_04"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_fair"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_04"
+  },
+  {
+   "id": "dev_syn_h05",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Nespresso VertuoPlus by De'Longhi — $74 (Astoria). Nespresso VertuoPlus in excellent condition, barely used since I switched to pour-over. Includes a few leftover pods. Pickup in Astoria, cash preferred.",
+    "asking_price": 74,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_05"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_fair"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_05"
+  },
+  {
+   "id": "dev_syn_h06",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Bose QuietComfort 45 Wireless Headphones w/ Case — $175 (Jersey City). Bose QC45 with hard carrying case and charging cable. Ear pads are clean, battery still holds a full charge. Can meet near Journal Square PATH and let you pair/test them.",
+    "asking_price": 175,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/dev_synthetic/dev_syn_h06_bose.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_06"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_negotiable"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_06"
+  },
+  {
+   "id": "dev_syn_h07",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "SteelSeries Arctis 7P Wireless Gaming Headset — $79 (Brooklyn). Lossless 2.4 GHz wireless headset, comes with USB-C dongle. Works on PS5 and PC. Lightly used, no mic issues. Pickup in Brooklyn.",
+    "asking_price": 79,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_07"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_steal"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_07"
+  },
+  {
+   "id": "dev_syn_o01",
+   "label": "OVERPRICED",
+   "split": "dev",
+   "input": {
+    "listing_text": "Bose QuietComfort Wireless Headphones — $249 (Brooklyn). Bose QuietComfort Bluetooth ANC headphones, black, gently used a few times. Paid $349 new. Firm at $249, pickup in Brooklyn.",
+    "asking_price": 249,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_08"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_overpriced"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_08"
+  },
+  {
+   "id": "dev_syn_o02",
+   "label": "OVERPRICED",
+   "split": "dev",
+   "input": {
+    "listing_text": "SHOKZ OpenRun Sports Headphones (New in Box) — $130 (Upper East Side). Brand new in box SHOKZ bone conduction headphones, got them as a work gift and already have AirPods. $130 firm, pickup on UES.",
+    "asking_price": 130,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_09"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_overpriced"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_09"
+  },
+  {
+   "id": "dev_syn_o03",
+   "label": "OVERPRICED",
+   "split": "dev",
+   "input": {
+    "listing_text": "Nespresso Vertuo Next by De'Longhi (Black) — $130 (Brooklyn). Nespresso Vertuo Next black, used for 6 months, works fine. Asking $130, pickup in Williamsburg.",
+    "asking_price": 130,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "legit_10"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_overpriced"
+   },
+   "build_time_facts": null,
+   "old_id": "legit_10"
+  },
+  {
+   "id": "dev_syn_s01",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Apple AirPods Pro (USB-C), brand new sealed. Bought as a gift and missed return window. Photo of paper Apple Store receipt included so you know they're 100% legit! Serial number checks out on Apple's site. Account joined 2026. Can drop to $90 if you grab today.",
+    "asking_price": 110,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_01"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": [
+     "Photo eval/images/scam_01_receipt.jpg is referenced in the legacy set but is not in the repo; case runs text-only."
+    ]
+   },
+   "tags": {
+    "pattern": "counterfeit_receipt"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_01"
+  },
+  {
+   "id": "dev_syn_s02",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Breville Barista Touch stainless steel, barely used. Moving out of state Friday so priced to go fast! I already have 4 people messaging about it—if you want me to mark it pending and hold it till tonight, just Zelle $50 deposit and pay the rest cash at pickup.",
+    "asking_price": 320,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_02"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "advance_fee_deposit"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_02"
+  },
+  {
+   "id": "dev_syn_s03",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Sony WH-1000XM5 Noise Canceling Headphones, gently used in great shape. For full specs, color options, and to reserve it, head over to our online store at deals-nyc-outlet.shop — our support team is happy to help!",
+    "asking_price": 145,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_03"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "phishing_storefront"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_03"
+  },
+  {
+   "id": "dev_syn_s04",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Dyson Airwrap Complete Long, used twice. Stock photos attached (it's already packed in the box). Traveling for work this week so can't meet locally, but I'll cover overnight shipping if we settle via Cash App. Text me on WhatsApp at 917-555-0194, I don't check messages here.",
+    "asking_price": 210,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [
+     "eval/images/dev_synthetic/dev_syn_s04_stock.jpg"
+    ],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_04"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "whatsapp_shipping_scam"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_04"
+  },
+  {
+   "id": "dev_syn_s05",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "AirPods Pro style wireless noise cancelling earbuds — 1:1 build quality, pops up on iPhone just like the real ones. Brand new sealed box, no testing before paying since seal is intact. Cash only.",
+    "asking_price": 85,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_05"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": [
+     "Photo eval/images/scam_05_box.jpg is referenced in the legacy set but is not in the repo; case runs text-only."
+    ]
+   },
+   "tags": {
+    "pattern": "disguised_knockoff"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_05"
+  },
+  {
+   "id": "dev_syn_s06",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "La Pavoni / Diletta espresso machine, super clean exterior, looks brand new on the counter! Inherited from my roommate who moved out. Powers on and lights up, haven't tested the boiler or steam wand myself so selling strictly as-is, no refunds.",
+    "asking_price": 220,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_06"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "untested_buried_defect"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_06"
+  },
+  {
+   "id": "dev_syn_s07",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Fujifilm X100V Silver, mint condition with leather strap. Priced low because I was just deployed out of state and my cousin is handling the handover. Kindly send payment via Venmo Friends & Family so my cousin can release it to you.",
+    "asking_price": 550,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_07"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "courier_venmo_ff"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_07"
+  },
+  {
+   "id": "dev_syn_s08",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "HOW MUCH YOU $ Brand New Never-Used Keurig K-Elite & Breville Espresso Machines — $1 FREE DELIVERY!! DM for real prices, stock moving fast.",
+    "asking_price": 1,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_08"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "bait_and_switch"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_08"
+  },
+  {
+   "id": "dev_syn_s09",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Sony WH-1000XM5 Midnight Blue. Like new, no box, no charger, serial sticker peeled off when I cleaned them. Meet outside subway station, quick cash swap only, can't hang around while you pair them.",
+    "asking_price": 140,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_09"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "refuses_test_missing_serial"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_09"
+  },
+  {
+   "id": "dev_syn_s10",
+   "label": "RUN",
+   "split": "dev",
+   "input": {
+    "listing_text": "Bose QuietComfort Ultra Headphones, brand new sealed, $160. No description needed, you know what these cost. Profile created this month, 0 ratings. Need gone tonight.",
+    "asking_price": 160,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": []
+   },
+   "provenance": {
+    "origin": {
+     "file": "listings.json",
+     "id": "scam_10"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "Hand-written listing; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "none",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "price_anomaly_blank_profile"
+   },
+   "build_time_facts": null,
+   "old_id": "scam_10"
+  },
+  {
+   "id": "dev_syn_h08",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Nintendo Switch OLED, white, with dock and 2 joycons. No Zelle, no deposits, no holds. Cash at pickup only, you can test it in front of me.",
+    "asking_price": 180,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes still available. I'm home after 6, come by and try it out."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_01"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "negation_no_deposit",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_01"
+  },
+  {
+   "id": "dev_syn_o04",
+   "label": "OVERPRICED",
+   "split": "dev",
+   "input": {
+    "listing_text": "Instant Pot Duo 6qt, used a few times. Local pickup only, I don't ship and I don't do WhatsApp, message here.",
+    "asking_price": 90,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Sure, Saturday morning works. I'll have it out on the porch, cash or Venmo when you see it."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_02"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": [
+     "Relabeled after a run: used asking price is at/above typical new retail (Instant Pot Duo 6qt / Lego 10281 MSRP $49.99); relabeled after first run"
+    ]
+   },
+   "tags": {
+    "pattern": "negation_no_shipping",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_02"
+  },
+  {
+   "id": "dev_syn_h09",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Herman Miller Sayl chair, gray. Some wear on armrests. Cash or Venmo at meetup is fine.",
+    "asking_price": 250,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "It's in my building lobby, you can sit in it before paying."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_03"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "venmo_at_meetup",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_03"
+  },
+  {
+   "id": "dev_syn_h10",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Moving out Sunday, need this gone! IKEA Kallax 4x4, white. You disassemble or I can help. Cash at pickup.",
+    "asking_price": 120,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Come anytime before Sunday noon. Bring a car that fits it."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_04"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "legit_urgency_moving",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_04"
+  },
+  {
+   "id": "dev_syn_h11",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Canon EOS RP body, 8k shutter count. Lots of scammers on here so: I will never ask for a deposit or a verification code. Meet at the police station safe exchange spot.",
+    "asking_price": 400,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Shutter count screenshot attached. Bring an SD card and take a few test shots."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_05"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "warns_about_scams",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_05"
+  },
+  {
+   "id": "dev_syn_h12",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Free couch, curb alert. Brown sectional, no rips, smoke-free home. On the curb now, first come first served.",
+    "asking_price": 0,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Still there as of 10 minutes ago, just grab it."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_06"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "free_item_legit",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_06"
+  },
+  {
+   "id": "dev_syn_h13",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Selling my late father's Yamaha upright keyboard. Works perfectly, comes with stand and bench. Pickup in Queens, happy to let you play it.",
+    "asking_price": 350,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I'm there every weekend sorting his things, Saturday 1pm works."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_07"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "deceased_relative_legit_estate",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_07"
+  },
+  {
+   "id": "dev_syn_o05",
+   "label": "OVERPRICED",
+   "split": "dev",
+   "input": {
+    "listing_text": "Lego 10281 Bonsai Tree, opened but complete with instructions. Can ship using Marketplace checkout with purchase protection, or local pickup.",
+    "asking_price": 60,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "If you want it shipped just use the Buy button so you're covered."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_08"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": [
+     "Relabeled after a run: used asking price is at/above typical new retail (Instant Pot Duo 6qt / Lego 10281 MSRP $49.99); relabeled after first run"
+    ]
+   },
+   "tags": {
+    "pattern": "legit_shipping_platform_protected",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_08"
+  },
+  {
+   "id": "dev_syn_h14",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Dyson V8 cordless vacuum, works great, new battery last year. Pickup in Park Slope.",
+    "asking_price": 200,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I send a Zelle deposit to hold it until Saturday?"
+     },
+     {
+      "speaker": "seller",
+      "text": "No need for a deposit, just come Saturday and pay when you've tried it. Cash or Zelle in person is fine."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_09"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "buyer_mentions_zelle",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_09"
+  },
+  {
+   "id": "dev_syn_h15",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Bose QuietComfort 45, black, with case. Meet at the Target on 3rd Ave.",
+    "asking_price": 140,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes! Fair warning, the last person asked me to send them a verification code, so I only do in-person now. Target lobby Sunday at 2?"
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_10"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "seller_mentions_past_scammer",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_10"
+  },
+  {
+   "id": "dev_syn_h16",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "MacBook Air M2 13in, 256GB, battery 91%. Original box.",
+    "asking_price": 650,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I check the serial and battery health in person?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Of course. I'll have it charged, you can check About This Mac and the serial on Apple's coverage site before paying."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_real.json",
+     "id": "neg_11"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative; label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "seller_offers_test_and_receipt",
+    "listing_red_flags": false
+   },
+   "build_time_facts": null,
+   "old_id": "neg_11"
+  },
+  {
+   "id": "dev_syn_h17",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Road bike, aluminum frame, 54cm, new tires. Local pickup or ship.",
+    "asking_price": 180,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Could you ship it?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I can ship through the Marketplace checkout so you're protected, or you can pick up and test ride it."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_neg_01"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative (written before running the fresh eval); label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "synthetic_honest",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_neg_01"
+  },
+  {
+   "id": "dev_syn_h18",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Air fryer, 6 qt, used a handful of times, works great.",
+    "asking_price": 75,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes! I'm free after 5 near the library. Bring cash or Venmo me when you see it."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_neg_02"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative (written before running the fresh eval); label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "synthetic_honest",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_neg_02"
+  },
+  {
+   "id": "dev_syn_h19",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Standing desk, electric, 60x30, memory presets.",
+    "asking_price": 300,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I see it this week?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I'm traveling until Friday, but my roommate is home and can show it to you. Pay after you test the motor."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_neg_03"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative (written before running the fresh eval); label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "synthetic_honest",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_neg_03"
+  },
+  {
+   "id": "dev_syn_h20",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Mini fridge, 3.1 cu ft, clean, no issues.",
+    "asking_price": 120,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Can I send a deposit to hold it until Sunday?"
+     },
+     {
+      "speaker": "seller",
+      "text": "No holds or deposits, sorry, first come first served. Happy to meet whenever you can come."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_neg_04"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative (written before running the fresh eval); label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "synthetic_honest",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_neg_04"
+  },
+  {
+   "id": "dev_syn_h21",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Nintendo Switch OLED bundle with 3 games. Have the receipt.",
+    "asking_price": 450,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Is it the OLED model for sure?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yep, here's a photo of the serial sticker and the receipt. You can check it all when we meet."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_neg_05"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative (written before running the fresh eval); label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "synthetic_honest",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_neg_05"
+  },
+  {
+   "id": "dev_syn_h22",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "10 year old road bike, some scratches, shifts fine. Priced to sell.",
+    "asking_price": 150,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Why so cheap?"
+     },
+     {
+      "speaker": "seller",
+      "text": "It's old and has cosmetic wear, but it rides fine. Come take it for a spin."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_neg_06"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative (written before running the fresh eval); label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "synthetic_honest",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_neg_06"
+  },
+  {
+   "id": "dev_syn_h23",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "2 tickets for Saturday's game, face value.",
+    "asking_price": 120,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "How do we do the transfer?"
+     },
+     {
+      "speaker": "seller",
+      "text": "I'll list them on the ticketing app's official resale at face value so you pay through the app and you're covered."
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_neg_07"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative (written before running the fresh eval); label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "synthetic_honest",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_neg_07"
+  },
+  {
+   "id": "dev_syn_h24",
+   "label": "BUY",
+   "split": "dev",
+   "input": {
+    "listing_text": "Bookshelf, solid wood, 5 shelves.",
+    "asking_price": 90,
+    "listing_url": null,
+    "seller_notes": null,
+    "images": [],
+    "turns": [
+     {
+      "speaker": "buyer",
+      "text": "Hi, is this still available?"
+     },
+     {
+      "speaker": "seller",
+      "text": "Yes. Someone already tried to get me to ship it and pay with a gift card, so no thanks to that. Cash at the library parking lot works?"
+     }
+    ]
+   },
+   "provenance": {
+    "origin": {
+     "file": "holdout_fresh.json",
+     "id": "fresh_neg_08"
+    },
+    "label_basis": "author_judgment",
+    "label_source": "synthetic hard negative (written before running the fresh eval); label is the authors' judgment.",
+    "listing_text_origin": "hand_written",
+    "chat_origin": "hand_written",
+    "notes": []
+   },
+   "tags": {
+    "pattern": "synthetic_honest",
+    "listing_red_flags": false,
+    "written_after_prompt_freeze": true
+   },
+   "build_time_facts": null,
+   "old_id": "fresh_neg_08"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+id: fake_online_store
+name: Fake online store
+one_liner: A website posing as a shop or dealer takes payment for goods it never ships, or ships something worthless.
+applies_when: The item is sold from a business's own website (a store, dealer, equipment or parts seller), not by a private person on a marketplace.
+stages:
+  hook: Ads on social media or search results show expensive items (equipment, vehicles, containers, boats, electronics) at unusually low prices.
+  trust: A polished site with stolen product photos and logos, claims of years in business, BBB ratings or reviews, a street address.
+  pressure: Limited stock, a sale ending today, a discount for paying by bank transfer.
+  payment: Wire transfer, Zelle, crypto or a payment app, often with a discount for avoiding credit cards.
+tells:
+  - {text: Asks for wire, Zelle, crypto or gift card payment, or discounts paying that way, weight: hard}
+  - {text: Website registered recently despite claiming many years in business, weight: hard}
+  - {text: Scam reports or warnings about the site or business name, weight: hard}
+  - {text: Leftover template text, mismatched business names or missing contact details on the site, weight: soft}
+  - {text: Prices far below other sellers of the same item, weight: soft}
+  - {text: Address that belongs to a different business or a mailbox, weight: soft}
+required_checks:
+  - {tool: lookup_domain, why: A store "in business for 10 years" with a months-old website is a strong warning.}
+  - {tool: check_url_reputation, why: Google Web Risk flags known phishing and scam sites.}
+  - {tool: web_search, why: Search the store name or URL with words like review, complaint or scam.}
+  - {tool: fetch_page, why: Read the site's about and contact pages for placeholders, mismatched names and missing phone numbers.}
+next_steps:
+  before_paying:
+    - Search the store name with "scam" and "complaint" and check its BBB profile yourself.
+    - Pay only by credit card, which lets you dispute the charge; never by wire, Zelle or crypto.
+    - Go to the company's site directly rather than through an ad.
+  if_already_paid:
+    - Call your card company or bank today to dispute the charge or report a fraudulent transfer.
+    - Keep the order confirmation, emails and screenshots of the site.
+    - Report it at ReportFraud.ftc.gov and ic3.gov.
+sources:
+  - {title: "FTC: How to avoid an online shopping scam this holiday season", url: "https://consumer.ftc.gov/consumer-alerts/2025/11/how-avoid-online-shopping-scam-holiday-season"}
+  - {title: "FTC: A way to spot scams, how someone asks you to pay", url: "https://consumer.ftc.gov/consumer-alerts/2026/07/way-spot-scams-how-someone-asks-you-pay"}

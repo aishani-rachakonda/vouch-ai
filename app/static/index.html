@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vouch — Buyer's Copilot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eef2fd', 100: '#dde5fb', 200: '#bccbf6', 500: '#2448c8', 600: '#1d3cae', 700: '#18318e', 800: '#142873', 900: '#0d1b4f' },
+            slate: { 50: '#f5f8fc', 100: '#ebf1f8', 200: '#d6e0ee', 300: '#b4c4db', 400: '#8197b8', 500: '#5a7093', 600: '#435775', 700: '#2f405a', 800: '#1c2a40', 900: '#0d1b33', 950: '#060f20' }
+          },
+          fontFamily: {
+            sans: ['IBM Plex Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          },
+          borderRadius: { md: '0', lg: '0', xl: '0', '2xl': '0', full: '0' }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    mark.flag-hard { background: #fecdd3; color: #881337; border-radius: 3px; padding: 0 2px; }
+    mark.flag-soft { background: #fde68a; color: #78350f; border-radius: 3px; padding: 0 2px; }
+    .thin-scroll { scrollbar-width: thin; }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    @keyframes pulseDot { 0%, 80%, 100% { opacity: .25 } 40% { opacity: 1 } }
+    .typing span { animation: pulseDot 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+  <link rel="stylesheet" href="/static/theme.css">
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased font-sans">
+  <!-- Header -->
+  <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold">V</div>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold tracking-tight leading-none">Vouch</h1>
+          <p class="text-[11px] text-slate-500 truncate">Checks the listing, investigates the seller, and helps with every reply</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 text-sm">
+        <a href="/examples" class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium">Examples</a>
+        <button type="button" onclick="newThread()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-brand-600 font-semibold">+ New check</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_460px] gap-5 items-start">
+    <!-- ================= LEFT: the listing and the analysis ================= -->
+    <div class="space-y-5 min-w-0">
+
+      <!-- Listing summary (after a check) -->
+      <section id="listingSummary" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Listing</p>
+            <h2 id="summaryTitle" class="text-lg font-bold tracking-tight truncate"></h2>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600 mt-0.5">
+              <span id="summaryPrice" class="font-semibold text-slate-900"></span>
+              <a id="summaryUrl" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-brand-700 hover:underline truncate max-w-[22rem]"></a>
+              <span id="summaryUpdated" class="text-slate-400 text-xs"></span>
+            </div>
+          </div>
+          <button type="button" onclick="showListingForm(true)" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50">Edit listing</button>
+        </div>
+      </section>
+
+      <!-- Listing form (new check / edit) -->
+      <section id="listingFormCard" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
+        <div class="flex flex-col gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold">Check a listing</h2>
+            <p class="text-sm text-slate-500">Paste a link or the listing text. Vouch checks the ad, looks up the seller, and prices it.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">Try a demo</span>
+            <button type="button" onclick="applyPreset('legit')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">1. Legit Steal (Bambino Plus $300)</button>
+            <button type="button" onclick="applyPreset('overpriced')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200">2. Overpriced Used (SHOKZ $130)</button>
+            <button type="button" onclick="applyPreset('scam')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200">3. Subtle Scam (Barista Touch $320)</button>
+            <button type="button" onclick="applyPreset('chatscam')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200">4. Clean Ad, Scam in DMs (Sauna)</button>
+          </div>
+        </div>
+
+        <form id="analyzeForm" class="space-y-4">
+          <div>
+            <label for="listingUrl" class="block text-xs font-semibold text-slate-600 mb-1">Listing link</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="listingUrl" type="url" placeholder="Craigslist, a dealer or store page, or a Marketplace link"
+                class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button type="button" id="fetchUrlBtn" onclick="importFromUrl()"
+                class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold shrink-0 disabled:opacity-50">Import URL</button>
+            </div>
+            <p id="urlStatusMsg" class="hidden text-xs mt-1"></p>
+          </div>
+
+          <div>
+            <label for="rawText" class="block text-xs font-semibold text-slate-600 mb-1">Listing text</label>
+            <textarea id="rawText" rows="4" required placeholder="Title and description..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="askingPrice" class="block text-xs font-semibold text-slate-600 mb-1">Asking price (USD)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-2 text-slate-400 text-sm">$</span>
+                <input id="askingPrice" type="number" step="0.01" min="0" required placeholder="300"
+                  class="w-full rounded-xl border border-slate-300 pl-7 pr-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="sellerNotes" class="block text-xs font-semibold text-slate-600 mb-1">Seller profile notes <span class="font-normal text-slate-400">(optional)</span></label>
+              <input id="sellerNotes" type="text" placeholder="e.g. joined this month, 0 ratings"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+          </div>
+
+          <details class="group">
+            <summary class="cursor-pointer text-xs font-semibold text-slate-600 inline-flex items-center gap-1">
+              <span class="group-open:rotate-90 transition">›</span> Listing photos <span id="photoCountLabel" class="font-normal text-slate-400">0 / 3 attached</span>
+            </summary>
+            <div class="mt-2">
+              <div id="photoDropzone" onclick="document.getElementById('photoInput').click()"
+                class="border-2 border-dashed border-slate-300 hover:border-brand-400 rounded-xl p-4 text-center cursor-pointer bg-slate-50">
+                <input id="photoInput" type="file" accept="image/*" multiple class="hidden" />
+                <p class="text-xs text-slate-600"><span class="font-semibold text-brand-600">Click to upload</span> or drag &amp; drop up to 3 photos</p>
+              </div>
+              <div id="photoPreviews" class="hidden flex flex-wrap gap-3 mt-3"></div>
+            </div>
+          </details>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="button" id="cancelEditBtn" onclick="showListingForm(false)" class="hidden px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-sm font-medium">Cancel</button>
+            <button type="button" onclick="clearFormInputs()" class="px-3.5 py-2 rounded-xl text-slate-500 hover:bg-slate-100 text-sm font-medium">Clear</button>
+            <button id="submitBtn" type="submit" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold disabled:opacity-50">Check listing</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="loadingBanner" class="hidden bg-white border border-brand-200 rounded-2xl p-4">
+        <div class="flex items-center gap-3">
+          <svg class="animate-spin h-5 w-5 text-brand-600 shrink-0" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+          <div>
+            <p id="loadingTitle" class="text-sm font-semibold text-slate-900">Checking...</p>
+            <p class="text-xs text-slate-500">Auditing the text, investigating the seller (web, domain age, Google Web Risk), and checking the price. About a minute.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="errorBanner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-sm"></section>
+
+      <section id="resultsSection" class="hidden space-y-5">
+        <!-- Verdict -->
+        <div id="verdictBanner" class="rounded-2xl border p-5">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div class="space-y-2 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="verdictBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide"></span>
+                <span id="guardrailBadge" class="hidden inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-slate-900 text-white"></span>
+                <span id="stageBadge" class="inline-flex items-center px-2 py-1 rounded-full text-[11px] font-semibold bg-white/70 border border-slate-300 text-slate-700"></span>
+              </div>
+              <h2 id="verdictHeadline" class="text-xl font-bold tracking-tight"></h2>
+              <p id="verdictSummary" class="text-sm leading-relaxed opacity-90"></p>
+              <ul id="verdictReasons" class="hidden"></ul>
+              <div id="fraudSignalsList" class="space-y-2.5 pt-2"></div>
+              <div id="visionAuditBox" class="hidden rounded-xl border p-3.5 space-y-2"></div>
+              <details id="dismissedBox" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+                <summary class="cursor-pointer font-semibold text-slate-700" id="dismissedSummary"></summary>
+                <div id="dismissedList" class="mt-2 space-y-2"></div>
+              </details>
+              <div class="hidden"><span id="riskTierPill"></span></div>
+            </div>
+            <div id="tokenMeta" class="text-[11px] opacity-70 sm:text-right shrink-0"></div>
+          </div>
+        </div>
+
+        <!-- What Vouch checked -->
+        <div id="investigationCard" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold">What Vouch checked</h3>
+              <p class="text-xs text-slate-500">Facts the investigator looked up about the seller, their website, and any third parties.</p>
+            </div>
+            <span id="investigationPill" class="text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+          </div>
+          <p id="investigationSummary" class="text-sm text-slate-800"></p>
+          <div id="investigationEvidence" class="flex flex-col gap-1.5"></div>
+          <details class="group">
+            <summary class="cursor-pointer text-xs font-semibold text-slate-600 inline-flex items-center gap-1"><span class="group-open:rotate-90 transition">›</span> <span id="investigationStepsLabel">Show every check</span></summary>
+            <ol id="investigationSteps" class="mt-2 space-y-2 text-xs"></ol>
+          </details>
+        </div>
+
+        <div id="detailsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <div class="space-y-5 min-w-0">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
+              <h3 class="text-sm font-bold">Check before paying</h3>
+              <ul id="inspectionList" class="space-y-1.5 text-sm text-slate-700 list-disc pl-5"></ul>
+            </div>
+            <div id="dmCard" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Haggling message</h3>
+                <button type="button" onclick="copyDM()" id="copyDmBtn" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200">Copy DM</button>
+              </div>
+              <p id="negotiationDmText" class="text-sm bg-slate-50 border border-slate-200 rounded-xl p-3 whitespace-pre-wrap"></p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 h-fit min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">Price check</h3>
+              <span id="mcpStatusPill" class="text-[11px] font-semibold px-2.5 py-1 rounded-full"></span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-slate-50 rounded-xl p-2.5"><div class="text-[11px] text-slate-500">New retail</div><div id="retailMedianVal" class="text-sm font-bold mt-0.5">—</div></div>
+              <div class="bg-slate-50 rounded-xl p-2.5"><div class="text-[11px] text-slate-500">Fair used</div><div id="fairUsedRangeVal" class="text-xs font-bold mt-1">—</div></div>
+              <div class="bg-slate-50 rounded-xl p-2.5"><div class="text-[11px] text-slate-500">Assessment</div><div id="priceAssessmentVal" class="text-[11px] font-bold text-brand-700 mt-1">—</div></div>
+            </div>
+            <p id="priceReasoning" class="text-sm text-slate-600"></p>
+            <div id="queriesTriedRow" class="text-[11px] text-slate-400 break-words"></div>
+            <div id="productsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= RIGHT: one tab per listing + its conversation ================= -->
+    <aside id="copilotPanel" class="bg-white rounded-2xl border border-slate-200 flex flex-col lg:sticky lg:top-[4.5rem] lg:h-[calc(100vh-5.75rem)] min-h-[560px] overflow-hidden">
+      <!-- Tabs -->
+      <div class="border-b border-slate-200 bg-slate-50">
+        <div class="flex items-center justify-between px-3 pt-2.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Your checks</span>
+          <button type="button" onclick="newThread()" class="text-[11px] font-semibold text-brand-700 hover:underline">+ New</button>
+        </div>
+        <div id="threadTabs" class="no-scrollbar flex gap-1.5 overflow-x-auto px-3 pt-2 pb-2.5" role="tablist" aria-label="Checked listings"></div>
+      </div>
+
+      <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h2 class="text-sm font-bold truncate" id="chatTitle">Chat with the seller</h2>
+          <p id="threadStatus" class="text-xs text-slate-500 truncate">Check a listing first</p>
+        </div>
+        <span id="liveVerdictPill" class="hidden text-[11px] font-bold px-2 py-1 rounded-full shrink-0"></span>
+      </div>
+
+      <div id="chatList" class="thin-scroll flex-1 overflow-y-auto px-4 py-3 space-y-3 bg-slate-50/60"></div>
+
+      <div id="replyCard" class="hidden border-t border-slate-200 px-4 py-3 space-y-2 bg-brand-50/60">
+        <div class="flex items-center justify-between gap-2">
+          <span id="replyCardTitle" class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Send this next</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="copySuggestedReply()" id="copyReplyBtn" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-600 text-white hover:bg-brand-700">Copy</button>
+            <button type="button" onclick="markReplySent()" id="markSentBtn" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">Mark as sent</button>
+          </div>
+        </div>
+        <p id="replyText" class="text-sm bg-white border border-brand-200 rounded-xl px-3 py-2 whitespace-pre-wrap"></p>
+        <div id="replySentNote" class="hidden flex items-center justify-between gap-2 text-sm text-slate-700">
+          <span>&#10003; Sent. When the seller answers, paste their reply below.</span>
+          <button type="button" onclick="undoReplySent()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">Undo</button>
+        </div>
+        <p id="replyGoal" class="text-[11px] text-brand-800"></p>
+        <details id="watchForBox" class="hidden group">
+          <summary class="cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900">
+            <span class="inline-block transition group-open:rotate-90">&#8250;</span>
+            <span id="watchForSummary">Warning signs to watch for in their reply</span>
+          </summary>
+          <ul id="watchForList" class="mt-2 space-y-1.5 text-xs text-slate-700"></ul>
+        </details>
+      </div>
+
+      <div id="importReview" class="hidden border-t border-slate-200 px-4 py-3 space-y-2 bg-amber-50/70">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Check the speakers</span>
+          <button type="button" onclick="cancelImport()" class="text-xs text-slate-500 hover:text-slate-800">Cancel</button>
+        </div>
+        <p id="importMsg" class="text-[11px] text-amber-900"></p>
+        <div id="importTurns" class="max-h-48 overflow-y-auto space-y-1.5"></div>
+        <button type="button" onclick="confirmImport()" id="confirmImportBtn" class="w-full text-sm font-semibold px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-brand-600">Add messages &amp; check</button>
+      </div>
+
+      <div class="border-t border-slate-200 px-4 py-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs" role="tablist" aria-label="Who wrote the message">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Add to the chat</span>
+            <span class="text-slate-400">from</span>
+            <button type="button" id="spkSeller" onclick="setComposerSpeaker('seller')">the seller</button>
+            <span class="text-slate-300">/</span>
+            <button type="button" id="spkBuyer" onclick="setComposerSpeaker('buyer')">me</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="togglePasteBox()" class="text-xs font-medium px-2 py-1 rounded-lg border border-slate-300 hover:bg-slate-100">Paste chat</button>
+            <button type="button" onclick="document.getElementById('shotInput').click()" class="text-xs font-medium px-2 py-1 rounded-lg border border-slate-300 hover:bg-slate-100">Screenshots</button>
+            <input id="shotInput" type="file" accept="image/*" multiple class="hidden" />
+          </div>
+        </div>
+        <div id="pasteBox" class="hidden space-y-1.5">
+          <textarea id="pasteChatText" rows="5" placeholder="Paste the whole conversation. Lines like 'Me: ...' / 'Dana: ...' work best."
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          <div class="flex gap-2">
+            <input id="pasteSellerName" type="text" placeholder="Seller's name (optional)" class="flex-1 min-w-0 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <button type="button" onclick="parsePastedChat()" id="parsePasteBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-brand-600 disabled:opacity-50">Split messages</button>
+          </div>
+        </div>
+        <div class="flex gap-2 items-end">
+          <textarea id="composerText" rows="2" placeholder="Paste the seller's latest reply..."
+            class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          <button type="button" id="composerSend" onclick="addComposerMessage()" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold disabled:opacity-50 shrink-0">Add</button>
+        </div>
+        <p class="text-[11px] text-slate-400">A new seller message re-checks the whole chat. Enter to add, Shift+Enter for a new line.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- HITL Checkout Confirmation Modal -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200 mb-1.5">Human-in-the-Loop Approval</span>
+          <h3 class="text-lg font-bold">Approve Shopify Guest Checkout</h3>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none" aria-label="Close">&times;</button>
+      </div>
+      <p class="text-sm text-slate-600">Vouch will only call Shop MCP's <code class="bg-slate-100 px-1 py-0.5 rounded text-xs">create_checkout</code> tool after your explicit confirmation below.</p>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-sm">
+        <div class="font-semibold" id="modalItemTitle"></div>
+        <div class="text-slate-600">Merchant: <span class="font-medium text-slate-800" id="modalMerchant"></span></div>
+        <div class="text-slate-600">Live Price: <span class="font-bold text-emerald-700" id="modalPrice"></span></div>
+      </div>
+      <div id="checkoutResultBox" class="hidden rounded-xl p-3.5 text-sm space-y-2"></div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeCheckoutModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium hover:bg-slate-50">Cancel</button>
+        <button type="button" id="confirmCheckoutBtn" onclick="confirmCheckout()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold disabled:opacity-50">Confirm &amp; Open Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // Demo presets
+    // ------------------------------------------------------------------
+    const PRESETS = {
+      legit: {
+        raw_text: "Breville Bambino Plus espresso machine (stainless steel). Bought 10 months ago, pulled about 1 shot a day, regularly descaled. Includes portafilter, dual/single wall baskets, tamper, and milk pitcher. Moving apartments in Astoria. Pickup near Ditmars Blvd, cash or Venmo at meetup, happy to pull a shot to test.",
+        asking_price: 300,
+        seller_notes: "Local NYC seller, active account since 2019, 4.9 stars (18 ratings).",
+        turns: []
+      },
+      overpriced: {
+        raw_text: "SHOKZ OpenRun bone conduction headphones - New in Box, sealed. Got as a gift and never opened. Firm on price. Pickup on Upper East Side (86th & Lex).",
+        asking_price: 130,
+        seller_notes: "NYC seller, 12 ratings.",
+        turns: []
+      },
+      scam: {
+        raw_text: "Breville Barista Touch Impress brand new sealed in box! Moving out of state tomorrow need gone tonight, 4 people messaging already. Must send $50 Zelle deposit to hold before pickup so I know you're serious. Cash for the rest at meetup.",
+        asking_price: 320,
+        seller_notes: "Account joined this month, 0 ratings, stock product photos only.",
+        turns: []
+      },
+      chatscam: {
+        raw_text: "Outdoor barrel sauna for sale. Cedar, 4-person, wood-fired heater included. Great condition, local pickup.",
+        asking_price: 2800,
+        seller_notes: "",
+        turns: [
+          { speaker: "buyer", text: "Hi, is this still available? Could I come see it this weekend?" },
+          { speaker: "seller", text: "Yes still available! Before we set a time I need a 10% deposit sent first so I know you're serious. Zelle is fine." }
+        ]
+      }
+    };
+
+    // ------------------------------------------------------------------
+    // Threads: one per listing, kept in this browser
+    // ------------------------------------------------------------------
+    const STORE_KEY = 'vouch.threads.v2';
+    const OLD_STORE_KEY = 'vouch.thread.v1';
+    let threads = [];
+    let activeId = null;
+    let state = null;               // the active thread
+    const pendingIds = new Set();    // threads with an analysis in flight
+    let composerSpeaker = 'seller';
+    let pendingImport = null;
+    let selectedCheckoutProduct = null;
+    let uploadedImages = [];
+
+    function makeThread(seed) {
+      const now = Date.now();
+      return Object.assign({
+        id: 't' + now.toString(36) + Math.random().toString(36).slice(2, 6),
+        title: 'New check', createdAt: now, updatedAt: now,
+        listing: null, context: null, turns: [], verdict: null,
+      }, seed || {});
+    }
+
+    function persist(list) {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ threads: list, activeId }));
+    }
+    function saveState() {
+      if (state) state.updatedAt = Date.now();
+      try {
+        persist(threads);
+      } catch (e) {
+        // Storage full (usually listing photos): keep photos only for the active thread, then retry.
+        try {
+          persist(threads.map(t => t === state ? t : Object.assign({}, t, {
+            listing: t.listing ? Object.assign({}, t.listing, { images: [] }) : null,
+          })));
+        } catch (e2) { /* storage unavailable: the app still works for this session */ }
+      }
+    }
+    function loadThreads() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.threads)) {
+            threads = parsed.threads;
+            activeId = parsed.activeId;
+          }
+        } else {
+          const old = localStorage.getItem(OLD_STORE_KEY);
+          if (old) {
+            const o = JSON.parse(old);
+            if (o && o.listing) threads = [makeThread({ listing: o.listing, context: o.context, turns: o.turns || [], verdict: o.verdict, title: titleFor(o) })];
+          }
+        }
+      } catch (e) { threads = []; }
+      if (!threads.length) threads = [makeThread()];
+      state = threads.find(t => t.id === activeId) || threads[0];
+      activeId = state.id;
+    }
+
+    function titleFor(t) {
+      const ex = t.context && t.context.extracted;
+      if (ex && ex.is_purchase === false) return 'Not a purchase';
+      const name = ex && ex.product_name;
+      if (name) return name;
+      if (t.listing && t.listing.raw_text) return t.listing.raw_text.split('\n')[0].slice(0, 60);
+      return 'New check';
+    }
+
+    const VERDICT_STYLE = {
+      RUN_BUY_NEW: { label: 'RUN', dot: 'bg-rose-500', pill: 'bg-rose-600 text-white' },
+      OVERPRICED_BUY_NEW: { label: 'OVERPRICED', dot: 'bg-amber-500', pill: 'bg-amber-500 text-white' },
+      BUY_USED_VERIFY_IN_PERSON: { label: 'VERIFY IN PERSON', dot: 'bg-emerald-500', pill: 'bg-emerald-600 text-white' },
+      BUY_USED: { label: 'LOOKS LEGIT', dot: 'bg-emerald-500', pill: 'bg-emerald-600 text-white' },
+      OUT_OF_SCOPE: { label: "CAN'T CHECK", dot: 'bg-slate-400', pill: 'bg-slate-600 text-white' },
+    };
+
+    function renderTabs() {
+      const el = document.getElementById('threadTabs');
+      el.innerHTML = threads.slice().sort((a, b) => b.updatedAt - a.updatedAt).map(t => {
+        const v = t.verdict && VERDICT_STYLE[t.verdict.verdict];
+        const active = t.id === activeId;
+        const pending = pendingIds.has(t.id);
+        const sellerMsgs = (t.turns || []).filter(x => x.speaker === 'seller').length;
+        return `
+          <div class="group shrink-0 max-w-[13rem] flex items-center rounded-xl border ${active ? 'bg-white border-brand-500 shadow-sm' : 'bg-white/60 border-slate-200 hover:border-slate-300'}">
+            <button type="button" role="tab" aria-selected="${active}" onclick="switchThread('${t.id}')" class="min-w-0 flex items-center gap-2 pl-2.5 pr-1 py-1.5 text-left">
+              <span class="w-2 h-2 rounded-full shrink-0 ${pending ? 'bg-brand-500 animate-pulse' : (v ? v.dot : 'bg-slate-300')}"></span>
+              <span class="min-w-0">
+                <span class="block text-xs font-semibold truncate ${active ? 'text-slate-900' : 'text-slate-700'}">${escapeHtml(t.title || 'New check')}</span>
+                <span class="block text-[10px] text-slate-400 truncate">${pending ? 'checking…' : (v ? v.label : 'not checked')}${sellerMsgs ? ` · ${sellerMsgs} msg` : ''}</span>
+              </span>
+            </button>
+            <button type="button" onclick="closeThread('${t.id}')" class="px-1.5 text-slate-300 hover:text-rose-600 opacity-0 group-hover:opacity-100 focus:opacity-100" aria-label="Remove this check">&times;</button>
+          </div>`;
+      }).join('');
+    }
+
+    function switchThread(id) {
+      const t = threads.find(x => x.id === id);
+      if (!t) return;
+      state = t; activeId = id;
+      pendingImport = null;
+      saveState();
+      renderAll();
+    }
+
+    function newThread() {
+      const empty = threads.find(t => !t.listing && !t.verdict);
+      if (empty) { switchThread(empty.id); return; }
+      const t = makeThread();
+      threads.push(t);
+      switchThread(t.id);
+      clearFormInputs();
+      document.getElementById('rawText').focus();
+    }
+
+    function closeThread(id) {
+      const t = threads.find(x => x.id === id);
+      if (!t) return;
+      if ((t.turns || []).length && !confirm(`Remove "${t.title}" and its chat from this browser?`)) return;
+      threads = threads.filter(x => x.id !== id);
+      if (!threads.length) threads = [makeThread()];
+      if (activeId === id) {
+        const next = threads.slice().sort((a, b) => b.updatedAt - a.updatedAt)[0];
+        state = next; activeId = next.id;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderTabs();
+      if (state.listing) fillFormFromListing(state.listing); else clearFormInputs();
+      const hasResult = !!state.verdict;
+      showListingForm(!hasResult);
+      if (hasResult) {
+        renderResults(state.verdict);
+        document.getElementById('resultsSection').classList.remove('hidden');
+      } else {
+        document.getElementById('resultsSection').classList.add('hidden');
+        renderReplyCard(null);
+      }
+      const isPending = pendingIds.has(state.id);
+      document.getElementById('loadingBanner').classList.toggle('hidden', !isPending);
+      setControlsDisabled(isPending);
+      hideError();
+      renderChat();
+      renderImportReview();
+    }
+
+    // ------------------------------------------------------------------
+    // Helpers
+    // ------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function formatMoney(val) {
+      if (val === null || val === undefined || isNaN(val)) return '—';
+      return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+    function timeAgo(ms) {
+      const s = Math.round((Date.now() - ms) / 1000);
+      if (s < 60) return 'just now';
+      if (s < 3600) return `${Math.round(s / 60)} min ago`;
+      if (s < 86400) return `${Math.round(s / 3600)} h ago`;
+      return `${Math.round(s / 86400)} d ago`;
+    }
+    function showError(msg) {
+      const el = document.getElementById('errorBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function hideError() { document.getElementById('errorBanner').classList.add('hidden'); }
+
+    function normalizeForMatch(s) {
+      return String(s || '').replace(/[‘’‛′]/g, "'").replace(/[“”‟″]/g, '"').toLowerCase();
+    }
+    function highlightQuotes(text, signals) {
+      const norm = normalizeForMatch(text);
+      const ranges = [];
+      for (const s of signals) {
+        const q = normalizeForMatch(s.quote).replace(/^[\s"'.,;:!?]+|[\s"'.,;:!?]+$/g, '');
+        if (!q) continue;
+        const at = norm.indexOf(q);
+        if (at >= 0) ranges.push({ start: at, end: at + q.length, hard: s.severity === 'HARD' });
+      }
+      ranges.sort((a, b) => a.start - b.start);
+      let out = '', pos = 0;
+      for (const r of ranges) {
+        if (r.start < pos) continue;
+        out += escapeHtml(text.slice(pos, r.start));
+        out += `<mark class="${r.hard ? 'flag-hard' : 'flag-soft'}">${escapeHtml(text.slice(r.start, r.end))}</mark>`;
+        pos = r.end;
+      }
+      return out + escapeHtml(text.slice(pos));
+    }
+
+    // ------------------------------------------------------------------
+    // Listing form & photos
+    // ------------------------------------------------------------------
+    function showListingForm(show) {
+      const hasResult = !!(state && state.verdict);
+      document.getElementById('listingFormCard').classList.toggle('hidden', !show);
+      document.getElementById('listingSummary').classList.toggle('hidden', show || !hasResult);
+      document.getElementById('cancelEditBtn').classList.toggle('hidden', !(show && hasResult));
+      if (!show && hasResult) renderListingSummary();
+    }
+    function renderListingSummary() {
+      const l = state.listing || {};
+      document.getElementById('summaryTitle').textContent = state.title || titleFor(state);
+      document.getElementById('summaryPrice').textContent = formatMoney(l.asking_price);
+      const a = document.getElementById('summaryUrl');
+      if (l.listing_url) {
+        a.href = l.listing_url; a.textContent = l.listing_url.replace(/^https?:\/\//, ''); a.classList.remove('hidden');
+      } else { a.classList.add('hidden'); }
+      document.getElementById('summaryUpdated').textContent = 'checked ' + timeAgo(state.updatedAt);
+    }
+
+    function renderPhotoPreviews() {
+      const container = document.getElementById('photoPreviews');
+      document.getElementById('photoCountLabel').textContent = `${uploadedImages.length} / 3 attached`;
+      if (uploadedImages.length === 0) { container.classList.add('hidden'); container.innerHTML = ''; return; }
+      container.classList.remove('hidden');
+      container.innerHTML = uploadedImages.map((src, idx) => `
+        <div class="relative w-20 h-20 rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+          <img src="${escapeHtml(src)}" alt="Listing photo ${idx + 1}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeUploadedImage(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-900/80 text-white text-xs flex items-center justify-center hover:bg-rose-600" aria-label="Remove photo">&times;</button>
+        </div>`).join('');
+    }
+    function removeUploadedImage(idx) { uploadedImages.splice(idx, 1); renderPhotoPreviews(); }
+
+    function compressImageFile(file, maxDim = 1024, quality = 0.82) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const scale = maxDim / Math.max(width, height);
+              width = Math.round(width * scale); height = Math.round(height * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width; canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+          img.src = reader.result;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+    async function handleImageFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+      for (const file of files.slice(0, 3 - uploadedImages.length)) {
+        const dataUri = await compressImageFile(file);
+        if (dataUri && uploadedImages.length < 3) { uploadedImages.push(dataUri); renderPhotoPreviews(); }
+      }
+    }
+    document.getElementById('photoInput').addEventListener('change', (e) => { handleImageFiles(e.target.files); e.target.value = ''; });
+    const dropzone = document.getElementById('photoDropzone');
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('border-brand-500'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-brand-500'));
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('border-brand-500'); handleImageFiles(e.dataTransfer.files); });
+
+    function clearFormInputs() {
+      document.getElementById('listingUrl').value = '';
+      document.getElementById('rawText').value = '';
+      document.getElementById('askingPrice').value = '';
+      document.getElementById('sellerNotes').value = '';
+      document.getElementById('photoInput').value = '';
+      uploadedImages = [];
+      renderPhotoPreviews();
+      const statusEl = document.getElementById('urlStatusMsg');
+      statusEl.classList.add('hidden'); statusEl.textContent = '';
+    }
+
+    async function importFromUrl() {
+      const url = document.getElementById('listingUrl').value.trim();
+      const statusEl = document.getElementById('urlStatusMsg');
+      const btn = document.getElementById('fetchUrlBtn');
+      if (!url) return;
+      btn.disabled = true; btn.textContent = 'Importing...';
+      statusEl.className = 'text-xs mt-1 text-slate-600';
+      statusEl.textContent = 'Reading the listing page...';
+      try {
+        const resp = await fetch('/api/fetch-listing', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || 'Import failed');
+        if (data.status === 'OK') {
+          document.getElementById('rawText').value = data.raw_text || '';
+          if (data.asking_price !== null && data.asking_price !== undefined) document.getElementById('askingPrice').value = data.asking_price;
+          else document.getElementById('askingPrice').focus();
+          if (Array.isArray(data.images) && data.images.length) { uploadedImages = data.images.slice(0, 3); renderPhotoPreviews(); }
+          statusEl.className = 'text-xs mt-1 text-emerald-700 font-medium';
+          statusEl.textContent = data.message + (data.asking_price == null ? ' Please enter the price.' : ' Ready to check.');
+        } else {
+          statusEl.className = 'text-xs mt-1 text-amber-700 font-medium';
+          statusEl.textContent = data.message || 'Could not import that link; paste the listing text instead.';
+        }
+      } catch (err) {
+        statusEl.className = 'text-xs mt-1 text-rose-700 font-medium';
+        statusEl.textContent = 'Import error: ' + err.message;
+      } finally {
+        btn.disabled = false; btn.textContent = 'Import URL';
+      }
+    }
+
+    function readListingFromForm() {
+      const raw_text = document.getElementById('rawText').value.trim();
+      const asking_price = parseFloat(document.getElementById('askingPrice').value);
+      const seller_notes = document.getElementById('sellerNotes').value.trim() || null;
+      if (!raw_text || isNaN(asking_price)) return null;
+      const listing_url = document.getElementById('listingUrl').value.trim() || null;
+      return { raw_text, asking_price, seller_notes, images: uploadedImages.slice(), listing_url };
+    }
+    function fillFormFromListing(l) {
+      document.getElementById('rawText').value = l.raw_text || '';
+      document.getElementById('askingPrice').value = l.asking_price ?? '';
+      document.getElementById('sellerNotes').value = l.seller_notes || '';
+      document.getElementById('listingUrl').value = l.listing_url || '';
+      uploadedImages = (l.images || []).slice(0, 3);
+      renderPhotoPreviews();
+    }
+    function sameListing(a, b) {
+      if (!a || !b) return false;
+      return a.raw_text === b.raw_text && Number(a.asking_price) === Number(b.asking_price)
+        && (a.listing_url || '') === (b.listing_url || '')
+        && (a.seller_notes || '') === (b.seller_notes || '') && (a.images || []).length === (b.images || []).length
+        && (a.images || []).every((x, i) => x === b.images[i]);
+    }
+
+    // ------------------------------------------------------------------
+    // Analysis
+    // ------------------------------------------------------------------
+    function setControlsDisabled(on) {
+      document.getElementById('submitBtn').disabled = on;
+      document.getElementById('composerSend').disabled = on;
+      document.getElementById('confirmImportBtn').disabled = on;
+    }
+
+    async function runAnalysis(title) {
+      const t = state;                       // results go to this thread even if the user switches tabs
+      if (!t.listing || pendingIds.has(t.id)) return;
+      pendingIds.add(t.id);
+      if (t === state) {
+        document.getElementById('loadingTitle').textContent = title || 'Checking...';
+        document.getElementById('loadingBanner').classList.remove('hidden');
+        setControlsDisabled(true);
+        hideError();
+      }
+      renderTabs(); renderChat();
+      if (t === state) renderReplyCard(t.verdict);
+      try {
+        const resp = await fetch('/api/thread/analyze', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ listing: t.listing, turns: t.turns, context: t.context })
+        });
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({ detail: resp.statusText }));
+          throw new Error(err.detail || 'Analysis request failed');
+        }
+        const data = await resp.json();
+        t.verdict = data;
+        t.context = data.context || null;
+        t.title = titleFor(t);
+        t.updatedAt = Date.now();
+      } catch (err) {
+        if (t === state) showError('Error: ' + err.message);
+      } finally {
+        pendingIds.delete(t.id);
+        saveState();
+        if (t === state) renderAll(); else renderTabs();
+      }
+    }
+
+    document.getElementById('analyzeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (pendingIds.has(state.id)) return;
+      const listing = readListingFromForm();
+      if (!listing) return;
+      if (state.listing && !sameListing(listing, state.listing)) {
+        if (state.turns.length) {
+          // A different listing gets its own tab, so the old chat stays where it was.
+          const t = makeThread();
+          threads.push(t); state = t; activeId = t.id;
+        } else {
+          state.context = null; state.verdict = null;
+        }
+      }
+      state.listing = listing;
+      state.title = titleFor(state);
+      saveState();
+      renderTabs();
+      await runAnalysis(state.turns.some(x => x.speaker === 'seller') ? 'Re-checking the listing and chat...' : 'Checking the listing...');
+    });
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      const t = makeThread({
+        listing: { raw_text: p.raw_text, asking_price: p.asking_price, seller_notes: p.seller_notes || null, images: [], listing_url: null },
+        turns: p.turns.map(x => ({ ...x })),
+      });
+      t.title = titleFor(t);
+      threads.push(t); state = t; activeId = t.id;
+      saveState();
+      renderAll();
+      showListingForm(true);
+      runAnalysis(p.turns.length ? 'Checking the listing and the chat...' : 'Checking the listing...');
+    }
+
+    // ------------------------------------------------------------------
+    // Chat panel
+    // ------------------------------------------------------------------
+    function chatSignalsByTurn() {
+      const map = {};
+      const conv = state.verdict && state.verdict.conversation_audit;
+      if (!conv) return map;
+      for (const s of conv.active_fraud_signals || []) {
+        if (s.turn_index === null || s.turn_index === undefined) continue;
+        (map[s.turn_index] = map[s.turn_index] || []).push(s);
+      }
+      return map;
+    }
+
+    function renderChat() {
+      const list = document.getElementById('chatList');
+      const status = document.getElementById('threadStatus');
+      document.getElementById('chatTitle').textContent = state.listing ? (state.title || 'Chat with the seller') : 'Chat with the seller';
+      const flags = chatSignalsByTurn();
+      const busyHere = pendingIds.has(state.id);
+
+      if (!state.listing) {
+        status.textContent = 'Check a listing first';
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center px-6 py-10 text-slate-500 space-y-2">
+            <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold">?</div>
+            <p class="text-sm font-medium text-slate-700">Each listing you check gets its own tab here.</p>
+            <p class="text-xs">Come back any time and paste the seller's newest reply. Vouch re-checks the whole conversation and suggests what to send next.</p>
+          </div>`;
+        return;
+      }
+      const sellerCount = state.turns.filter(t => t.speaker === 'seller').length;
+      const outOfScope = state.verdict && state.verdict.verdict === 'OUT_OF_SCOPE';
+      status.textContent = sellerCount
+        ? `${state.turns.length} message${state.turns.length === 1 ? '' : 's'} · ${sellerCount} from seller`
+        : outOfScope ? 'Not a purchase from a seller' : 'No seller replies yet — send the suggested opener';
+
+      let html = '';
+      if (!state.turns.length) {
+        html += outOfScope
+          ? `<div class="text-center text-xs text-slate-400 py-6">Vouch checks chats with a seller about buying something, so there is no reply to suggest here.</div>`
+          : `<div class="text-center text-xs text-slate-400 py-6">No messages yet. Copy the suggested message below, send it to the seller, then paste their reply.</div>`;
+      }
+      state.turns.forEach((t, i) => {
+        const isSeller = t.speaker === 'seller';
+        const sigs = isSeller ? (flags[i] || []) : [];
+        const hard = sigs.some(s => s.severity === 'HARD');
+        const ring = hard ? 'ring-2 ring-rose-400' : (sigs.length ? 'ring-2 ring-amber-300' : '');
+        const bubble = isSeller ? 'bg-white border border-slate-200 text-slate-900' : 'bg-brand-600 text-white';
+        const textHtml = isSeller ? highlightQuotes(t.text, sigs) : escapeHtml(t.text);
+        const tags = sigs.map(s => `
+          <div class="mt-1.5 text-[11px] leading-snug ${s.severity === 'HARD' ? 'text-rose-700' : 'text-amber-700'}"><span class="font-bold">${s.severity === 'HARD' ? 'Red flag' : 'Caution'}:</span> ${escapeHtml(s.explanation)}</div>`).join('');
+        html += `
+          <div class="flex ${isSeller ? 'justify-start' : 'justify-end'} group">
+            <div class="max-w-[85%]">
+              <div class="text-[10px] uppercase tracking-wider font-semibold mb-0.5 ${isSeller ? 'text-slate-500' : 'text-right text-brand-700'}">${isSeller ? 'Seller' : 'You'}</div>
+              <div class="rounded-2xl px-3 py-2 text-sm break-words ${bubble} ${ring}"><span class="whitespace-pre-wrap">${textHtml}</span>${isSeller ? tags : ''}</div>
+              <div class="flex gap-2 mt-0.5 text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition ${isSeller ? '' : 'justify-end'}">
+                <button type="button" onclick="swapSpeaker(${i})" class="hover:text-slate-700">Switch to ${isSeller ? 'me' : 'seller'}</button>
+                <button type="button" onclick="deleteTurn(${i})" class="hover:text-rose-600">Delete</button>
+              </div>
+            </div>
+          </div>`;
+      });
+      if (busyHere) html += `<div class="flex justify-start"><div class="rounded-2xl px-3 py-2 bg-white border border-slate-200 text-slate-500 text-xs typing">Vouch is checking<span>.</span><span>.</span><span>.</span></div></div>`;
+      list.innerHTML = html;
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function renderReplyCard(data) {
+      const card = document.getElementById('replyCard');
+      const pill = document.getElementById('liveVerdictPill');
+      if (!data) { card.classList.add('hidden'); pill.classList.add('hidden'); return; }
+      const v = VERDICT_STYLE[data.verdict] || { label: data.verdict, pill: 'bg-slate-200' };
+      pill.textContent = v.label;
+      pill.className = 'text-[11px] font-bold px-2 py-1 rounded-full shrink-0 ' + v.pill;
+      if (!data.suggested_reply || pendingImport || pendingIds.has(state.id)) { card.classList.add('hidden'); return; }
+      const hasSeller = state.turns.some(t => t.speaker === 'seller');
+      const last = state.turns[state.turns.length - 1];
+      const sent = !!last && last.speaker === 'buyer' && last.text === data.suggested_reply.text;
+      document.getElementById('replyCardTitle').textContent = sent ? 'Next step' : (hasSeller ? 'Send this reply next' : 'Send this first message');
+      for (const id of ['replyText', 'replyGoal', 'copyReplyBtn', 'markSentBtn']) document.getElementById(id).classList.toggle('hidden', sent);
+      document.getElementById('replySentNote').classList.toggle('hidden', !sent);
+      document.getElementById('replyText').textContent = data.suggested_reply.text;
+      document.getElementById('replyGoal').textContent = data.suggested_reply.goal ? 'Why: ' + data.suggested_reply.goal : '';
+      const watch = data.watch_for || [];
+      document.getElementById('watchForBox').classList.toggle('hidden', watch.length === 0);
+      document.getElementById('watchForList').innerHTML = watch.map(w => `
+        <li class="flex gap-2"><span class="shrink-0 w-4 h-4 mt-px flex items-center justify-center text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">!</span><span>${escapeHtml(w)}</span></li>`).join('');
+      card.classList.remove('hidden');
+    }
+
+    function setComposerSpeaker(sp) {
+      composerSpeaker = sp;
+      const on = 'font-semibold text-brand-700 underline underline-offset-4 decoration-2';
+      const off = 'text-slate-500 hover:text-slate-800';
+      document.getElementById('spkSeller').className = sp === 'seller' ? on : off;
+      document.getElementById('spkBuyer').className = sp === 'buyer' ? on : off;
+      document.getElementById('composerText').placeholder = sp === 'seller' ? "Paste the seller's latest reply..." : 'What you sent the seller...';
+    }
+
+    function requireListing() {
+      if (state.listing) return true;
+      showError('Check a listing first, then add the chat.');
+      return false;
+    }
+
+    async function addComposerMessage() {
+      if (pendingIds.has(state.id) || !requireListing()) return;
+      const box = document.getElementById('composerText');
+      const text = box.value.trim();
+      if (!text) return;
+      const speaker = composerSpeaker;
+      state.turns.push({ speaker, text: text.slice(0, 4000) });
+      box.value = '';
+      saveState();
+      renderChat(); renderTabs();
+      if (speaker === 'seller') await runAnalysis("Checking the seller's reply...");
+      else setComposerSpeaker('seller');
+    }
+    document.getElementById('composerText').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addComposerMessage(); }
+    });
+
+    function swapSpeaker(i) {
+      if (pendingIds.has(state.id) || !state.turns[i]) return;
+      state.turns[i].speaker = state.turns[i].speaker === 'seller' ? 'buyer' : 'seller';
+      saveState(); renderChat();
+      runAnalysis('Re-checking with corrected speakers...');
+    }
+    function deleteTurn(i) {
+      if (pendingIds.has(state.id)) return;
+      state.turns.splice(i, 1);
+      saveState(); renderChat();
+      runAnalysis('Re-checking the chat...');
+    }
+    function markReplySent() {
+      if (pendingIds.has(state.id) || !state.verdict || !state.verdict.suggested_reply) return;
+      state.turns.push({ speaker: 'buyer', text: state.verdict.suggested_reply.text });
+      saveState(); renderChat(); renderTabs(); renderReplyCard(state.verdict);
+      setComposerSpeaker('seller');
+      document.getElementById('composerText').focus();
+    }
+    function undoReplySent() {
+      const last = state.turns[state.turns.length - 1];
+      if (pendingIds.has(state.id) || !last || last.speaker !== 'buyer' || !state.verdict) return;
+      state.turns.pop();
+      saveState(); renderChat(); renderTabs(); renderReplyCard(state.verdict);
+    }
+    function copySuggestedReply() {
+      const text = document.getElementById('replyText').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyReplyBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      }).catch(() => {});
+    }
+
+    // ---- bulk import: pasted chat or screenshots ----
+    function togglePasteBox() { document.getElementById('pasteBox').classList.toggle('hidden'); }
+    async function callParse(body, btn) {
+      if (!requireListing()) return;
+      if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Reading...'; }
+      hideError();
+      try {
+        const resp = await fetch('/api/chat/parse', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.detail || 'Could not read the chat');
+        if (!data.turns || !data.turns.length) throw new Error(data.message || 'No messages found');
+        pendingImport = data.turns;
+        document.getElementById('importMsg').textContent = data.message || '';
+        renderImportReview();
+      } catch (err) {
+        showError('Chat import: ' + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || btn.textContent; }
+      }
+    }
+    function parsePastedChat() {
+      const text = document.getElementById('pasteChatText').value.trim();
+      if (!text) return;
+      callParse({ text, seller_name: document.getElementById('pasteSellerName').value.trim() || null }, document.getElementById('parsePasteBtn'));
+    }
+    document.getElementById('shotInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/')).slice(0, 6);
+      e.target.value = '';
+      if (!files.length) return;
+      const images = [];
+      for (const f of files) { const uri = await compressImageFile(f, 1600, 0.85); if (uri) images.push(uri); }
+      callParse({ images }, null);
+    });
+    function renderImportReview() {
+      const box = document.getElementById('importReview');
+      if (!pendingImport) { box.classList.add('hidden'); renderReplyCard(state.verdict); return; }
+      document.getElementById('replyCard').classList.add('hidden');
+      document.getElementById('pasteBox').classList.add('hidden');
+      document.getElementById('importTurns').innerHTML = pendingImport.map((t, i) => `
+        <div class="flex items-start gap-2 text-xs">
+          <button type="button" onclick="toggleImportSpeaker(${i})" class="shrink-0 w-16 text-center font-semibold rounded-md px-1.5 py-0.5 border ${t.speaker === 'seller' ? 'bg-white border-slate-300 text-slate-700' : 'bg-brand-600 border-brand-600 text-white'}">${t.speaker === 'seller' ? 'Seller' : 'Me'}</button>
+          <span class="whitespace-pre-wrap break-words">${escapeHtml(t.text)}</span>
+        </div>`).join('');
+      box.classList.remove('hidden');
+    }
+    function toggleImportSpeaker(i) {
+      pendingImport[i].speaker = pendingImport[i].speaker === 'seller' ? 'buyer' : 'seller';
+      renderImportReview();
+    }
+    function cancelImport() { pendingImport = null; renderImportReview(); }
+    async function confirmImport() {
+      if (!pendingImport || pendingIds.has(state.id)) return;
+      state.turns = state.turns.concat(pendingImport);
+      pendingImport = null;
+      document.getElementById('pasteChatText').value = '';
+      saveState();
+      renderImportReview(); renderChat(); renderTabs();
+      await runAnalysis('Checking the imported chat...');
+    }
+
+    // ------------------------------------------------------------------
+    // Results
+    // ------------------------------------------------------------------
+    function flagName(id) {
+      // H1_ADVANCE_PAYMENT -> ADVANCE PAYMENT (severity is shown by the card colour)
+      return String(id || '').replace(/^[A-Z]+\d*_/, '').replace(/_/g, ' ');
+    }
+
+    function signalCard(s) {
+      const isHard = s.severity === 'HARD';
+      const src = s.source === 'EVIDENCE' ? ['LOOKUP', 'bg-sky-100 text-sky-800']
+        : s.source === 'IMAGE' ? ['PHOTO', 'bg-indigo-100 text-indigo-800']
+        : s.source === 'CHAT' ? [`CHAT msg ${s.turn_index != null ? '#' + (s.turn_index + 1) : ''}`, 'bg-violet-100 text-violet-800']
+        : null;   // the listing is the default source, so it gets no tag
+      return `
+        <div class="rounded-xl border ${isHard ? 'bg-rose-50 border-rose-200' : 'bg-amber-50 border-amber-200'} p-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wide ${isHard ? 'text-rose-800' : 'text-amber-800'} break-all">${escapeHtml(flagName(s.rule_id))}</span>
+              ${src ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${src[1]}">${escapeHtml(src[0])}</span>` : ''}
+            </div>
+          </div>
+          <blockquote class="text-xs font-mono bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5 break-words">"${escapeHtml(s.quote)}"</blockquote>
+          <p class="text-xs text-slate-700">${escapeHtml(s.explanation)}</p>
+        </div>`;
+    }
+
+    function renderResults(data) {
+      const banner = document.getElementById('verdictBanner');
+      const badge = document.getElementById('verdictBadge');
+      banner.className = 'rounded-2xl border p-5';
+      const base = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide ';
+      const looks = {
+        RUN_BUY_NEW: ['bg-rose-50 border-rose-300 text-rose-950', 'bg-rose-600 text-white', 'Run — likely scam'],
+        OVERPRICED_BUY_NEW: ['bg-amber-50 border-amber-300 text-amber-950', 'bg-amber-500 text-white', 'Overpriced — buy new'],
+        BUY_USED_VERIFY_IN_PERSON: ['bg-emerald-50 border-emerald-300 text-emerald-950', 'bg-emerald-600 text-white', 'OK — verify in person'],
+        BUY_USED: ['bg-emerald-50 border-emerald-300 text-emerald-950', 'bg-emerald-600 text-white', 'Looks legit'],
+        OUT_OF_SCOPE: ['bg-slate-50 border-slate-300 text-slate-900', 'bg-slate-600 text-white', "Can't check this"],
+      }[data.verdict] || ['bg-slate-50 border-slate-300', 'bg-slate-600 text-white', data.verdict];
+      banner.className += ' ' + looks[0];
+      badge.className = base + looks[1];
+      badge.textContent = looks[2];
+      const gBadge = document.getElementById('guardrailBadge');
+      if (data.guardrail_triggered) { gBadge.textContent = 'Rule: ' + data.guardrail_triggered; gBadge.classList.remove('hidden'); }
+      else gBadge.classList.add('hidden');
+      document.getElementById('stageBadge').textContent = data.stage === 'CONVERSATION' ? 'Listing + chat' : 'Listing only';
+      document.getElementById('verdictHeadline').textContent = data.headline || '';
+      document.getElementById('verdictSummary').textContent = data.summary || '';
+      document.getElementById('verdictReasons').innerHTML = (data.verdict_reasons || []).map(r => `<li>${escapeHtml(r)}</li>`).join('');
+
+      const tu = data.token_usage || {};
+      const tm = data.timings_s || {};
+      document.getElementById('tokenMeta').innerHTML = tu.model
+        ? `<div>${escapeHtml(tu.model)} + ${escapeHtml(tu.guard_model || '')}</div><div>${tu.total_tokens || 0} tokens · ~$${(tu.estimated_cost_usd || 0).toFixed(4)}</div><div>${tm.total ? Math.round(tm.total) + 's' : ''}${tu.cached_listing_results ? ' · reused listing results' : ''}</div>`
+        : '';
+
+      // Red flags (text, chat, photos). Investigator facts are shown in their own card.
+      const audit = data.scam_audit || {};
+      const riskPill = document.getElementById('riskTierPill');
+      const tier = audit.risk_tier || 'LOW';
+      riskPill.textContent = `${tier} risk`;
+      riskPill.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full ' + (tier === 'HIGH' ? 'bg-rose-100 text-rose-800' : tier === 'MEDIUM' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800');
+
+      const vaBox = document.getElementById('visionAuditBox');
+      const va = audit.vision_audit;
+      if (va) {
+        const isFake = va.visual_verdict === 'CLEAR_FAKE' || !va.object_present || !va.matches_title;
+        const isSusp = va.visual_verdict === 'SUSPICIOUS';
+        vaBox.className = 'rounded-xl border p-3.5 space-y-2 ' + (isFake ? 'bg-rose-50 border-rose-200' : isSusp ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200');
+        vaBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2"><span class="text-xs font-bold">Photo check</span><span class="text-[11px] font-bold">${escapeHtml(va.visual_verdict)}</span></div>
+          <div class="text-xs">Item shown: <b>${va.object_present ? 'yes' : 'no'}</b> · Matches listing: <b>${va.matches_title ? 'yes' : 'no'}</b> · Origin: <b>${escapeHtml(va.photo_origin)}</b></div>
+          ${(va.visual_red_flags || []).length ? `<ul class="list-disc pl-4 text-xs">${va.visual_red_flags.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>` : ''}`;
+        vaBox.classList.remove('hidden');
+      } else { vaBox.classList.add('hidden'); vaBox.innerHTML = ''; }
+
+      const signals = (audit.active_fraud_signals || []).filter(s => s.source !== 'EVIDENCE')
+        .sort((x, y) => (y.severity === 'HARD') - (x.severity === 'HARD'));
+      const outOfScope = data.verdict === 'OUT_OF_SCOPE';  // not a purchase: no flags, price or checks to show
+      document.getElementById('detailsGrid').classList.toggle('hidden', outOfScope);
+      document.getElementById('fraudSignalsList').innerHTML = outOfScope ? '' : signals.length
+        ? signals.map(signalCard).join('')
+        : `<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-800">No red flags in the ${data.stage === 'CONVERSATION' ? 'listing or the chat' : 'listing text'}.</div>`;
+
+      const dismissed = audit.dismissed_signals || [];
+      const dBox = document.getElementById('dismissedBox');
+      if (dismissed.length) {
+        document.getElementById('dismissedSummary').textContent = `${dismissed.length} flag${dismissed.length === 1 ? '' : 's'} checked and dismissed`;
+        const why = { NEGATED: 'the seller refuses or warns against this', REPORTED_OR_HYPOTHETICAL: 'only mentioned, not asked for' };
+        document.getElementById('dismissedList').innerHTML = dismissed.map(s => `
+          <div class="border-l-2 border-slate-300 pl-2"><span class="font-semibold">${escapeHtml(s.rule_id)}</span> — "${escapeHtml(s.quote)}"
+            <div class="text-slate-500">${escapeHtml(why[s.verification] || 'quote not found where the model said it was')}</div></div>`).join('');
+        dBox.classList.remove('hidden');
+      } else dBox.classList.add('hidden');
+
+      const questions = data.inspection_questions || [];
+      document.getElementById('inspectionList').innerHTML = questions.length
+        ? questions.map(q => `<li>${escapeHtml(q)}</li>`).join('') : '<li class="text-slate-400">No additional checks.</li>';
+
+      const dmCard = document.getElementById('dmCard');
+      if (data.negotiation_dm) { document.getElementById('negotiationDmText').textContent = data.negotiation_dm; dmCard.classList.remove('hidden'); }
+      else dmCard.classList.add('hidden');
+
+      // Price
+      const bench = data.retail_benchmark || {};
+      const mcpPill = document.getElementById('mcpStatusPill');
+      const webUsed = (bench.queries_tried || []).some(q => String(q).startsWith('web_search:'));
+      if (bench.mcp_status === 'OK' && !webUsed) { mcpPill.textContent = 'Shop MCP'; mcpPill.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800'; }
+      else if (bench.retail_median != null) { mcpPill.textContent = 'Google price'; mcpPill.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800'; }
+      else { mcpPill.textContent = 'No price found'; mcpPill.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700'; }
+      document.getElementById('retailMedianVal').textContent = formatMoney(bench.retail_median);
+      document.getElementById('fairUsedRangeVal').textContent = (bench.fair_used_min != null && bench.fair_used_max != null) ? `${formatMoney(bench.fair_used_min)}–${formatMoney(bench.fair_used_max)}` : '—';
+      document.getElementById('priceAssessmentVal').textContent = (bench.price_assessment || 'UNKNOWN').replace(/_/g, ' ');
+      document.getElementById('priceReasoning').textContent = bench.price_reasoning || '';
+      document.getElementById('queriesTriedRow').textContent = (bench.queries_tried && bench.queries_tried.length) ? 'Searched: ' + bench.queries_tried.join(' → ') : '';
+
+      const products = bench.products || [];
+      document.getElementById('productsList').innerHTML = products.length ? products.map((p, idx) => `
+        <div class="rounded-xl border border-slate-200 p-3 flex gap-3 items-start">
+          ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}" class="w-14 h-14 rounded-lg object-cover bg-slate-100 shrink-0" />` : `<div class="w-14 h-14 rounded-lg bg-slate-100 shrink-0"></div>`}
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-start justify-between gap-2">
+              <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold hover:text-brand-600 line-clamp-2">${escapeHtml(p.title)}</a>
+              <span class="text-sm font-bold shrink-0">${formatMoney(p.price)}</span>
+            </div>
+            <div class="text-xs text-slate-500">${escapeHtml(p.merchant)} · ${escapeHtml(p.match_quality)}</div>
+            ${p.merchant_domain
+              ? `<button type="button" onclick='openCheckoutModal(${idx})' class="mt-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-brand-600 text-white text-xs font-semibold">Approve &amp; Create Shopify Checkout</button>`
+              : `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-xs font-semibold text-brand-700 hover:underline">View retail reference →</a>`}
+          </div>
+        </div>`).join('') : `<div class="rounded-xl bg-slate-50 p-3 text-sm text-slate-500">No new-retail alternatives found.</div>`;
+      window.__vouchProducts = products;
+
+      renderInvestigation(data.investigation);
+      renderReplyCard(data);
+    }
+
+    const TOOL_LABELS = { web_search: 'Web search', lookup_domain: 'Domain age', check_url_reputation: 'Google Web Risk', fetch_page: 'Read page', decode_vin: 'VIN decode' };
+    function renderInvestigation(inv) {
+      const card = document.getElementById('investigationCard');
+      if (!inv || !inv.steps || inv.steps.length === 0) { card.classList.add('hidden'); return; }
+      const styles = {
+        LIKELY_FRAUD: ['Likely fraud', 'bg-rose-600 text-white'], SUSPICIOUS: ['Suspicious', 'bg-amber-500 text-white'],
+        ESTABLISHED: ['Checks out', 'bg-emerald-600 text-white'], NO_EVIDENCE: ['Nothing conclusive', 'bg-slate-200 text-slate-800'],
+        NOTHING_TO_CHECK: ['Nothing to check', 'bg-slate-200 text-slate-800'],
+      };
+      const [label, cls] = styles[inv.assessment] || [inv.assessment, 'bg-slate-200 text-slate-800'];
+      const pill = document.getElementById('investigationPill');
+      pill.textContent = `${label} · ${inv.steps.length} checks · ${Math.round(inv.seconds || 0)}s`;
+      pill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full ' + cls;
+      document.getElementById('investigationSummary').textContent = inv.summary || '';
+
+      // Raw facts from the tools, as observations (no scores).
+      const facts = inv.facts || {};
+      const items = [];
+      for (const [d, v] of Object.entries(facts.domains || {})) {
+        if (v.age_days == null) continue;
+        const yrs = v.age_days / 365;
+        items.push({ tone: v.age_days < 365 ? 'rose' : v.age_days < 1095 ? 'amber' : 'emerald',
+          text: `<b>${escapeHtml(d)}</b> was registered ${escapeHtml(v.registered || '')} (${v.age_days < 365 ? v.age_days + ' days' : yrs.toFixed(1) + ' years'} ago)` });
+      }
+      for (const d of facts.domains_not_found || []) items.push({ tone: 'amber', text: `No public registration record for <b>${escapeHtml(d)}</b>` });
+      for (const f of facts.flagged_urls || []) items.push({ tone: 'rose', text: `Google Web Risk flags <b>${escapeHtml(f.url)}</b>` });
+      for (const c of facts.complaints_verified || []) items.push({ tone: 'rose', text: `Fraud report about <b>${escapeHtml(c.entity || '')}</b> (${escapeHtml(c.source_title || '')})` });
+      for (const f of inv.findings || []) {
+        if (!f.fact) continue;
+        const w = String(f.weight || '').toUpperCase();
+        if (w === 'NEUTRAL') continue;
+        items.push({ tone: w === 'RED_FLAG' ? 'rose' : w === 'REASSURING' ? 'emerald' : 'amber', text: escapeHtml(f.fact) });
+      }
+      const toneCls = { rose: 'bg-rose-50 text-rose-900 border-rose-200', amber: 'bg-amber-50 text-amber-900 border-amber-200', emerald: 'bg-emerald-50 text-emerald-900 border-emerald-200' };
+      document.getElementById('investigationEvidence').innerHTML = items.slice(0, 8).map(i =>
+        `<div class="text-xs rounded-lg px-2.5 py-1.5 border ${toneCls[i.tone]}">${i.text}</div>`).join('');
+
+      document.getElementById('investigationStepsLabel').textContent = `Show all ${inv.steps.length} checks`;
+      document.getElementById('investigationSteps').innerHTML = inv.steps.map(st => {
+        const arg = Object.values(st.args || {})[0] || '';
+        const sources = (st.sources || []).slice(0, 4).map(src => `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="underline text-brand-700">${escapeHtml(src.title || 'source')}</a>`).join(' · ');
+        return `<li class="flex gap-2">
+          <span class="shrink-0 w-5 h-5 rounded-full ${st.ok ? 'bg-slate-900 text-white' : 'bg-slate-300 text-slate-700'} flex items-center justify-center text-[10px] font-bold">${st.n}</span>
+          <div class="min-w-0"><div><span class="font-semibold">${escapeHtml(TOOL_LABELS[st.tool] || st.tool)}</span> <span class="text-slate-500 break-all">${escapeHtml(arg)}</span></div>
+            <div class="text-slate-700 break-words">${escapeHtml(st.result_brief)}</div>
+            ${sources ? `<div class="text-slate-500">Sources: ${sources}</div>` : ''}</div></li>`;
+      }).join('');
+      card.classList.remove('hidden');
+    }
+
+    function copyDM() {
+      navigator.clipboard.writeText(document.getElementById('negotiationDmText').textContent).then(() => {
+        const btn = document.getElementById('copyDmBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy DM'; }, 1500);
+      }).catch(() => {});
+    }
+
+    // ------------------------------------------------------------------
+    // HITL checkout
+    // ------------------------------------------------------------------
+    function openCheckoutModal(idx) {
+      const p = (window.__vouchProducts || [])[idx];
+      if (!p) return;
+      selectedCheckoutProduct = p;
+      document.getElementById('modalItemTitle').textContent = p.title;
+      document.getElementById('modalMerchant').textContent = p.merchant;
+      document.getElementById('modalPrice').textContent = formatMoney(p.price);
+      const box = document.getElementById('checkoutResultBox');
+      box.classList.add('hidden'); box.innerHTML = '';
+      document.getElementById('confirmCheckoutBtn').disabled = false;
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+    function closeCheckoutModal() { document.getElementById('checkoutModal').classList.add('hidden'); selectedCheckoutProduct = null; }
+    async function confirmCheckout() {
+      if (!selectedCheckoutProduct) return;
+      const btn = document.getElementById('confirmCheckoutBtn');
+      const box = document.getElementById('checkoutResultBox');
+      btn.disabled = true; btn.textContent = 'Creating Checkout...';
+      try {
+        const p = selectedCheckoutProduct;
+        const resp = await fetch('/api/checkout', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product_id: p.product_id, variant_id: p.variant_id || null, merchant_domain: p.merchant_domain || null,
+            merchant: p.merchant, title: p.title, price: p.price, fallback_url: p.url, quantity: 1, user_confirmed: true })
+        });
+        const res = await resp.json();
+        if (!resp.ok) throw new Error(res.detail || 'Checkout creation failed');
+        box.classList.remove('hidden');
+        if (res.continue_url) {
+          box.className = 'rounded-xl p-3.5 text-sm space-y-2 bg-emerald-50 border border-emerald-200 text-emerald-900';
+          box.innerHTML = `<div class="font-semibold">${escapeHtml(res.message)}</div><a href="${escapeHtml(res.continue_url)}" target="_blank" rel="noopener noreferrer" class="inline-block px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Open Live Checkout URL →</a>`;
+        } else {
+          box.className = 'rounded-xl p-3.5 text-sm bg-amber-50 border border-amber-200 text-amber-900';
+          box.textContent = res.message || 'Checkout URL unavailable.';
+        }
+      } catch (err) {
+        box.classList.remove('hidden');
+        box.className = 'rounded-xl p-3.5 text-sm bg-rose-50 border border-rose-200 text-rose-900';
+        box.textContent = 'Error: ' + err.message;
+      } finally {
+        btn.disabled = false; btn.textContent = 'Confirm & Open Checkout';
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Boot
+    // ------------------------------------------------------------------
+    setComposerSpeaker('seller');
+    loadThreads();
+    renderAll();
+  </script>
+</body>
+</html>

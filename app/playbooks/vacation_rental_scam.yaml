@@ -1,0 +1,27 @@
+id: vacation_rental_scam
+name: Vacation rental scam
+one_liner: A fake host advertises a holiday home and asks to be paid outside the booking platform.
+applies_when: Booking a vacation home, cabin or short-term rental, especially when the host moves the conversation off the platform.
+stages:
+  hook: An attractive place at a good price for popular dates.
+  trust: Photos copied from a real listing, a friendly host, a "discount" for booking directly.
+  pressure: Other guests want the same dates.
+  payment: Wire, Zelle or another payment app, paid directly to the host instead of through the platform.
+tells:
+  - {text: Asks to communicate or pay outside the booking platform, weight: hard}
+  - {text: Asks for payment by wire, Zelle, gift card or crypto, weight: hard}
+  - {text: The same photos appear on another listing with a different host, weight: hard}
+  - {text: Price much lower than similar rentals, weight: soft}
+required_checks:
+  - {tool: reverse_image_search, why: Photos copied from another listing mean the host doesn't control the property.}
+  - {tool: lookup_domain, why: A private booking site that is only weeks old is a warning sign.}
+  - {tool: web_search, why: Search the property and host for reports.}
+next_steps:
+  before_paying:
+    - Book and pay only through the platform, which protects your payment.
+    - Pay by credit card if booking directly with a property company.
+  if_already_paid:
+    - Contact your bank or card company today to dispute the payment.
+    - Report it to the platform and ReportFraud.ftc.gov.
+sources:
+  - {title: "FTC: Getting a vacation rental? Watch out for scams", url: "https://consumer.ftc.gov/consumer-alerts/2018/07/getting-vacation-rental-watch-out-scams"}

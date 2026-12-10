@@ -1,0 +1,32 @@
+id: puppy_scam
+name: Puppy or pet sale scam
+one_liner: A "breeder" sells a pet that does not exist, then keeps adding shipping, crate or insurance fees.
+applies_when: Selling a puppy, kitten or other pet, usually shipped to the buyer.
+stages:
+  hook: A breeder website, social post or ad shows a purebred puppy at a low or "rehoming" price, sometimes free with only shipping to pay.
+  trust: A professional-looking site, AKC or vet-check claims, testimonials and puppy photos that are usually stolen from real breeders.
+  pressure: Other families are interested; a deposit holds the puppy; the puppy is already with the "pet transport company" and will be held unless a fee is paid today.
+  payment: Zelle, Cash App, Venmo friends-and-family, gift cards, wire or crypto, then a chain of new fees (crate, insurance, vaccination, airline "pet tax").
+tells:
+  - {text: Refuses a live video call or an in-person visit to see the puppy, weight: hard}
+  - {text: Asks for payment by gift card, crypto, wire or a payment app with no buyer protection, weight: hard}
+  - {text: A new fee appears after the first payment (shipping, crate, insurance, vaccination), weight: hard}
+  - {text: The same puppy photos appear on other breeders' websites, weight: hard}
+  - {text: Price far below the breed's usual price, or "free, just pay shipping", weight: soft}
+  - {text: The breeder's website is only weeks or months old, weight: soft}
+required_checks:
+  - {tool: reverse_image_search, why: A puppy photo found on another breeder's site means the seller is not showing their own puppy.}
+  - {tool: lookup_domain, why: A young website claiming years of breeding is a strong warning.}
+  - {tool: web_search, why: Look for the breeder's name, site, email or phone on PetScams.com, BBB Scam Tracker and forums.}
+next_steps:
+  before_paying:
+    - Ask for a live video call with the puppy and today's date written on paper.
+    - Prefer a local breeder or shelter where you pick the puppy up in person.
+    - Never pay by gift card, crypto, wire or a friends-and-family payment app.
+  if_already_paid:
+    - Contact your bank or payment app today, report fraud and ask them to stop or reverse the payment.
+    - Stop paying new fees; each new fee is part of the same scam.
+    - Report it at ReportFraud.ftc.gov, ic3.gov and PetScams.com.
+sources:
+  - {title: BBB study on puppy scams, url: "https://www.bbb.org/all/scamstudies/puppy-scams/puppy-scams-full-study"}
+  - {title: PetScams.com scam website list, url: "https://petscams.com/category/puppy-scammer-list/"}
