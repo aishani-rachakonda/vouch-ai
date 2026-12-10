@@ -16,7 +16,7 @@ import random
 import re
 import threading
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import httpx
 
@@ -355,15 +355,22 @@ class GeminiLLMClient:
         function_declarations: List[Dict[str, Any]],
         usage: Optional[TokenUsageAccumulator] = None,
         temperature: float = 0.1,
+        on_thought: Optional[Callable[[str], None]] = None,
     ) -> Tuple[List[Dict[str, Any]], str, Dict[str, Any]]:
-        """Execute one turn of a Gemini function-calling conversation."""
+        """Execute one turn of a Gemini function-calling conversation.
+
+        With on_thought, Gemini also returns short summaries of its thinking; each is passed to
+        on_thought and kept out of the returned text."""
+        thinking: Dict[str, Any] = {"thinkingLevel": "low"}
+        if on_thought is not None:
+            thinking["includeThoughts"] = True
         payload: Dict[str, Any] = {
             "systemInstruction": {"parts": [{"text": system_prompt}]},
             "contents": contents,
             "tools": [{"functionDeclarations": function_declarations}],
             "generationConfig": {
                 "temperature": temperature,
-                "thinkingConfig": {"thinkingLevel": "low"},
+                "thinkingConfig": thinking,
             },
         }
         data = await self._post(payload)
@@ -381,6 +388,9 @@ class GeminiLLMClient:
                 continue
             if "functionCall" in part:
                 function_calls.append(part["functionCall"])
+            elif part.get("thought"):
+                if on_thought is not None and str(part.get("text") or "").strip():
+                    on_thought(str(part["text"]).strip())
             elif "text" in part:
                 text_chunks.append(part["text"])
         return function_calls, "".join(text_chunks).strip(), model_content

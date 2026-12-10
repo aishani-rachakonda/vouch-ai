@@ -160,6 +160,8 @@
             <p class="text-xs text-slate-500">Auditing the text, investigating the seller (web, domain age, Google Web Risk), and checking the price. About a minute.</p>
           </div>
         </div>
+        <!-- Live: each step, tool call and reasoning note as it happens -->
+        <ol id="liveTrace" class="hidden mt-3 pt-3 border-t border-slate-200 space-y-1 text-xs max-h-80 overflow-y-auto thin-scroll"></ol>
       </section>
 
       <section id="errorBanner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-sm"></section>
@@ -181,6 +183,10 @@
               <!-- What Vouch found about the seller (facts from its lookups) -->
               <div id="investigationEvidence" class="hidden flex flex-col gap-1.5 pt-1"></div>
               <div id="fraudSignalsList" class="space-y-2.5 pt-2"></div>
+              <details id="reasoningDetails" class="hidden group pt-1">
+                <summary class="cursor-pointer text-xs font-semibold text-slate-700 inline-flex items-center gap-1"><span class="group-open:rotate-90 transition">›</span> <span id="reasoningLabel">Show How Vouch Decided</span></summary>
+                <ol id="reasoningTrace" class="mt-2 space-y-1 text-xs"></ol>
+              </details>
               <details id="investigationDetails" class="hidden group pt-1">
                 <summary class="cursor-pointer text-xs font-semibold text-slate-700 inline-flex items-center gap-1"><span class="group-open:rotate-90 transition">›</span> <span id="investigationStepsLabel">Show All Checks</span></summary>
                 <ol id="investigationSteps" class="mt-2 space-y-2 text-xs"></ol>
@@ -540,6 +546,7 @@
       }
       const isPending = pendingIds.has(state.id);
       document.getElementById('loadingBanner').classList.toggle('hidden', !isPending);
+      renderLiveTrace(isPending ? state : null);
       setControlsDisabled(isPending);
       hideError();
       renderChat();
@@ -793,6 +800,31 @@
       if (t === state) renderPlain(t);
     }
 
+    // How Vouch got to its answer: steps, tool calls, results and short reasoning notes, in order.
+    function traceItem(e) {
+      const txt = escapeHtml(String(e.text || '').replace(/\*\*/g, ''));
+      if (e.kind === 'step') return `<li class="flex gap-2 font-semibold text-slate-900"><span class="shrink-0 w-3 text-brand-700">●</span><span>${txt}</span></li>`;
+      if (e.kind === 'done') return `<li class="flex gap-2 text-slate-800"><span class="shrink-0 w-3 text-emerald-700">✓</span><span>${txt}</span></li>`;
+      if (e.kind === 'tool') return `<li class="flex gap-2 pl-5 font-mono text-brand-800"><span class="shrink-0">→</span><span class="break-all">${txt}</span></li>`;
+      if (e.kind === 'result') return `<li class="flex gap-2 pl-9 text-slate-600"><span class="shrink-0">↳</span><span class="break-words">${txt}</span></li>`;
+      if (e.kind === 'thought') {
+        // Gemini's thought summary: a bold title line, then a few sentences. Show the title and a short preview.
+        const raw = String(e.text || '');
+        const m = /^\s*\*\*(.+?)\*\*\s*([\s\S]*)$/.exec(raw);
+        const head = m ? m[1] : '', body = (m ? m[2] : raw).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+        return `<li class="pl-5 text-slate-500 break-words"><span class="not-italic text-slate-400">Thinking:</span> ${head ? `<span class="font-semibold text-slate-600">${escapeHtml(head)}.</span> ` : ''}<span class="italic">${escapeHtml(body)}</span></li>`;
+      }
+      return '';
+    }
+    function traceHtml(trace) { return (trace || []).map(traceItem).join(''); }
+    function renderLiveTrace(t) {
+      const el = document.getElementById('liveTrace');
+      const tr = (t && t.liveTrace) || [];
+      el.classList.toggle('hidden', !tr.length);
+      el.innerHTML = traceHtml(tr);
+      el.scrollTop = el.scrollHeight;
+    }
+
     async function runAnalysis(title) {
       const t = state;                       // results go to this thread even if the user switches tabs
       if (!t.listing || pendingIds.has(t.id)) return;
@@ -806,8 +838,11 @@
       renderTabs(); renderChat();
       if (t === state) renderReplyCard(t.verdict);
       runPlain(t);  // in parallel with Vouch, so it adds no waiting
+      t.liveTrace = [];
+      if (t === state) renderLiveTrace(t);
       try {
-        const resp = await fetch('/api/thread/analyze', {
+        // Streamed: one JSON object per line, each step as it happens, then the final verdict.
+        const resp = await fetch('/api/thread/analyze/stream', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ listing: t.listing, turns: t.turns, context: t.context })
         });
@@ -815,7 +850,25 @@
           const err = await resp.json().catch(() => ({ detail: resp.statusText }));
           throw new Error(err.detail || 'Analysis request failed');
         }
-        const data = await resp.json();
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = '', data = null;
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          let nl;
+          while ((nl = buf.indexOf('\n')) >= 0) {
+            const line = buf.slice(0, nl).trim(); buf = buf.slice(nl + 1);
+            if (!line) continue;
+            const ev = JSON.parse(line);
+            if (ev.kind === 'final') data = ev.verdict;
+            else if (ev.kind === 'error') throw new Error(ev.text || 'Analysis failed');
+            else { t.liveTrace.push(ev); if (t === state) renderLiveTrace(t); }
+          }
+        }
+        if (!data) throw new Error('The check stopped before it finished. Try again.');
+        data.trace = t.liveTrace;
         t.verdict = data;
         t.context = data.context || null;
         t.title = titleFor(t);
@@ -824,6 +877,7 @@
         if (t === state) showError('Error: ' + err.message);
       } finally {
         pendingIds.delete(t.id);
+        t.liveTrace = null;  // kept with the verdict (verdict.trace) once the check finishes
         saveState();
         if (t === state) renderAll(); else renderTabs();
       }
@@ -1215,6 +1269,12 @@
       window.__vouchProducts = products;
 
       renderInvestigation(data.investigation, data);
+      const rd = document.getElementById('reasoningDetails');
+      const tr = data.trace || [];
+      rd.classList.toggle('hidden', !tr.length);
+      if (!tr.length) rd.open = false;
+      document.getElementById('reasoningTrace').innerHTML = traceHtml(tr);
+      document.getElementById('reasoningLabel').textContent = `Show How Vouch Decided (${tr.length} Steps)`;
       renderReplyCard(data);
     }
 

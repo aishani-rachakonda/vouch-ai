@@ -43,7 +43,7 @@ from app.schemas import (
     ThreadContext,
     VisionAuditResult,
 )
-from app import playbook
+from app import playbook, progress
 from app.investigator import PLATFORM_DOMAINS, investigate
 from app.tools import registrable_domain
 from app.verifier import verify_signals
@@ -1088,6 +1088,7 @@ async def analyze_thread(
     # 1. Normalize listing intent
     # 1b. Scam playbooks, matched alongside extraction (re-matched on every call: a chat can change the picture)
     t0 = time.perf_counter()
+    progress.emit("step", "Reading the listing" + (" and the chat" if turns else ""))
     async def _extract():
         if cached and cached.extracted:
             return cached.extracted
@@ -1096,14 +1097,23 @@ async def analyze_thread(
         _extract(), playbook.match_playbooks(listing, turns, llm_client, usage)
     )
     timings["extract"] = round(time.perf_counter() - t0, 2)
+    progress.emit("done", f"Item: {extracted.product_name}" if extracted.is_purchase else "This isn't a purchase listing")
+    for pb in playbooks:
+        progress.emit("done", f"Matches a known scam pattern: {pb.name}")
     if not extracted.is_purchase:
         timings["total"] = round(time.perf_counter() - t_start, 2)
         return out_of_scope_verdict(listing, extracted, turns, usage, llm_client.model, timings)
     hint = playbook.auditor_hint(playbooks)
 
     # 2. Parallel fan-out
+    STARTED = {"listing_audit": "Checking the listing text for red flags",
+               "pricing": "Pricing it against stores and similar listings",
+               "conversation_audit": "Reading the seller's messages for red flags",
+               "investigate": "Investigating the seller and anyone they name"}
+
     async def _timed(name: str, coro):
         t = time.perf_counter()
+        progress.emit("step", STARTED.get(name, name))
         try:
             return await coro
         finally:
@@ -1137,9 +1147,22 @@ async def analyze_thread(
             inv.seller_turns_seen = seller_turn_count
             return inv
         investigation_task = _timed("investigate", _investigate())
+    if cached:
+        progress.emit("done", "Reusing the earlier checks of this listing; only the chat is new")
     listing_audit_raw, benchmark, conversation_raw, investigation = await asyncio.gather(
         listing_audit_task, benchmark_task, conversation_task, investigation_task
     )
+    n_list = len(listing_audit_raw.active_fraud_signals)
+    progress.emit("done", f"Listing text: {n_list} possible red flag{'' if n_list == 1 else 's'}")
+    if conversation_raw is not None:
+        n_chat = len(conversation_raw.active_fraud_signals)
+        progress.emit("done", f"Seller's messages: {n_chat} possible red flag{'' if n_chat == 1 else 's'}")
+    if benchmark.fair_used_min is not None and benchmark.fair_used_max is not None:
+        progress.emit("done", f"Price: fair used range ${benchmark.fair_used_min:,.0f}–${benchmark.fair_used_max:,.0f}, "
+                              f"asking ${listing.asking_price:,.0f} ({benchmark.price_assessment.replace('_', ' ').lower()})")
+    if investigation is not None and investigation.steps:
+        progress.emit("done", f"Seller check: {len(investigation.steps)} lookups, "
+                              f"{investigation.assessment.replace('_', ' ').lower()}")
 
     # 3. Critic pass: label each flag PRESENT / NEGATED / REPORTED (cached listing flags keep their labels)
     t0 = time.perf_counter()
@@ -1154,6 +1177,8 @@ async def analyze_thread(
     if conversation_raw is not None:
         to_verify.extend(conversation_raw.active_fraud_signals)
     if to_verify:
+        progress.emit("step", f"Double-checking {len(to_verify)} flagged quote{'' if len(to_verify) == 1 else 's'} "
+                              "(does the seller really ask for it?)")
         verified = await verify_signals(
             to_verify, llm=llm_client, usage=usage, listing_source=listing_source, turns=turns
         )
@@ -1194,6 +1219,7 @@ async def analyze_thread(
 
     # 5. Judge: verdict + explanation + next message
     t0 = time.perf_counter()
+    progress.emit("step", "Weighing all the evidence for a verdict")
     synth = await run_verdict_synthesizer(
         listing=listing,
         extracted=extracted,
@@ -1210,6 +1236,8 @@ async def analyze_thread(
     )
     timings["synthesize"] = round(time.perf_counter() - t0, 2)
     timings["total"] = round(time.perf_counter() - t_start, 2)
+    progress.emit("done", {"RUN_BUY_NEW": "Verdict: Run, likely a scam", "BUY_USED": "Verdict: Looks Legit"}.get(
+        synth["verdict"], "Verdict: " + synth["verdict"].replace("_", " ").title()))
 
     token_usage = usage.to_dict(model=llm_client.model)
     token_usage["guard_model"] = get_settings().guard_model

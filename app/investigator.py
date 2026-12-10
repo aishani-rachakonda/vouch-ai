@@ -20,7 +20,7 @@ import time
 from typing import Any, Dict, List, Optional, Sequence, Set
 from urllib.parse import urlparse
 
-from app import tools
+from app import progress, tools
 from app.config import get_settings
 from app.llm_client import GeminiLLMClient, TokenUsageAccumulator, extract_json_object
 from app import playbook
@@ -97,6 +97,16 @@ TOOL_DECLARATIONS = [
     {"name": "decode_vin", "description": "Decode a 17-character VIN into year, make, and model using NHTSA.",
      "parameters": {"type": "OBJECT", "properties": {"vin": {"type": "STRING"}}, "required": ["vin"]}},
 ]
+
+
+TOOL_NAMES = {"web_search": "Web search", "lookup_domain": "Domain age", "check_url_reputation": "Google Web Risk",
+              "fetch_page": "Read page", "decode_vin": "VIN decode", "reverse_image_search": "Reverse image search"}
+
+
+def _call_text(name: str, args: Dict[str, Any]) -> str:
+    """How a tool call reads in the live progress, e.g. 'Domain age: premierautoshipping.com'."""
+    arg = next(iter(args.values()), "") if args else ""
+    return f"{TOOL_NAMES.get(name, name)}: {str(arg)[:160]}" if arg else TOOL_NAMES.get(name, name)
 
 
 def _brief(tool: str, result: Dict[str, Any]) -> str:
@@ -289,8 +299,11 @@ async def investigate(
     raw_results: List[Dict[str, Any]] = []
     seller_sites = {d for d in (tools.registrable_domain(u) for u in artifacts["urls"]) if d}
     t_photos = time.perf_counter()
+    if listing.images:
+        progress.emit("tool", f"Reverse image search: {len(listing.images)} listing photo(s)", tool="reverse_image_search")
     photo_results = await search_photos(listing, seller_sites) if listing.images else []
     for r in photo_results:
+        progress.emit("result", _brief("reverse_image_search", r)[:300], tool="reverse_image_search")
         steps.append(InvestigationStep(
             n=len(steps) + 1, tool="reverse_image_search", args={"photo": str(r["photo"])}, ok=bool(r.get("ok")),
             result_brief=_brief("reverse_image_search", r)[:300],
@@ -300,6 +313,7 @@ async def investigate(
     t_start = time.perf_counter()
 
     def _append(name: str, args: Dict[str, Any], result: Dict[str, Any], seconds: float, forced: bool = False) -> None:
+        progress.emit("result", _brief(name, result)[:300], tool=name)
         steps.append(InvestigationStep(
             n=len(steps) + 1, tool=name, args={k: str(v)[:200] for k, v in args.items()},
             ok=bool(result.get("ok")), result_brief=_brief(name, result)[:300],
@@ -309,6 +323,7 @@ async def investigate(
         raw_results.append({"tool": name, "args": args, "result": result})
 
     async def _timed_tool(name: str, args: Dict[str, Any]):
+        progress.emit("tool", _call_text(name, args), tool=name)
         t0 = time.perf_counter()
         result = await _run_tool(name, args, llm, usage)
         return result, time.perf_counter() - t0
@@ -342,7 +357,7 @@ async def investigate(
         for _ in range(max_calls + 2):
             calls, text, model_content = await llm.generate_turn_with_tools(
                 system_prompt=system, contents=contents, function_declarations=TOOL_DECLARATIONS,
-                usage=usage, temperature=0.0,
+                usage=usage, temperature=0.0, on_thought=lambda t: progress.emit("thought", t),
             )
             contents.append(model_content)
             if not calls:

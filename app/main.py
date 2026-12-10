@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import json
 import logging
 import time
 from collections import defaultdict, deque
@@ -10,7 +12,7 @@ from typing import Deque, Dict, Optional
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.agents import BINARY_VERDICTS, analyze_listing, analyze_thread
@@ -18,7 +20,7 @@ from app.chat import parse_chat
 from app.config import get_settings
 from app.llm_client import GeminiLLMClient, TokenUsageAccumulator
 from app.plain_llm import plain_answer
-from app import tools
+from app import progress, tools
 from app.mcp_client import shop_mcp_client
 from app.schemas import (
     ChatParseRequest,
@@ -59,7 +61,7 @@ app.add_middleware(
 
 # Per-IP sliding-window limit on the paid endpoints (LLM + search calls).
 # In-memory, so it is per Cloud Run instance: a cost guard, not a security boundary.
-_LIMITED_PATHS = ("/api/analyze", "/api/thread/analyze", "/api/chat/parse", "/api/plain-verdict")
+_LIMITED_PATHS = ("/api/analyze", "/api/thread/analyze", "/api/thread/analyze/stream", "/api/chat/parse", "/api/plain-verdict")
 _hits: Dict[str, Deque[float]] = defaultdict(deque)
 
 
@@ -182,6 +184,37 @@ async def api_plain_verdict(req: ThreadAnalyzeRequest) -> dict:
                                          binary=BINARY_VERDICTS, usage=usage)
     return {"verdict": verdict, "reason": reason, "stage": "CONVERSATION" if req.turns else "LISTING",
             "token_usage": usage.to_dict(model=llm.model), "seconds": round(time.perf_counter() - t0, 1)}
+
+
+@app.post("/api/thread/analyze/stream")
+async def api_thread_analyze_stream(req: ThreadAnalyzeRequest) -> StreamingResponse:
+    """Same analysis as /api/thread/analyze, streamed as one JSON object per line: each step,
+    tool call and short reasoning note as it happens, then {"kind": "final", "verdict": ...}."""
+    queue: asyncio.Queue = asyncio.Queue()
+
+    async def run() -> None:
+        progress.set_sink(queue.put_nowait)  # set inside the task: its context reaches every sub-task
+        try:
+            verdict = await analyze_thread(req.listing, turns=req.turns, context=req.context)
+            queue.put_nowait({"kind": "final", "verdict": json.loads(verdict.model_dump_json())})
+        except Exception as exc:
+            logger.exception("Thread analysis failed: %s", exc)
+            queue.put_nowait({"kind": "error", "text": f"Analysis failed: {exc}"})
+
+    async def lines():
+        task = asyncio.create_task(run())
+        try:
+            while True:
+                event = await queue.get()
+                yield json.dumps(event) + "\n"
+                if event["kind"] in ("final", "error"):
+                    break
+        finally:
+            if not task.done():
+                task.cancel()
+
+    return StreamingResponse(lines(), media_type="application/x-ndjson",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 @app.post("/api/chat/parse", response_model=ChatParseResponse)
