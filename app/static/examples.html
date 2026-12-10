@@ -94,7 +94,7 @@
             <tr class="border-b border-slate-200">
               <th class="caps text-left px-6 py-3">Examples</th>
               <th class="caps text-right px-3 py-3">Cases</th>
-              <th class="caps text-right px-3 py-3">Accuracy<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
+              <th class="caps text-right px-3 py-3">Correct<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
               <th class="caps text-right px-3 py-3">Scams Caught<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
               <th class="caps text-right px-6 py-3">Honest Sellers Accused<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
             </tr>
@@ -105,10 +105,6 @@
     </section>
 
     <div id="sets" class="space-y-8"></div>
-
-    <footer class="rounded-xl border bg-white p-5 text-xs text-slate-600 space-y-1.5">
-      <p>Plain Gemini's answer is its majority across 3 runs. Facts were recorded in December 2026; live pages change over time.</p>
-    </footer>
   </main>
 
   <script>
@@ -167,16 +163,16 @@
       const pair = (v, p, strong) => `<span class="${strong ? 'font-semibold text-slate-900' : ''}">${v}</span>${p == null ? '' : ` <span class="text-slate-400">·</span> <span class="text-slate-500">${p}</span>`}`;
       document.getElementById('scoreboard').innerHTML = DATA.sets.map(s => {
         const m = s.summary, [L, name, tests] = parts(s.title), hp = s.has_plain;
-        const acc = pair(`${pct(m.vouch_correct, m.n)}`, hp ? pct(m.plain_correct, m.n) : null, true);
+        const acc = pair(`${m.vouch_correct}/${m.n} <span class="text-slate-400 font-normal">(${pct(m.vouch_correct, m.n)})</span>`, hp ? `${m.plain_correct}/${m.n} <span class="text-slate-400">(${pct(m.plain_correct, m.n)})</span>` : null, true);
         const caught = m.scams ? pair(`${m.vouch_scams_blocked}/${m.scams}`, hp ? `${m.plain_scams_blocked}/${m.scams}` : null, true) : '<span class="text-slate-400">—</span>';
         const accused = m.honest ? pair(`${m.vouch_honest_accused}/${m.honest}`, hp ? `${m.plain_honest_accused}/${m.honest}` : null, true) : '<span class="text-slate-400">—</span>';
         return `
           <tr class="border-t border-slate-100 hover:bg-slate-50">
             <td class="px-6 py-3"><a href="#set-${s.key}" class="font-semibold hover:text-brand-700">${L ? L + '. ' : ''}${esc(name)}</a>${tests || !hp ? `<div class="text-xs text-slate-500">${esc(tests)}${hp ? '' : ' · No Plain-Gemini Run'}</div>` : ''}</td>
             <td class="px-3 py-3 text-right tabular-nums">${m.n}</td>
-            <td class="px-3 py-3 text-right tabular-nums">${acc}</td>
-            <td class="px-3 py-3 text-right tabular-nums">${caught}</td>
-            <td class="px-6 py-3 text-right tabular-nums">${accused}</td>
+            <td class="px-3 py-3 text-right tabular-nums whitespace-nowrap">${acc}</td>
+            <td class="px-3 py-3 text-right tabular-nums whitespace-nowrap">${caught}</td>
+            <td class="px-6 py-3 text-right tabular-nums whitespace-nowrap">${accused}</td>
           </tr>`;
       }).join('');
     }
