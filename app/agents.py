@@ -1058,6 +1058,10 @@ def out_of_scope_verdict(
     )
 
 
+# Verdicts that say the deal looks legitimate (binary mode uses only BUY_USED).
+LEGIT_VERDICTS = ("BUY_USED", "BUY_USED_VERIFY_IN_PERSON")
+
+
 async def analyze_thread(
     listing: ListingInput,
     turns: Sequence[ChatTurn] = (),
@@ -1262,14 +1266,24 @@ async def analyze_thread(
     token_usage["guard_model"] = get_settings().guard_model
     token_usage["cached_listing_results"] = bool(cached)
 
+    # Flags must agree with the verdict: when the judge, having weighed everything, says the deal
+    # looks legitimate, any flag still marked HARD is shown as a caution, not a red flag. (A Run
+    # verdict keeps its flags as they are.) The cached raw audit is untouched for the next call.
+    def _as_shown(audit):
+        if audit is None or synth["verdict"] not in LEGIT_VERDICTS:
+            return audit
+        return audit.model_copy(update={"active_fraud_signals": [
+            s.model_copy(update={"severity": "SOFT"}) if s.severity == "HARD" else s
+            for s in audit.active_fraud_signals]})
+
     return FinalVerdict(
         guardrail_triggered=None if synth.get("judged_by_model") else gate.trigger,
-        scam_audit=gate.combined_audit,
+        scam_audit=_as_shown(gate.combined_audit),
         retail_benchmark=benchmark,
         token_usage=token_usage,
         stage="CONVERSATION" if has_seller_turns else "LISTING",
-        listing_audit=gate.listing_audit,
-        conversation_audit=gate.conversation_audit,
+        listing_audit=_as_shown(gate.listing_audit),
+        conversation_audit=_as_shown(gate.conversation_audit),
         context=ThreadContext(
             listing_fingerprint=fp,
             extracted=extracted,

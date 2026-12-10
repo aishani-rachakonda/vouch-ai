@@ -1322,11 +1322,13 @@
         .sort((x, y) => (y.severity === 'HARD') - (x.severity === 'HARD'));
       const outOfScope = data.verdict === 'OUT_OF_SCOPE';  // not a purchase: no flags, price or checks to show
       document.getElementById('detailsGrid').classList.toggle('hidden', outOfScope);
-      document.getElementById('fraudSignalsList').innerHTML = outOfScope ? '' : signals.length
+      // Flag cards only on a legit verdict, where they are cautions. A Run verdict already says it is a
+      // scam, so red-flag cards would repeat it (the chat and listing highlights still mark the quotes).
+      const isRun = data.verdict === 'RUN_BUY_NEW';
+      document.getElementById('fraudSignalsList').innerHTML = outOfScope ? '' : (signals.length && !isRun)
         ? signals.map(signalCard).join('')
-        // No flags in the text. On a Run verdict, say plainly where the evidence came from instead
-        // (a green "no red flags" box there read as if the listing were fine).
-        : (data.verdict === 'RUN_BUY_NEW'
+        // On a Run verdict with no flags in the text, say plainly where the evidence came from.
+        : (isRun && !signals.length
           ? `<p class="text-xs text-slate-600 leading-relaxed"><span class="font-semibold text-slate-800">Why this needed more than reading the ad:</span> the ${data.stage === 'CONVERSATION' ? 'listing and the chat read' : 'listing reads'} like a normal sale. The evidence above came from looking up the seller, which plain Gemini can't do.</p>`
           : '');
 
