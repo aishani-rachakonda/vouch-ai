@@ -237,8 +237,8 @@
 
     <!-- ================= RIGHT: one tab per listing + its conversation ================= -->
     <aside id="copilotPanel" class="bg-white rounded-2xl border border-slate-200 flex flex-col lg:sticky lg:top-[4.5rem] lg:h-[calc(100vh-5.75rem)] min-h-[560px] overflow-hidden">
-      <!-- Tabs -->
-      <div class="border-b border-slate-200 bg-slate-50">
+      <!-- Tabs: shown only once at least one listing has been checked -->
+      <div id="threadBar" class="hidden border-b border-slate-200 bg-slate-50">
         <div class="flex items-center justify-between px-3 pt-2.5">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Your Checks</span>
           <button type="button" onclick="newThread()" class="text-[11px] font-semibold text-brand-700 hover:underline">+ New</button>
@@ -467,7 +467,10 @@
 
     function renderTabs() {
       const el = document.getElementById('threadTabs');
-      el.innerHTML = threads.slice().sort((a, b) => b.updatedAt - a.updatedAt).map(t => {
+      // Only listings that were checked (or are being checked) get a tab; no empty placeholder tabs.
+      const shown = threads.filter(t => t.verdict || pendingIds.has(t.id) || (t.turns || []).length);
+      document.getElementById('threadBar').classList.toggle('hidden', !shown.length);
+      el.innerHTML = shown.slice().sort((a, b) => b.updatedAt - a.updatedAt).map(t => {
         const v = t.verdict && VERDICT_STYLE[t.verdict.verdict];
         const active = t.id === activeId;
         const pending = pendingIds.has(t.id);
