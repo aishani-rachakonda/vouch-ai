@@ -70,23 +70,21 @@
       <a href="/" class="flex items-center gap-2.5">
         <div>
           <div class="vstamp"><span class="vstamp-t">Buyer's Copilot</span><span class="vstamp-w">Vouch</span><span class="vstamp-t">★ Cleared for Purchase ★</span></div>
-          <div class="text-[11px] text-slate-500">Examples &amp; Evaluation</div>
+          <div class="text-[11px] text-slate-500">Examples</div>
         </div>
       </a>
       <a href="/" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-brand-600 text-sm font-semibold">Open the App</a>
     </div>
-    <nav id="setNav" class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap gap-2.5 pt-3 pb-1"></nav>
   </header>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-12 space-y-8">
     <section class="rounded-xl border bg-white">
       <div class="p-6 space-y-2">
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Vouch vs. Plain Gemini, Case by Case</h1>
-        <p class="text-slate-600 max-w-3xl">Vouch (agents that look up the seller with real tools, then a judge) against Plain Gemini (the same model, given the same listing, price and chat, with no tools).</p>
+        <p class="text-slate-600 max-w-3xl">Vouch (agents that look up the seller with real tools, then a judge) against Plain Gemini (the same model, given the same listing, price and chat, with no tools). Both answer Run or Buy.</p>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
           <span class="caps">Verdicts</span>
-          <span class="tag t-run">Run</span><span class="tag t-caution">Caution</span><span class="tag t-verify">Verify in Person</span>
-          <span class="tag t-legit">Looks Legit / Buy</span><span class="tag t-over">Overpriced</span>
+          <span class="tag t-run">Run</span><span class="tag t-legit">Looks Legit / Buy</span>
           <span class="text-xs text-slate-500"><span class="mark ok">✓</span> Matches the Label · <span class="mark no">✗</span> Doesn't (a Reported Scam Needs Run)</span>
         </div>
       </div>
@@ -94,7 +92,7 @@
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-slate-200">
-              <th class="caps text-left px-6 py-3">Test Set</th>
+              <th class="caps text-left px-6 py-3">Examples</th>
               <th class="caps text-right px-3 py-3">Cases</th>
               <th class="caps text-right px-3 py-3">Accuracy<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
               <th class="caps text-right px-3 py-3">Scams Caught<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
@@ -110,7 +108,7 @@
 
     <footer class="rounded-xl border bg-white p-5 text-xs text-slate-600 space-y-1.5">
       <p><b>About the Labels:</b> "Reported scam" means the website or business was named in a BBB Scam Tracker victim report or a public scam database. I did not verify these reports myself. Do not enter personal or payment details on any reported site.</p>
-      <p>Where a system ran more than once, each case shows its majority answer. Facts were recorded when each set was built (December 2026); live pages change over time. Full numbers: <code>EVALUATIONS.md</code>. Data: <code>eval/sets/test/</code>.</p>
+      <p>Plain Gemini's answer is its majority across 3 runs. Facts were recorded in December 2026; live pages change over time.</p>
     </footer>
   </main>
 
@@ -167,10 +165,6 @@
     const tc = (t) => String(t).replace(/[A-Za-z][\w'-]*/g, (w, i) => (i && SMALL.has(w.toLowerCase())) ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1));
 
     function renderOverview() {
-      document.getElementById('setNav').innerHTML = DATA.sets.map(s => {
-        const [L, name] = parts(s.title);
-        return `<a href="#set-${s.key}" class="chipbtn">${L}. ${esc(name)}</a>`;
-      }).join('');
       const pair = (v, p, strong) => `<span class="${strong ? 'font-semibold text-slate-900' : ''}">${v}</span>${p == null ? '' : ` <span class="text-slate-400">·</span> <span class="text-slate-500">${p}</span>`}`;
       document.getElementById('scoreboard').innerHTML = DATA.sets.map(s => {
         const m = s.summary, [L, name, tests] = parts(s.title), hp = s.has_plain;
@@ -179,7 +173,7 @@
         const accused = m.honest ? pair(`${m.vouch_honest_accused}/${m.honest}`, hp ? `${m.plain_honest_accused}/${m.honest}` : null, true) : '<span class="text-slate-400">—</span>';
         return `
           <tr class="border-t border-slate-100 hover:bg-slate-50">
-            <td class="px-6 py-3"><a href="#set-${s.key}" class="font-semibold hover:text-brand-700">${L}. ${esc(name)}</a><div class="text-xs text-slate-500">${esc(tests)}${hp ? '' : ' · No Plain-Gemini Run'}</div></td>
+            <td class="px-6 py-3"><a href="#set-${s.key}" class="font-semibold hover:text-brand-700">${L ? L + '. ' : ''}${esc(name)}</a>${tests || !hp ? `<div class="text-xs text-slate-500">${esc(tests)}${hp ? '' : ' · No Plain-Gemini Run'}</div>` : ''}</td>
             <td class="px-3 py-3 text-right tabular-nums">${m.n}</td>
             <td class="px-3 py-3 text-right tabular-nums">${acc}</td>
             <td class="px-3 py-3 text-right tabular-nums">${caught}</td>
@@ -325,14 +319,14 @@
     function renderSets() {
       document.getElementById('sets').innerHTML = DATA.sets.map(s => {
         const [L, name, tests] = parts(s.title);
-        const runs = `${esc(tc(s.system))}, ${s.runs} Run${s.runs > 1 ? 's' : ''}`;
+        const runs = `${esc(tc(s.system))}${s.runs > 1 ? `, ${s.runs} Runs` : ''}`;
         return `
           <section id="set-${s.key}" class="scroll-mt-6 rounded-xl border bg-white">
             <div class="p-6 pb-4 space-y-3">
             <div>
-              <h2 class="text-xl font-bold tracking-tight">${L}. ${esc(name)}</h2>
-              <div class="text-sm text-slate-500">${esc(tests)} · ${runs}</div>
-              <details class="mt-1.5 max-w-3xl"><summary class="cursor-pointer text-xs font-semibold text-brand-700">› How This Set Was Built</summary>
+              <h2 class="text-xl font-bold tracking-tight">${L ? L + '. ' : ''}${esc(name)}</h2>
+              <div class="text-sm text-slate-500">${tests ? esc(tests) + ' · ' : ''}${runs}</div>
+              <details class="mt-1.5 max-w-3xl"><summary class="cursor-pointer text-xs font-semibold text-brand-700">› How These Examples Were Built</summary>
                 <p class="text-sm text-slate-600 mt-1">${esc(s.about.replace(/^Set \w\.\s*/, ''))}</p></details>
             </div>
             <div class="flex flex-wrap gap-2.5">${filtersFor(s).map(([k, t]) =>

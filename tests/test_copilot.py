@@ -360,7 +360,7 @@ class TestCopilotAPI(unittest.TestCase):
         self.assertEqual(ex.status_code, 200)
         self.assertIn("Vouch Examples", ex.text)
         data = self.client.get("/static/examples.json").json()
-        self.assertGreaterEqual(sum(len(s["cases"]) for s in data["sets"]), 42)
+        self.assertGreaterEqual(sum(len(s["cases"]) for s in data["sets"]), 30)  # the page shows a set of examples, not every eval set
         self.assertTrue(all(c["vouch"]["verdict"] for s in data["sets"] for c in s["cases"]))
 
     def test_chat_parse_requires_input(self) -> None:
