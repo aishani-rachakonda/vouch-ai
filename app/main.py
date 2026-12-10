@@ -13,10 +13,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.agents import analyze_listing, analyze_thread
+from app.agents import BINARY_VERDICTS, analyze_listing, analyze_thread
 from app.chat import parse_chat
 from app.config import get_settings
 from app.llm_client import GeminiLLMClient
+from app.plain_llm import plain_verdict
 from app import tools
 from app.mcp_client import shop_mcp_client
 from app.schemas import (
@@ -58,7 +59,7 @@ app.add_middleware(
 
 # Per-IP sliding-window limit on the paid endpoints (LLM + search calls).
 # In-memory, so it is per Cloud Run instance: a cost guard, not a security boundary.
-_LIMITED_PATHS = ("/api/analyze", "/api/thread/analyze", "/api/chat/parse")
+_LIMITED_PATHS = ("/api/analyze", "/api/thread/analyze", "/api/chat/parse", "/api/plain-verdict")
 _hits: Dict[str, Deque[float]] = defaultdict(deque)
 
 
@@ -169,6 +170,15 @@ async def api_thread_analyze(req: ThreadAnalyzeRequest) -> FinalVerdict:
     except Exception as exc:
         logger.exception("Thread analysis failed: %s", exc)
         raise HTTPException(status_code=500, detail=f"Analysis failed: {exc}") from exc
+
+
+@app.post("/api/plain-verdict")
+async def api_plain_verdict(req: ThreadAnalyzeRequest) -> dict:
+    """Plain Gemini's answer for the same listing and chat: same model, no tools (for comparison)."""
+    li = req.listing
+    verdict = await plain_verdict(GeminiLLMClient(), li.raw_text, li.asking_price, li.listing_url,
+                                  [t.model_dump() for t in req.turns], images=li.images, binary=BINARY_VERDICTS)
+    return {"verdict": verdict}
 
 
 @app.post("/api/chat/parse", response_model=ChatParseResponse)

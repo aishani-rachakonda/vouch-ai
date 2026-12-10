@@ -14,6 +14,7 @@ Pipeline:
 from __future__ import annotations
 
 import asyncio
+import os
 import hashlib
 import json
 import logging
@@ -206,6 +207,26 @@ Return ONLY valid JSON matching this exact schema:
   "suggested_reply": {"text": "string", "goal": "string"},
   "watch_for": ["string"]
 }"""
+
+
+# The judge chooses only Run or Buy (shown as "Looks Legit"), as in the Run/Buy evaluation.
+# Set VERDICT_MODE=standard to bring back all four verdicts (Overpriced, Verify in Person).
+BINARY_VERDICTS = os.getenv("VERDICT_MODE", "binary").lower() != "standard"
+SYNTHESIZER_SYSTEM_PROMPT_BINARY = (
+    SYNTHESIZER_SYSTEM_PROMPT
+    .replace("""Verdicts:
+- RUN_BUY_NEW: likely a scam or fake seller; the buyer should not pay.
+- OVERPRICED_BUY_NEW: probably legitimate, but a secondhand item priced at or above buying it new (a business selling new stock at its normal price is not overpriced).
+- BUY_USED_VERIFY_IN_PERSON: probably fine, but there are things to verify before paying.
+- BUY_USED: looks legitimate and fairly priced.""",
+             """Verdicts (exactly two; there is no middle option, so commit to one):
+- RUN_BUY_NEW: likely a scam or fake seller; the buyer should not pay.
+- BUY_USED: the seller is likely legitimate; the buyer can go ahead (with the usual in-person checks).""")
+    .replace("""- OVERPRICED_BUY_NEW: a polite, realistic counteroffer grounded in the retail price, or a polite pass.
+- BUY_USED / BUY_USED_VERIFY_IN_PERSON: move""", "- BUY_USED: move")
+    .replace('"verdict": "RUN_BUY_NEW" | "OVERPRICED_BUY_NEW" | "BUY_USED_VERIFY_IN_PERSON" | "BUY_USED",', '"verdict": "RUN_BUY_NEW" | "BUY_USED",')
+    .replace("if the verdict is BUY_USED or BUY_USED_VERIFY_IN_PERSON; null otherwise", "if the verdict is BUY_USED; null otherwise")
+)
 
 
 SHOP_MCP_TOOL_DECLARATIONS = [
@@ -960,15 +981,17 @@ async def run_verdict_synthesizer(
         "investigation": _investigation_for_judge(investigation),
         "scam_patterns": playbook.judge_payload(playbooks),
     }
+    if BINARY_VERDICTS and fallback_verdict != "RUN_BUY_NEW":
+        fallback_verdict = "BUY_USED"
     data = await llm.generate_json(
-        system_prompt=SYNTHESIZER_SYSTEM_PROMPT,
+        system_prompt=SYNTHESIZER_SYSTEM_PROMPT_BINARY if BINARY_VERDICTS else SYNTHESIZER_SYSTEM_PROMPT,
         user_prompt=json.dumps(payload, indent=1, default=str),
         usage=usage,
         temperature=0.2,
     )
 
     verdict = str(data.get("verdict") or "").upper()
-    judged = verdict in _VERDICTS
+    judged = verdict in (("RUN_BUY_NEW", "BUY_USED") if BINARY_VERDICTS else _VERDICTS)
     if not judged:
         verdict = fallback_verdict
 

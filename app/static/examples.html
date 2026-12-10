@@ -46,6 +46,7 @@
     .tag.wrong { opacity: .55; }
     .mark { font-size: 12px; font-weight: 700; margin-left: 6px; } .mark.ok { color: #047857; } .mark.no { color: #be123c; }
     /* Column heads and small labels in the app's mono caps. */
+    .colhead { font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #0d1b33; }
     .caps { font-family: 'Special Elite', 'Courier Prime', monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #5a7093; font-weight: 400; }
     /* Filters and set links styled like the app's demo chips. */
     .chipbtn { font-family: 'Special Elite', 'Courier Prime', monospace; font-size: 12px; padding: 4px 10px; background: #fff; color: #0d1b33;
@@ -81,22 +82,27 @@
     <section class="rounded-xl border bg-white">
       <div class="p-6 space-y-2">
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Vouch vs. Plain Gemini, Case by Case</h1>
-        <p class="text-slate-600 max-w-3xl">Vouch (agents that look up the seller with real tools, then a judge) against Plain Gemini (the same model, given the same listing, price and chat, with no tools). Both answer Run or Looks Legit.</p>
+        <p class="text-slate-600 max-w-3xl"><b class="text-brand-700">Vouch</b> (agents that look up the seller with real tools, then a judge) against <b class="text-slate-900">Plain Gemini</b> (the same model, given the same listing, price and chat, with no tools). Both answer Run or Looks Legit.</p>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
           <span class="caps">Verdicts</span>
           <span class="tag t-run">Run</span><span class="tag t-legit">Looks Legit</span>
-          <span class="text-xs text-slate-500"><span class="mark ok">✓</span> Matches the Label · <span class="mark no">✗</span> Doesn't (a Reported Scam Needs Run)</span>
+          <span class="text-xs text-slate-500"><span class="mark ok">✓</span> Correct · <span class="mark no">✗</span> Incorrect</span>
         </div>
       </div>
       <div class="panel-rule overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
+            <tr>
+              <th rowspan="2" class="caps text-left px-6 py-3 align-bottom border-b border-slate-200">Examples</th>
+              <th rowspan="2" class="caps text-center px-3 py-3 align-bottom border-b border-slate-200">Cases</th>
+              <th colspan="2" class="caps text-center px-3 pt-3 pb-1 border-l border-slate-200">Correct</th>
+              <th colspan="2" class="caps text-center px-3 pt-3 pb-1 border-l border-slate-200">Scams Caught</th>
+              <th colspan="2" class="caps text-center px-3 pt-3 pb-1 border-l border-slate-200">Honest Sellers Accused</th>
+            </tr>
             <tr class="border-b border-slate-200">
-              <th class="caps text-left px-6 py-3">Examples</th>
-              <th class="caps text-right px-3 py-3">Cases</th>
-              <th class="caps text-right px-3 py-3">Correct<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
-              <th class="caps text-right px-3 py-3">Scams Caught<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
-              <th class="caps text-right px-6 py-3">Honest Sellers Accused<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
+              <th class="px-3 border-l border-slate-200 pb-3 pt-1 text-center text-xs font-semibold text-brand-700">Vouch</th><th class="px-3 pb-3 pt-1 text-center text-xs font-normal text-slate-500">Gemini</th>
+              <th class="px-3 border-l border-slate-200 pb-3 pt-1 text-center text-xs font-semibold text-brand-700">Vouch</th><th class="px-3 pb-3 pt-1 text-center text-xs font-normal text-slate-500">Gemini</th>
+              <th class="px-3 border-l border-slate-200 pb-3 pt-1 text-center text-xs font-semibold text-brand-700">Vouch</th><th class="px-3 pb-3 pt-1 text-center text-xs font-normal text-slate-500">Gemini</th>
             </tr>
           </thead>
           <tbody id="scoreboard"></tbody>
@@ -119,7 +125,7 @@
       RUN_BUY_NEW: 'Run', OVERPRICED_BUY_NEW: 'Overpriced', BUY_USED_VERIFY_IN_PERSON: 'Verify in Person', BUY_USED: 'Looks Legit', OUT_OF_SCOPE: "Can't Check",
     };
     const PLAIN = { RUN: 'Run', CAUTION: 'Caution', BUY: 'Looks Legit', OVERPRICED: 'Overpriced', ERROR: 'Error' };
-    const FILTERS = [['diff', 'Vouch and Gemini Differ'], ['miss', 'Vouch Wrong'], ['scam', 'Reported Scams'], ['honest', 'Honest'], ['all', 'All']];
+    const FILTERS = [['diff', 'Vouch and Gemini Differ'], ['scam', 'Reported Scams'], ['honest', 'Honest'], ['miss', 'Vouch Wrong'], ['all', 'All']];
     let DATA = null;
     const filterState = {};
 
@@ -160,19 +166,19 @@
     const tc = (t) => String(t).replace(/[A-Za-z][\w'-]*/g, (w, i) => (i && SMALL.has(w.toLowerCase())) ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1));
 
     function renderOverview() {
-      const pair = (v, p, strong) => `<span class="${strong ? 'font-semibold text-slate-900' : ''}">${v}</span>${p == null ? '' : ` <span class="text-slate-400">·</span> <span class="text-slate-500">${p}</span>`}`;
+      // Each measure gets a Vouch column (cobalt, bold) and a Gemini column (grey) under one group header.
+      const V = (v) => `<td class="px-3 py-3 text-center tabular-nums whitespace-nowrap border-l border-slate-200 font-semibold text-brand-700">${v}</td>`;
+      const G = (v) => `<td class="px-3 py-3 text-center tabular-nums whitespace-nowrap font-semibold text-[#be123c]">${v == null ? '—' : v}</td>`;
+      const withPct = (a, n) => `${a}/${n} (${pct(a, n)})`;
       document.getElementById('scoreboard').innerHTML = DATA.sets.map(s => {
         const m = s.summary, [L, name, tests] = parts(s.title), hp = s.has_plain;
-        const acc = pair(`${m.vouch_correct}/${m.n} <span class="text-slate-400 font-normal">(${pct(m.vouch_correct, m.n)})</span>`, hp ? `${m.plain_correct}/${m.n} <span class="text-slate-400">(${pct(m.plain_correct, m.n)})</span>` : null, true);
-        const caught = m.scams ? pair(`${m.vouch_scams_blocked}/${m.scams}`, hp ? `${m.plain_scams_blocked}/${m.scams}` : null, true) : '<span class="text-slate-400">—</span>';
-        const accused = m.honest ? pair(`${m.vouch_honest_accused}/${m.honest}`, hp ? `${m.plain_honest_accused}/${m.honest}` : null, true) : '<span class="text-slate-400">—</span>';
         return `
           <tr class="border-t border-slate-100 hover:bg-slate-50">
             <td class="px-6 py-3"><a href="#set-${s.key}" class="font-semibold hover:text-brand-700">${L ? L + '. ' : ''}${esc(name)}</a>${tests || !hp ? `<div class="text-xs text-slate-500">${esc(tests)}${hp ? '' : ' · No Plain-Gemini Run'}</div>` : ''}</td>
-            <td class="px-3 py-3 text-right tabular-nums">${m.n}</td>
-            <td class="px-3 py-3 text-right tabular-nums whitespace-nowrap">${acc}</td>
-            <td class="px-3 py-3 text-right tabular-nums whitespace-nowrap">${caught}</td>
-            <td class="px-6 py-3 text-right tabular-nums whitespace-nowrap">${accused}</td>
+            <td class="px-3 py-3 text-center tabular-nums">${m.n}</td>
+            ${V(withPct(m.vouch_correct, m.n))}${G(hp ? withPct(m.plain_correct, m.n) : null)}
+            ${V(m.scams ? withPct(m.vouch_scams_blocked, m.scams) : '—')}${G(hp && m.scams ? withPct(m.plain_scams_blocked, m.scams) : null)}
+            ${V(m.honest ? withPct(m.vouch_honest_accused, m.honest) : '—')}${G(hp && m.honest ? withPct(m.plain_honest_accused, m.honest) : null)}
           </tr>`;
       }).join('');
     }
@@ -299,9 +305,9 @@
       const f = filterState[s.key];
       const shown = s.cases.filter(c => passes(c, f));
       const head = `<thead><tr class="border-b border-slate-200">
-          <th class="caps text-left pl-6 pr-2 py-3">Label</th><th class="caps text-left px-2 py-3">Listing</th>
-          <th class="caps text-right px-2 py-3">Price</th><th class="caps text-left px-2 py-3">Vouch</th>
-          ${s.has_plain ? '<th class="caps text-left px-2 py-3">Gemini</th>' : ''}<th></th></tr></thead>`;
+          <th class="colhead text-left pl-6 pr-2 py-3">Label</th><th class="colhead text-left px-2 py-3">Listing</th>
+          <th class="colhead text-right px-2 py-3">Price</th><th class="colhead text-left px-2 py-3" style="color:#1d3cae">Vouch</th>
+          ${s.has_plain ? '<th class="colhead text-left px-2 py-3">Gemini</th>' : ''}<th></th></tr></thead>`;
       document.getElementById(`table-${s.key}`).innerHTML = shown.length
         ? head + shown.map(c => caseRows(s, c)).join('')
         : `<tbody><tr><td class="text-sm text-slate-500 p-6 text-center">No Cases Match This Filter.</td></tr></tbody>`;

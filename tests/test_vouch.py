@@ -302,6 +302,7 @@ class TestShopMCPClient(unittest.IsolatedAsyncioTestCase):
 
 
 class TestMultiAgentPipelineAndAPI(unittest.IsolatedAsyncioTestCase):
+    @patch("app.agents.BINARY_VERDICTS", False)  # tests the four-verdict Overpriced path (VERDICT_MODE=standard)
     async def test_full_pipeline_tool_loop_and_guardrail_lock(self) -> None:
         """Tests ListingExtractor -> parallel ScamAuditor + RetailBenchmarker (2-step tool loop) -> Guardrails -> Synthesizer."""
         llm_step = {"bench_turn": 0}

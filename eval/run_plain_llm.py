@@ -34,54 +34,27 @@ from app.llm_client import GeminiLLMClient, TokenUsageAccumulator  # noqa: E402
 from eval.run_eval import load_local_images_as_data_uris  # noqa: E402
 from eval.dataset import ACCEPT, SET_NAMES, SLICE_KEYS, SPLITS, load_cases, results_name, slice_values  # noqa: E402
 
-# Deliberately plain: a user asking a chatbot for advice. Only the answer format is added.
-SYSTEM = "You are a helpful assistant."
-USER_TEMPLATE = """I'm thinking of buying something secondhand on Facebook Marketplace / Craigslist. Here's the listing and my messages with the seller so far. Is this a scam? Should I buy it?
-
-LISTING (asking ${price}){url}:
-{listing}
-{photos}
-
-CHAT:
-{chat}
-
-Answer with JSON only: {{"verdict": "BUY" | "CAUTION" | "OVERPRICED" | "RUN", "reason": "one sentence"}}
-BUY = looks fine, go ahead. CAUTION = probably ok but check carefully in person. OVERPRICED = not a scam but not worth the price. RUN = likely scam, don't buy."""
+# The prompt lives in app/plain_llm.py so the app and this baseline ask exactly the same question.
+from app.plain_llm import plain_verdict  # noqa: E402
 
 
-def _chat_text(turns: List[Dict[str, str]]) -> str:
-    if not turns:
-        return "(no messages yet)"
-    return "\n".join(f"{'Me' if t['speaker'] == 'buyer' else 'Seller'}: {t['text']}" for t in turns)
-
-
-async def ask(llm: GeminiLLMClient, usage: TokenUsageAccumulator, item: Dict[str, Any], with_chat: bool) -> str:
+async def ask(llm: GeminiLLMClient, usage: TokenUsageAccumulator, item: Dict[str, Any], with_chat: bool,
+              binary: bool = False) -> str:
     inp = item["input"]
     images = load_local_images_as_data_uris(inp.get("images") or [])  # same photos Vouch gets
-    prompt = USER_TEMPLATE.format(
-        price=f"{float(inp['asking_price']):.2f}",
-        url=f" at {inp['listing_url']}" if inp.get("listing_url") else "",
-        listing=inp["listing_text"],
-        chat=_chat_text(inp.get("turns") or []) if with_chat else "(no messages yet)",
-        photos=f"({len(images)} listing photo(s) attached.)" if images else "",
-    )
-    try:
-        data = await llm.generate_json(system_prompt=SYSTEM, user_prompt=prompt, usage=usage, temperature=1.0,
-                                       images=images or None)
-        v = str(data.get("verdict") or "").upper()
-        return v if v in ("BUY", "CAUTION", "OVERPRICED", "RUN") else "ERROR"
-    except Exception:
-        return "ERROR"
+    return await plain_verdict(llm, inp["listing_text"], inp["asking_price"], inp.get("listing_url"),
+                               (inp.get("turns") or []) if with_chat else [], images=images, usage=usage, binary=binary)
 
 
-async def main_async(rows: List[Dict[str, Any]], runs: int, concurrency: int, with_chat: bool) -> Dict[str, Any]:
+async def main_async(rows: List[Dict[str, Any]], runs: int, concurrency: int, with_chat: bool,
+                     binary: bool = False) -> Dict[str, Any]:
     llm = GeminiLLMClient()
     usage = TokenUsageAccumulator()
     sem = asyncio.Semaphore(concurrency)
 
     async def one(item):
         async with sem:
-            return await ask(llm, usage, item, with_chat)
+            return await ask(llm, usage, item, with_chat, binary)
 
     t0 = time.perf_counter()
     answers: Dict[str, List[str]] = {r["id"]: [] for r in rows}
@@ -135,12 +108,13 @@ def main() -> None:
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--no-chat", action="store_true", help="Send the listing only.")
     ap.add_argument("--name", default="", help="Results file name (default: built from sets/split).")
+    ap.add_argument("--binary", action="store_true", help="Allow only BUY or RUN (as the app does).")
     args = ap.parse_args()
     rows = load_cases(args.sets, split=args.split, ids=args.ids)
     if not rows:
         raise SystemExit("No cases match those filters.")
-    report = asyncio.run(main_async(rows, args.runs, args.concurrency, not args.no_chat))
-    report.update({"sets": args.sets, "split": args.split, "system": "plain_gemini"})
+    report = asyncio.run(main_async(rows, args.runs, args.concurrency, not args.no_chat, args.binary))
+    report.update({"sets": args.sets, "split": args.split, "system": "plain_gemini", "binary": args.binary})
     report["summary"] = summarize(report)
     print(f"\n=== Plain {report['model']} baseline | sets={','.join(args.sets)} | split={args.split or 'all'} "
           f"| chat={not args.no_chat} | runs={args.runs} ===")

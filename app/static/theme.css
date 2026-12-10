@@ -34,8 +34,8 @@ input:focus, textarea:focus { outline: none !important; box-shadow: 3px 3px 0 #1
 .bg-brand-600:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #0d1b33 !important; }
 .bg-slate-900:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #1d3cae !important; }
 
-/* Verdict as a stamp */
-#verdictBadge {
+/* Verdict as a stamp (Vouch's verdict, and plain Gemini's beside it) */
+#verdictBadge, .verdict-stamp {
   transform: rotate(-2deg); border: 2px solid currentColor; background: transparent !important;
   font-family: 'Special Elite', 'Courier Prime', monospace; font-size: 13px !important; padding: 4px 10px !important;
 }

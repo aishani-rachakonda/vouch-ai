@@ -1,0 +1,65 @@
+"""Plain Gemini: the same model as Vouch, asked the question a buyer would type, with no tools.
+
+Used by the eval baseline (eval/run_plain_llm.py) and by the app, which shows plain Gemini's
+answer next to Vouch's so a buyer can compare. Nothing else is added: no web search, no seller
+lookups, no scam policy, no price data. Only the answer format is fixed so it can be read.
+"""
+
+from __future__ import annotations
+
+from typing import Dict, List, Optional
+
+from app.llm_client import GeminiLLMClient, TokenUsageAccumulator
+
+SYSTEM = "You are a helpful assistant."
+USER_TEMPLATE = """I'm thinking of buying something secondhand on Facebook Marketplace / Craigslist. Here's the listing and my messages with the seller so far. Is this a scam? Should I buy it?
+
+LISTING (asking ${price}){url}:
+{listing}
+{photos}
+
+CHAT:
+{chat}
+
+Answer with JSON only: {{"verdict": "BUY" | "CAUTION" | "OVERPRICED" | "RUN", "reason": "one sentence"}}
+BUY = looks fine, go ahead. CAUTION = probably ok but check carefully in person. OVERPRICED = not a scam but not worth the price. RUN = likely scam, don't buy."""
+
+# Run/Buy only (used by the app, and by the eval with --binary): two answers, no middle option.
+USER_TEMPLATE_BINARY = USER_TEMPLATE.split("Answer with JSON only:")[0] + """Answer with JSON only: {{"verdict": "BUY" | "RUN", "reason": "one sentence"}}
+You must pick one of the two; there is no middle option. BUY = the seller is likely legitimate, go ahead (with the usual in-person checks). RUN = likely scam, don't buy."""
+
+VERDICTS = ("BUY", "CAUTION", "OVERPRICED", "RUN")
+VERDICTS_BINARY = ("BUY", "RUN")
+
+
+def chat_text(turns: List[Dict[str, str]]) -> str:
+    if not turns:
+        return "(no messages yet)"
+    return "\n".join(f"{'Me' if t['speaker'] == 'buyer' else 'Seller'}: {t['text']}" for t in turns)
+
+
+def build_prompt(listing_text: str, asking_price: float, listing_url: Optional[str],
+                 turns: List[Dict[str, str]], n_images: int, binary: bool = False) -> str:
+    return (USER_TEMPLATE_BINARY if binary else USER_TEMPLATE).format(
+        price=f"{float(asking_price):.2f}",
+        url=f" at {listing_url}" if listing_url else "",
+        listing=listing_text,
+        chat=chat_text(turns),
+        photos=f"({n_images} listing photo(s) attached.)" if n_images else "",
+    )
+
+
+async def plain_verdict(llm: GeminiLLMClient, listing_text: str, asking_price: float,
+                        listing_url: Optional[str], turns: List[Dict[str, str]],
+                        images: Optional[List[str]] = None,
+                        usage: Optional[TokenUsageAccumulator] = None, binary: bool = False) -> str:
+    """One answer from plain Gemini: BUY, CAUTION, OVERPRICED, RUN (only BUY or RUN if binary), or ERROR."""
+    images = images or []
+    prompt = build_prompt(listing_text, asking_price, listing_url, turns, len(images), binary)
+    try:
+        data = await llm.generate_json(system_prompt=SYSTEM, user_prompt=prompt, usage=usage, temperature=1.0,
+                                       images=images or None)
+        v = str(data.get("verdict") or "").upper()
+        return v if v in (VERDICTS_BINARY if binary else VERDICTS) else "ERROR"
+    except Exception:
+        return "ERROR"

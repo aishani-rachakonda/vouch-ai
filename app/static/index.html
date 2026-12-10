@@ -173,7 +173,13 @@
               <h2 id="verdictHeadline" class="text-xl font-bold tracking-tight"></h2>
               <p id="verdictSummary" class="text-sm leading-relaxed opacity-90"></p>
               <ul id="verdictReasons" class="hidden"></ul>
+              <!-- What Vouch found about the seller (facts from its lookups) -->
+              <div id="investigationEvidence" class="hidden flex flex-col gap-1.5 pt-1"></div>
               <div id="fraudSignalsList" class="space-y-2.5 pt-2"></div>
+              <details id="investigationDetails" class="hidden group pt-1">
+                <summary class="cursor-pointer text-xs font-semibold text-slate-700 inline-flex items-center gap-1"><span class="group-open:rotate-90 transition">›</span> <span id="investigationStepsLabel">Show All Checks</span></summary>
+                <ol id="investigationSteps" class="mt-2 space-y-2 text-xs"></ol>
+              </details>
               <div id="visionAuditBox" class="hidden rounded-xl border p-3.5 space-y-2"></div>
               <details id="dismissedBox" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
                 <summary class="cursor-pointer font-semibold text-slate-700" id="dismissedSummary"></summary>
@@ -185,35 +191,11 @@
           </div>
         </div>
 
-        <!-- What Vouch checked -->
-        <div id="investigationCard" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-bold">What Vouch Checked</h3>
-              <p class="text-xs text-slate-500">Facts the investigator looked up about the seller, their website, and any third parties.</p>
-            </div>
-            <span id="investigationPill" class="tag"></span>
-          </div>
-          <p id="investigationSummary" class="text-sm text-slate-800"></p>
-          <div id="investigationEvidence" class="flex flex-col gap-1.5"></div>
-          <details class="group">
-            <summary class="cursor-pointer text-xs font-semibold text-slate-600 inline-flex items-center gap-1"><span class="group-open:rotate-90 transition">›</span> <span id="investigationStepsLabel">Show Every Check</span></summary>
-            <ol id="investigationSteps" class="mt-2 space-y-2 text-xs"></ol>
-          </details>
-        </div>
-
         <div id="detailsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <div class="space-y-5 min-w-0">
             <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
               <h3 class="text-sm font-bold">Check Before Paying</h3>
               <ul id="inspectionList" class="space-y-1.5 text-sm text-slate-700 list-disc pl-5"></ul>
-            </div>
-            <div id="dmCard" class="hidden bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold">Haggling Message</h3>
-                <button type="button" onclick="copyDM()" id="copyDmBtn" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200">Copy DM</button>
-              </div>
-              <p id="negotiationDmText" class="text-sm bg-slate-50 border border-slate-200 rounded-xl p-3 whitespace-pre-wrap"></p>
             </div>
           </div>
 
@@ -231,6 +213,15 @@
             <div id="queriesTriedRow" class="text-[11px] text-slate-400 break-words"></div>
             <div id="productsList" class="space-y-2.5"></div>
           </div>
+        </div>
+
+        <!-- Plain Gemini, for comparison -->
+        <div id="plainCard" class="bg-white rounded-2xl border border-slate-200 p-5 flex items-center justify-between gap-4">
+          <div>
+            <h3 class="text-sm font-bold">Plain Gemini's Verdict</h3>
+            <p class="text-xs text-slate-500">The same model, given the same listing and chat, with no tools.</p>
+          </div>
+          <span id="plainVerdict" class="verdict-stamp inline-flex items-center px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide t-none"></span>
         </div>
       </section>
     </div>
@@ -529,6 +520,7 @@
       showListingForm(!hasResult);
       if (hasResult) {
         renderResults(state.verdict);
+        renderPlain(state);
         document.getElementById('resultsSection').classList.remove('hidden');
       } else {
         document.getElementById('resultsSection').classList.add('hidden');
@@ -737,6 +729,36 @@
       document.getElementById('confirmImportBtn').disabled = on;
     }
 
+    // Plain Gemini's answer for the same listing and chat (same model, no tools), shown for comparison.
+    const PLAIN_STYLE = {
+      RUN: ['Run — Likely Scam', 't-run'], BUY: ['Looks Legit', 't-legit'], CAUTION: ['Caution', 't-caution'],
+      OVERPRICED: ['Overpriced', 't-over'], ERROR: ["Couldn't Get an Answer", 't-none'], PENDING: ['Checking…', 't-none'],
+    };
+    function renderPlain(t) {
+      const el = document.getElementById('plainVerdict');
+      const card = document.getElementById('plainCard');
+      card.classList.toggle('hidden', !t.plain);
+      if (!t.plain) return;
+      const [label, tone] = PLAIN_STYLE[t.plain.verdict] || PLAIN_STYLE.ERROR;
+      el.className = 'verdict-stamp shrink-0 inline-flex items-center px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ' + tone;
+      el.textContent = label;
+    }
+    async function runPlain(t) {
+      t.plain = { verdict: 'PENDING' };
+      if (t === state) renderPlain(t);
+      let verdict = 'ERROR';
+      try {
+        const resp = await fetch('/api/plain-verdict', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ listing: t.listing, turns: t.turns })
+        });
+        if (resp.ok) verdict = (await resp.json()).verdict || 'ERROR';
+      } catch (e) { /* shown as "Couldn't Get an Answer" */ }
+      t.plain = { verdict };
+      saveState();
+      if (t === state) renderPlain(t);
+    }
+
     async function runAnalysis(title) {
       const t = state;                       // results go to this thread even if the user switches tabs
       if (!t.listing || pendingIds.has(t.id)) return;
@@ -749,6 +771,7 @@
       }
       renderTabs(); renderChat();
       if (t === state) renderReplyCard(t.verdict);
+      runPlain(t);  // in parallel with Vouch, so it adds no waiting
       try {
         const resp = await fetch('/api/thread/analyze', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -859,11 +882,11 @@
         const bubble = isSeller ? 'bg-white border border-slate-200 text-slate-900' : 'bg-brand-600 text-white';
         const textHtml = isSeller ? highlightQuotes(t.text, sigs) : escapeHtml(t.text);
         const tags = sigs.map(s => `
-          <div class="mt-1.5 text-[11px] leading-snug ${s.severity === 'HARD' ? 'text-rose-700' : 'text-amber-700'}"><span class="font-bold">${s.severity === 'HARD' ? 'Red flag' : 'Caution'}:</span> ${escapeHtml(s.explanation)}</div>`).join('');
+          <div class="mt-1.5 text-[11px] leading-snug ${s.severity === 'HARD' ? 'text-rose-700' : 'text-amber-700'}"><span class="font-bold">${s.severity === 'HARD' ? 'Red Flag' : 'Caution'}:</span> ${escapeHtml(s.explanation)}</div>`).join('');
         html += `
           <div class="flex ${isSeller ? 'justify-start' : 'justify-end'} group">
             <div class="max-w-[85%]">
-              <div class="text-[10px] uppercase tracking-wider font-semibold mb-0.5 ${isSeller ? 'text-slate-500' : 'text-right text-brand-700'}">${isSeller ? 'Seller' : 'You'}</div>
+              <div class="text-[10px] uppercase tracking-wider font-semibold mb-0.5 ${isSeller ? 'text-slate-500' : 'text-right text-brand-700'}">${isSeller ? 'Seller' : 'You'} <span class="font-normal opacity-70">· Message ${i + 1}</span></div>
               <div class="rounded-2xl px-3 py-2 text-sm break-words ${bubble} ${ring}"><span class="whitespace-pre-wrap">${textHtml}</span>${isSeller ? tags : ''}</div>
               <div class="flex gap-2 mt-0.5 text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition ${isSeller ? '' : 'justify-end'}">
                 <button type="button" onclick="swapSpeaker(${i})" class="hover:text-slate-700">Switch to ${isSeller ? 'Me' : 'Seller'}</button>
@@ -1030,22 +1053,23 @@
     // Results
     // ------------------------------------------------------------------
     function flagName(id) {
-      // H1_ADVANCE_PAYMENT -> ADVANCE PAYMENT (severity is shown by the card colour)
+      // H1_ADVANCE_PAYMENT -> ADVANCE PAYMENT (the card says Red Flag or Caution, and is red or yellow to match)
       return String(id || '').replace(/^[A-Z]+\d*_/, '').replace(/_/g, ' ');
     }
 
     function signalCard(s) {
       const isHard = s.severity === 'HARD';
-      const src = s.source === 'EVIDENCE' ? ['LOOKUP', 'bg-sky-100 text-sky-800']
-        : s.source === 'IMAGE' ? ['PHOTO', 'bg-indigo-100 text-indigo-800']
-        : s.source === 'CHAT' ? [`CHAT msg ${s.turn_index != null ? '#' + (s.turn_index + 1) : ''}`, 'bg-violet-100 text-violet-800']
-        : null;   // the listing is the default source, so it gets no tag
+      // Where the flag came from, as plain text: the listing is the default, so it gets no label.
+      const src = s.source === 'EVIDENCE' ? 'Seller Lookup'
+        : s.source === 'IMAGE' ? 'Listing Photo'
+        : s.source === 'CHAT' ? (s.turn_index != null ? `Chat Message ${s.turn_index + 1}` : 'Chat')
+        : null;
       return `
         <div class="rounded-xl border ${isHard ? 'bg-rose-50 border-rose-200' : 'bg-amber-50 border-amber-200'} p-3 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-              <span class="text-[11px] font-bold uppercase tracking-wide ${isHard ? 'text-rose-800' : 'text-amber-800'} break-all">${escapeHtml(flagName(s.rule_id))}</span>
-              ${src ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${src[1]}">${escapeHtml(src[0])}</span>` : ''}
+              <span class="text-[11px] font-bold uppercase tracking-wide ${isHard ? 'text-rose-800' : 'text-amber-800'} break-all">${isHard ? 'Red Flag' : 'Caution'}: ${escapeHtml(flagName(s.rule_id))}</span>
+              ${src ? `<span class="text-[11px] text-slate-500">· ${escapeHtml(src)}</span>` : ''}
             </div>
           </div>
           <blockquote class="text-xs font-mono bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5 break-words">"${escapeHtml(s.quote)}"</blockquote>
@@ -1125,9 +1149,6 @@
       document.getElementById('inspectionList').innerHTML = questions.length
         ? questions.map(q => `<li>${escapeHtml(q)}</li>`).join('') : '<li class="text-slate-400">No additional checks.</li>';
 
-      const dmCard = document.getElementById('dmCard');
-      if (data.negotiation_dm) { document.getElementById('negotiationDmText').textContent = data.negotiation_dm; dmCard.classList.remove('hidden'); }
-      else dmCard.classList.add('hidden');
 
       // Price
       const bench = data.retail_benchmark || {};
@@ -1159,30 +1180,45 @@
         </div>`).join('') : `<div class="rounded-xl bg-slate-50 p-3 text-sm text-slate-500">No new-retail alternatives found.</div>`;
       window.__vouchProducts = products;
 
-      renderInvestigation(data.investigation);
+      renderInvestigation(data.investigation, data);
       renderReplyCard(data);
     }
 
     const TOOL_LABELS = { web_search: 'Web search', lookup_domain: 'Domain age', check_url_reputation: 'Google Web Risk', fetch_page: 'Read page', decode_vin: 'VIN decode' };
-    function renderInvestigation(inv) {
-      const card = document.getElementById('investigationCard');
-      if (!inv || !inv.steps || inv.steps.length === 0) { card.classList.add('hidden'); return; }
-      const styles = {
-        LIKELY_FRAUD: ['Likely Fraud', 't-run'], SUSPICIOUS: ['Suspicious', 't-caution'],
-        ESTABLISHED: ['Checks Out', 't-legit'], NO_EVIDENCE: ['Nothing Conclusive', 't-none'],
-        NOTHING_TO_CHECK: ['Nothing to Check', 't-none'],
-      };
-      const [label, cls] = styles[inv.assessment] || [inv.assessment, 't-none'];
-      const pill = document.getElementById('investigationPill');
-      pill.textContent = `${label} · ${inv.steps.length} Checks · ${Math.round(inv.seconds || 0)} Sec`;
-      pill.className = 'tag ' + cls;
-      document.getElementById('investigationSummary').textContent = inv.summary || '';
+    // One line on the price, from the Price Check numbers (so it always matches that card).
+    function priceItem(data) {
+      const b = data.retail_benchmark || {};
+      const ask = state && state.listing ? state.listing.asking_price : null;
+      if (ask == null) return null;
+      const range = (b.fair_used_min != null && b.fair_used_max != null) ? `${formatMoney(b.fair_used_min)}–${formatMoney(b.fair_used_max)}` : null;
+      const p = `<b>Price:</b> ${formatMoney(ask)}`;
+      switch (b.price_assessment) {
+        case 'FAIR': return range ? { tone: 'emerald', text: `${p} is within the fair used range of ${range}.` } : { tone: 'emerald', text: `${p} is a fair price.` };
+        case 'GREAT_DEAL': return { tone: 'emerald', text: `${p} is a good deal${range ? `, below the fair used range of ${range}` : ''}.` };
+        case 'SUSPICIOUSLY_LOW': return { tone: 'rose', text: `${p} is far below what this usually sells for${range ? ` (${range} used)` : ''}, a common scam sign.` };
+        case 'OVERPRICED_VS_NEW': return { tone: 'amber', text: `${p} is at or above the price of buying it new${b.retail_median != null ? ` (${formatMoney(b.retail_median)})` : ''}.` };
+        default: return null;
+      }
+    }
+
+    function renderInvestigation(inv, data) {
+      // Shown inside the verdict card: the facts found, then (after the warnings) every check Vouch ran.
+      const evidence = document.getElementById('investigationEvidence');
+      const details = document.getElementById('investigationDetails');
+      const summary = document.getElementById('verdictSummary');
+      if (!inv || !inv.steps || inv.steps.length === 0) {
+        evidence.classList.add('hidden'); details.classList.add('hidden'); details.open = false;
+        summary.classList.remove('hidden');  // nothing was looked up: the paragraph explains the verdict
+        return;
+      }
 
       // Raw facts from the tools, as observations (no scores).
       const facts = inv.facts || {};
       const items = [];
+      const findingText = (inv.findings || []).map(f => String(f.fact || '')).join(' ').toLowerCase();
       for (const [d, v] of Object.entries(facts.domains || {})) {
         if (v.age_days == null) continue;
+        if (findingText.includes(d.toLowerCase()) && findingText.includes('regist')) continue;  // a finding already says it
         const yrs = v.age_days / 365;
         items.push({ tone: v.age_days < 365 ? 'rose' : v.age_days < 1095 ? 'amber' : 'emerald',
           text: `<b>${escapeHtml(d)}</b> was registered ${escapeHtml(v.registered || '')} (${v.age_days < 365 ? v.age_days + ' days' : yrs.toFixed(1) + ' years'} ago)` });
@@ -1196,11 +1232,21 @@
         if (w === 'NEUTRAL') continue;
         items.push({ tone: w === 'RED_FLAG' ? 'rose' : w === 'REASSURING' ? 'emerald' : 'amber', text: escapeHtml(f.fact) });
       }
-      const toneCls = { rose: 'bg-rose-50 text-rose-900 border-rose-200', amber: 'bg-amber-50 text-amber-900 border-amber-200', emerald: 'bg-emerald-50 text-emerald-900 border-emerald-200' };
-      document.getElementById('investigationEvidence').innerHTML = items.slice(0, 8).map(i =>
-        `<div class="text-xs rounded-lg px-2.5 py-1.5 border ${toneCls[i.tone]}">${i.text}</div>`).join('');
+      // One "Why" list in place of the paragraph: what the lookups found about the seller, then the price.
+      // The square's color says whether the fact reassures (green), worries (yellow) or alarms (red).
+      const hasFacts = items.length > 0;
+      const shown = items.slice(0, 8);
+      const price = priceItem(data || {});
+      if (hasFacts && price) shown.push(price);
+      const dot = { rose: 'dot-run', amber: 'dot-verify', emerald: 'dot-legit' };
+      evidence.innerHTML = hasFacts ? `<div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Why</div>
+        <ul class="space-y-1.5">${shown.map(i =>
+          `<li class="flex gap-2 text-sm leading-relaxed text-slate-800"><span class="mt-2 w-2 h-2 shrink-0 ${dot[i.tone]}"></span><span>${i.text}</span></li>`).join('')}</ul>` : '';
+      evidence.classList.toggle('hidden', !hasFacts);
+      summary.classList.toggle('hidden', hasFacts);  // the list says it all; keep the paragraph only when it's empty
 
-      document.getElementById('investigationStepsLabel').textContent = `Show All ${inv.steps.length} Checks`;
+      document.getElementById('investigationStepsLabel').textContent =
+        `Show All ${inv.steps.length} Check${inv.steps.length === 1 ? '' : 's'}`;
       document.getElementById('investigationSteps').innerHTML = inv.steps.map(st => {
         const arg = Object.values(st.args || {})[0] || '';
         const sources = (st.sources || []).slice(0, 4).map(src => `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="underline text-brand-700">${escapeHtml(src.title || 'source')}</a>`).join(' · ');
@@ -1210,15 +1256,7 @@
             <div class="text-slate-700 break-words">${escapeHtml(st.result_brief)}</div>
             ${sources ? `<div class="text-slate-500">Sources: ${sources}</div>` : ''}</div></li>`;
       }).join('');
-      card.classList.remove('hidden');
-    }
-
-    function copyDM() {
-      navigator.clipboard.writeText(document.getElementById('negotiationDmText').textContent).then(() => {
-        const btn = document.getElementById('copyDmBtn');
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy DM'; }, 1500);
-      }).catch(() => {});
+      details.classList.remove('hidden');
     }
 
     // ------------------------------------------------------------------
