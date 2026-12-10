@@ -1,6 +1,6 @@
 # Vouch — Buyer's Copilot for Marketplace & Craigslist
 
-**Deployed Cloud Run URL:** `https://vouch-REPLACE_WITH_CLOUD_RUN_URL.a.run.app`
+**Deployed Cloud Run URL:** https://vouch-ai-41122305755.us-east1.run.app (sign in with a Columbia account)
 
 Vouch protects people buying secondhand on Facebook Marketplace, Craigslist and OfferUp. It works in two stages:
 
@@ -156,10 +156,19 @@ Paid endpoints are rate-limited per IP (`RATE_LIMIT_PER_MIN`, default 30).
 
 ## Deploying to Google Cloud Run
 
+The app runs as the Cloud Run service `vouch-ai` (region `us-east1`), built from the `Dockerfile`. A Cloud Build trigger redeploys it on every push to `main` (`cloudbuild.yaml`), keeping its settings. Access is limited to Columbia accounts with Identity-Aware Proxy.
+
+First deploy, by hand:
+
 ```bash
-gcloud run deploy vouch \
+gcloud beta run deploy vouch-ai \
   --source . \
-  --region us-central1 \
-  --allow-unauthenticated \
-  --set-env-vars LLM_API_KEY="$LLM_API_KEY",LLM_MODEL="gemini-4-neon",GUARD_MODEL="gemini-4-hydrogen",WEB_RISK_API_KEY="$WEB_RISK_API_KEY"
+  --region us-east1 \
+  --no-allow-unauthenticated --iap \
+  --memory 1Gi --timeout 300 \
+  --set-env-vars LLM_API_KEY="$LLM_API_KEY",WEB_RISK_API_KEY="$WEB_RISK_API_KEY",VISION_API_KEY="$VISION_API_KEY",LLM_MODEL="gemini-4-neon",GUARD_MODEL="gemini-4-hydrogen"
+
+gcloud beta iap web add-iam-policy-binding --resource-type=cloud-run \
+  --service=vouch-ai --region=us-east1 \
+  --member=domain:columbia.edu --role=roles/iap.httpsResourceAccessor
 ```
