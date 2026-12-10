@@ -11,10 +11,14 @@ body {
   background-size: 24px 24px !important;
 }
 
-h1, h2, h3 { font-family: 'Space Grotesk', sans-serif !important; letter-spacing: -0.02em; }
+/* Type: serif titles (DM Serif Display), typewriter body (DM Mono), inked labels (Special Elite). */
+h1, h2, h3 { font-family: 'DM Serif Display', Georgia, serif !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1.1; }
+/* Section titles a size up so the serif carries the page. */
+h2 { font-size: max(1.5rem, 1em) !important; }
+h3 { font-size: max(1.2rem, 1em) !important; }
 
 /* Small uppercase labels */
-.uppercase { font-family: 'JetBrains Mono', monospace !important; letter-spacing: .06em !important; }
+.uppercase { font-family: 'Special Elite', 'Courier Prime', monospace !important; letter-spacing: .06em !important; font-weight: 400 !important; }
 
 /* Cards */
 .rounded-2xl.border, .rounded-xl.border { border: 1.5px solid #0d1b33 !important; box-shadow: 4px 4px 0 #0d1b33 !important; }
@@ -33,12 +37,12 @@ input:focus, textarea:focus { outline: none !important; box-shadow: 3px 3px 0 #1
 /* Verdict as a stamp */
 #verdictBadge {
   transform: rotate(-2deg); border: 2px solid currentColor; background: transparent !important;
-  font-family: 'JetBrains Mono', monospace; font-size: 12px !important; padding: 4px 10px !important;
+  font-family: 'Special Elite', 'Courier Prime', monospace; font-size: 13px !important; padding: 4px 10px !important;
 }
 #verdictBadge.bg-rose-600 { color: #be123c !important; }
 #verdictBadge.bg-emerald-600 { color: #047857 !important; }
 #verdictBadge.bg-amber-500 { color: #b45309 !important; }
-#verdictHeadline { font-size: 1.6rem !important; line-height: 1.15; }
+#verdictHeadline { font-size: 2.1rem !important; line-height: 1.05; }
 
 /* Header as a letterhead: no bar, sits on the grid, scrolls away */
 header { background: transparent !important; border: none !important; position: static !important; backdrop-filter: none !important; box-shadow: none !important; }
@@ -55,13 +59,13 @@ header h1, header a > div > div:first-child {
   -webkit-mask-size: 160px 80px; mask-size: 160px 80px;
 }
 header p, header a > div > div.text-\[11px\] {
-  display: block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px !important; color: #5a7093 !important; margin-top: 9px !important;
+  display: block; font-family: 'Special Elite', 'Courier Prime', monospace; font-size: 11px !important; color: #5a7093 !important; margin-top: 9px !important;
 }
 
 /* Demo buttons: plain chips (verdict colours are reserved for real verdicts) */
 button[onclick^="applyPreset"] {
   background: #fff !important; color: #0d1b33 !important; border: 1.5px solid #0d1b33 !important;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px !important; padding: 4px 10px !important; box-shadow: 2px 2px 0 #0d1b33 !important;
+  font-family: 'Special Elite', 'Courier Prime', monospace; font-size: 12px !important; padding: 4px 10px !important; box-shadow: 2px 2px 0 #0d1b33 !important;
 }
 button[onclick^="applyPreset"]:hover { background: #1d3cae !important; color: #fff !important; transform: translate(1px, 1px); box-shadow: 1px 1px 0 #0d1b33 !important; }
 
@@ -73,12 +77,12 @@ button[onclick^="applyPreset"]:hover { background: #1d3cae !important; color: #f
 #inspectionList > li::before{content:"";position:absolute;left:0;top:1px;width:18px;height:18px;border:2px solid currentColor;background:transparent}
 
 div:has(> #inspectionList){border-left:10px solid #1d3cae!important;padding:22px!important}
-div:has(> #inspectionList) > h3, div:has(> #mcpStatusPill) > h3{display:inline-block;background:#1d3cae;color:#fff;font-family:'JetBrains Mono',monospace!important;text-transform:uppercase;letter-spacing:.12em;
+div:has(> #inspectionList) > h3, div:has(> #mcpStatusPill) > h3{display:inline-block;background:#1d3cae;color:#fff;font-family:'Special Elite','Courier Prime',monospace!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.12em;line-height:1.3;
   font-size:12px!important;padding:4px 10px;margin-bottom:6px!important}
 #inspectionList{font-size:15px!important;color:#0d1b33!important}
 #inspectionList > li{padding-left:64px;padding-bottom:8px;padding-top:2px;border-bottom:1px dashed #b4c4db}
 #inspectionList > li:last-child{border-bottom:none}
-#inspectionList > li::after{content:counter(chk, decimal-leading-zero);position:absolute;left:28px;top:2px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#1d3cae}
+#inspectionList > li::after{content:counter(chk, decimal-leading-zero);position:absolute;left:28px;top:2px;font-family:'Special Elite','Courier Prime',monospace;font-size:12px;font-weight:700;color:#1d3cae}
 #inspectionList > li::before{color:#1d3cae}
 div:has(> #mcpStatusPill){justify-content:flex-start!important;gap:8px} div:has(> #mcpStatusPill) > h3{margin-bottom:0!important}
 #mcpStatusPill{background:#ffffffb3!important;color:#2f405a!important;border:1px solid #b4c4db;font-weight:600!important;padding:4px 8px!important}
@@ -86,3 +90,6 @@ div:has(> #mcpStatusPill){justify-content:flex-start!important;gap:8px} div:has(
 /* Info tags (what the verdict / price is based on) stay pill-shaped, so they read
    differently from the square stamp and section labels next to them. */
 #stageBadge, #mcpStatusPill { border-radius: 999px !important; padding: 3px 10px !important; }
+
+/* DM Mono has no bold: use its medium instead of a faked bold. */
+body { font-synthesis-weight: none; }

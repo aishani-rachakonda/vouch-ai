@@ -14,8 +14,8 @@
             slate: { 50: '#f5f8fc', 100: '#ebf1f8', 200: '#d6e0ee', 300: '#b4c4db', 400: '#8197b8', 500: '#5a7093', 600: '#435775', 700: '#2f405a', 800: '#1c2a40', 900: '#0d1b33', 950: '#060f20' }
           },
           fontFamily: {
-            sans: ['IBM Plex Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+            sans: ['DM Mono', 'ui-monospace', 'monospace'],
+            mono: ['DM Mono', 'ui-monospace', 'monospace']
           },
           borderRadius: { md: '0', lg: '0', xl: '0', '2xl': '0', full: '0' }
         }
@@ -23,14 +23,50 @@
     }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Courier+Prime&family=Special+Elite&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
   <style>
     details > summary { list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
     .no-scrollbar { scrollbar-width: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
+    .cases tr.case-row { cursor: pointer; }
+    .cases tr.case-row:hover td { background: #f5f8fc; }
+    .cases tr.case-row.open td { background: #eef2fd; }
+    .cases td, .cases th { vertical-align: top; }
+    .caret { display: inline-block; transition: transform .15s; }
+    tr.open .caret { transform: rotate(90deg); }
+    .steps { list-style: none; padding: 0; margin: 0; border-left: 2px solid #d6e0ee; margin-left: 10px; }
+    .step { position: relative; display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 6px 0 8px 10px; }
+    .step + .step { border-top: 1px dashed #d6e0ee; }
+    .step-n { font-size: 11px; font-weight: 700; color: #1d3cae; padding-top: 1px; }
+    .step-result { margin-top: 2px; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+    .step-result.full { display: block; }
+    /* Verdicts and labels: ink-coloured mono tags with a square marker (no boxes). */
+    .tag { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-family: 'Special Elite', 'Courier Prime', monospace;
+           font-size: 12px; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; }
+    .tag::before { content: ""; width: 7px; height: 7px; background: currentColor; flex: none; }
+    .t-run { color: #be123c; } .t-caution { color: #c2410c; } .t-verify { color: #a16207; }
+    .t-legit { color: #047857; } .t-over { color: #0369a1; } .t-none { color: #5a7093; }
+    .tag.wrong { opacity: .55; }
+    .mark { font-size: 12px; font-weight: 700; margin-left: 6px; } .mark.ok { color: #047857; } .mark.no { color: #be123c; }
+    /* Column heads and small labels in the app's mono caps. */
+    .caps { font-family: 'Special Elite', 'Courier Prime', monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #5a7093; font-weight: 400; }
+    /* Filters and set links styled like the app's demo chips. */
+    .chipbtn { font-family: 'Special Elite', 'Courier Prime', monospace; font-size: 12px; padding: 4px 10px; background: #fff; color: #0d1b33;
+               border: 1.5px solid #0d1b33; box-shadow: 2px 2px 0 #0d1b33; }
+    .chipbtn:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #0d1b33; }
+    .chipbtn.on { background: #1d3cae; color: #fff; }
+    .panel-rule { border-top: 1.5px solid #0d1b33; }
   </style>
   <link rel="stylesheet" href="/static/theme.css">
+  <style>
+    /* Examples page title sizes (fonts come from theme.css). */
+    h1, h2 { line-height: 1 !important; }
+    h1 { font-size: 2.4rem !important; }
+    h2 { font-size: 1.7rem !important; }
+    body { font-family: 'DM Mono', ui-monospace, monospace; }
+    .step-n { font-family: 'Special Elite', 'Courier Prime', monospace !important; }
+  </style>
 </head>
 <body class="bg-slate-100 text-slate-900 antialiased font-sans">
   <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
@@ -39,78 +75,121 @@
         <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold">V</div>
         <div>
           <div class="text-base font-bold tracking-tight leading-none">Vouch</div>
-          <div class="text-[11px] text-slate-500">Examples &amp; evaluation</div>
+          <div class="text-[11px] text-slate-500">Examples &amp; Evaluation</div>
         </div>
       </a>
-      <a href="/" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-brand-600 text-sm font-semibold">Open the app</a>
+      <a href="/" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-brand-600 text-sm font-semibold">Open the App</a>
     </div>
-    <nav id="setNav" class="no-scrollbar max-w-6xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto pb-2 text-sm"></nav>
+    <nav id="setNav" class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap gap-2.5 pt-3 pb-1"></nav>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
-    <section class="space-y-3">
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">The test cases, with what happened</h1>
-      <p class="text-slate-600 max-w-3xl">Each test set compares <b>Vouch</b> (auditors + an investigator agent that looks up the seller with real tools + a Gemini judge) against <b>plain Gemini</b> (the same model, given the same listing, URL, price and chat, but no tools). Real listing pages link to the live page; open them in a browser to see what a buyer sees.</p>
-      <p class="text-slate-600 max-w-3xl">None of these sets was used to tune Vouch. Each set shows the newest version of Vouch that was run on it. Where a system ran more than once, each case is scored by its majority answer, and the page shows that majority answer. The data files are in <code>eval/sets/test/</code>; the full numbers are in <code>EVALUATIONS.md</code>.</p>
-      <div class="rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm p-3 max-w-3xl">
-        <b>About the labels:</b> "Reported scam" means the website or business was named in a BBB Scam Tracker victim report or a public scam database. We did not verify these reports ourselves. Do not enter personal or payment details on any reported site.
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-12 space-y-8">
+    <section class="rounded-xl border bg-white">
+      <div class="p-6 space-y-2">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Vouch vs. Plain Gemini, Case by Case</h1>
+        <p class="text-slate-600 max-w-3xl">Vouch (agents that look up the seller with real tools, then a judge) against Plain Gemini (the same model, given the same listing, price and chat, with no tools).</p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
+          <span class="caps">Verdicts</span>
+          <span class="tag t-run">Run</span><span class="tag t-caution">Caution</span><span class="tag t-verify">Verify in Person</span>
+          <span class="tag t-legit">Looks Legit / Buy</span><span class="tag t-over">Overpriced</span>
+          <span class="text-xs text-slate-500"><span class="mark ok">✓</span> Matches the Label · <span class="mark no">✗</span> Doesn't (a Reported Scam Needs Run)</span>
+        </div>
+      </div>
+      <div class="panel-rule overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-slate-200">
+              <th class="caps text-left px-6 py-3">Test Set</th>
+              <th class="caps text-right px-3 py-3">Cases</th>
+              <th class="caps text-right px-3 py-3">Accuracy<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
+              <th class="caps text-right px-3 py-3">Scams Caught<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
+              <th class="caps text-right px-6 py-3">Honest Sellers Accused<div class="normal-case tracking-normal font-normal">Vouch · Gemini</div></th>
+            </tr>
+          </thead>
+          <tbody id="scoreboard"></tbody>
+        </table>
       </div>
     </section>
 
-    <section id="overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+    <div id="sets" class="space-y-8"></div>
 
-    <div id="sets" class="space-y-12"></div>
-
-    <footer class="text-xs text-slate-500 border-t border-slate-200 pt-6 pb-10">
-      Generated from the evaluation results in the repository (<code>eval/build_examples.py</code>). Live pages change over time; facts shown were recorded when each set was built (December 2026).
+    <footer class="rounded-xl border bg-white p-5 text-xs text-slate-600 space-y-1.5">
+      <p><b>About the Labels:</b> "Reported scam" means the website or business was named in a BBB Scam Tracker victim report or a public scam database. I did not verify these reports myself. Do not enter personal or payment details on any reported site.</p>
+      <p>Where a system ran more than once, each case shows its majority answer. Facts were recorded when each set was built (December 2026); live pages change over time. Full numbers: <code>EVALUATIONS.md</code>. Data: <code>eval/sets/test/</code>.</p>
     </footer>
   </main>
 
   <script>
     const LABEL = {
-      RUN: ['Reported scam', 'bg-rose-100 text-rose-800 border-rose-200'],
-      RISKY: ['Risky listing', 'bg-amber-100 text-amber-800 border-amber-200'],
-      BUY: ['Real / honest', 'bg-emerald-100 text-emerald-800 border-emerald-200'],
-      OVERPRICED: ['Honest, overpriced', 'bg-sky-100 text-sky-800 border-sky-200'],
-      OUT_OF_SCOPE: ['Not a purchase', 'bg-slate-100 text-slate-700 border-slate-200'],
+      RUN: ['Reported Scam', 't-run'],
+      RISKY: ['Risky Listing', 't-caution'],
+      BUY: ['Honest', 't-legit'],
+      OVERPRICED: ['Honest, Overpriced', 't-over'],
+      OUT_OF_SCOPE: ['Not a Purchase', 't-none'],
     };
     const VERDICT = {
-      RUN_BUY_NEW: 'Run', OVERPRICED_BUY_NEW: 'Overpriced', BUY_USED_VERIFY_IN_PERSON: 'Verify in person', BUY_USED: 'Looks legit', OUT_OF_SCOPE: "Can't check (not a purchase)",
+      RUN_BUY_NEW: 'Run', OVERPRICED_BUY_NEW: 'Overpriced', BUY_USED_VERIFY_IN_PERSON: 'Verify in Person', BUY_USED: 'Looks Legit', OUT_OF_SCOPE: "Can't Check",
     };
     const PLAIN = { RUN: 'Run', CAUTION: 'Caution', BUY: 'Buy', OVERPRICED: 'Overpriced', ERROR: 'Error' };
-    const FILTERS = [['all', 'All'], ['scam', 'Reported scams'], ['honest', 'Honest'], ['diff', 'Vouch vs plain differ'], ['miss', 'Vouch wrong']];
+    const FILTERS = [['diff', 'Vouch and Gemini Differ'], ['miss', 'Vouch Wrong'], ['scam', 'Reported Scams'], ['honest', 'Honest'], ['all', 'All']];
     let DATA = null;
     const filterState = {};
 
+    // Some captured page titles arrive HTML-encoded ("C&amp;L"); decode before escaping.
+    function dec(s) { const t = document.createElement('textarea'); t.innerHTML = String(s ?? '').replace(/<br\s*\/?>/gi, '\n'); return t.value; }
     function esc(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
+    const txt = (s) => esc(dec(s));
+    // Saved results were cut at a fixed length; mark text that stops mid-sentence.
+    function ell(t) {
+      if (!t || t.length <= 60 || /[.!?)\]"'”]$/.test(t)) return t;
+      const r = t.replace(/\s*\S*$/, '');
+      return /[.!?]$/.test(r) ? r : r.replace(/[\s,;:–—-]+$/, '') + '…';
+    }
+    // Template-ad titles are the ad's first line cut at a fixed length; end them on a whole word.
+    function shortTitle(s) {
+      const t = dec(s).trim();
+      if (t.length < 70 || /[.!?)]$/.test(t)) return esc(t);
+      const cut = t.slice(0, 70);
+      return esc(cut.slice(0, Math.max(cut.lastIndexOf(' '), 40)).replace(/[\s,.;:–—-]+$/, '')) + '…';
+    }
     function money(v) { return (v == null || isNaN(v)) ? '' : '$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
     function pct(a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; }
-
-    function chip(ok, text) {
-      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${ok ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200'}">${ok ? '✓' : '✗'} ${esc(text)}</span>`;
+    // "Set A. Business Websites: Testing Fake-Store Detection" -> ["A", "Business Websites", "Testing Fake-Store Detection"]
+    function parts(title) {
+      const m = /^Set (\w)\.\s*([^:]+):\s*(.*)$/.exec(title || '');
+      return m ? [m[1], m[2], m[3]] : ['', title, ''];
     }
 
+    // Verdicts are coloured by what they tell the buyer; ✓/✗ says whether they matched the label.
+    const VOUCH_TONE = { RUN_BUY_NEW: 't-run', BUY_USED_VERIFY_IN_PERSON: 't-verify', BUY_USED: 't-legit', OVERPRICED_BUY_NEW: 't-over', OUT_OF_SCOPE: 't-none' };
+    const PLAIN_TONE = { RUN: 't-run', CAUTION: 't-caution', BUY: 't-legit', OVERPRICED: 't-over', ERROR: 't-none' };
+    function chip(ok, text, tone) {
+      return `<span class="whitespace-nowrap"><span class="tag ${tone || 't-none'} ${ok ? '' : 'wrong'}">${esc(text)}</span><span class="mark ${ok ? 'ok' : 'no'}" title="${ok ? 'Matches the label' : 'Does not match the label'}">${ok ? '✓' : '✗'}</span></span>`;
+    }
+    const SMALL = new Set(['a', 'an', 'the', 'and', 'or', 'of', 'in', 'on', 'to', 'for', 'vs', 'with', 'by']);
+    const tc = (t) => String(t).replace(/[A-Za-z][\w'-]*/g, (w, i) => (i && SMALL.has(w.toLowerCase())) ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1));
+
     function renderOverview() {
-      document.getElementById('setNav').innerHTML = DATA.sets.map(s =>
-        `<a href="#set-${s.key}" class="shrink-0 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 font-medium">${esc(s.title)}</a>`).join('');
-      document.getElementById('overview').innerHTML = DATA.sets.map(s => {
-        const m = s.summary;
-        const row = (name, correct, blocked, accused, strong) => `
-          <div class="flex items-center justify-between text-sm ${strong ? 'font-semibold' : 'text-slate-600'}">
-            <span>${name}</span>
-            <span class="tabular-nums">${correct}/${m.n} <span class="text-xs font-normal text-slate-400">· ${blocked}/${m.scams} scams · ${accused} accused</span></span>
-          </div>`;
+      document.getElementById('setNav').innerHTML = DATA.sets.map(s => {
+        const [L, name] = parts(s.title);
+        return `<a href="#set-${s.key}" class="chipbtn">${L}. ${esc(name)}</a>`;
+      }).join('');
+      const pair = (v, p, strong) => `<span class="${strong ? 'font-semibold text-slate-900' : ''}">${v}</span>${p == null ? '' : ` <span class="text-slate-400">·</span> <span class="text-slate-500">${p}</span>`}`;
+      document.getElementById('scoreboard').innerHTML = DATA.sets.map(s => {
+        const m = s.summary, [L, name, tests] = parts(s.title), hp = s.has_plain;
+        const acc = pair(`${pct(m.vouch_correct, m.n)}`, hp ? pct(m.plain_correct, m.n) : null, true);
+        const caught = m.scams ? pair(`${m.vouch_scams_blocked}/${m.scams}`, hp ? `${m.plain_scams_blocked}/${m.scams}` : null, true) : '<span class="text-slate-400">—</span>';
+        const accused = m.honest ? pair(`${m.vouch_honest_accused}/${m.honest}`, hp ? `${m.plain_honest_accused}/${m.honest}` : null, true) : '<span class="text-slate-400">—</span>';
         return `
-          <a href="#set-${s.key}" class="block bg-white rounded-2xl border border-slate-200 p-4 hover:border-brand-500 transition">
-            <div class="text-sm font-bold">${esc(s.title)}</div>
-            <div class="text-xs text-slate-500 mb-3">${m.n} cases · ${esc(s.system)}, ${s.runs} run${s.runs > 1 ? 's' : ''}</div>
-            <div class="space-y-1">
-              ${row('Vouch', m.vouch_correct, m.vouch_scams_blocked, m.vouch_honest_accused, true)}
-              ${s.has_plain ? row('Plain Gemini', m.plain_correct, m.plain_scams_blocked, m.plain_honest_accused, false) : '<div class="text-xs text-slate-400">No plain-Gemini run for this set</div>'}
-            </div>
-          </a>`;
+          <tr class="border-t border-slate-100 hover:bg-slate-50">
+            <td class="px-6 py-3"><a href="#set-${s.key}" class="font-semibold hover:text-brand-700">${L}. ${esc(name)}</a><div class="text-xs text-slate-500">${esc(tests)}${hp ? '' : ' · No Plain-Gemini Run'}</div></td>
+            <td class="px-3 py-3 text-right tabular-nums">${m.n}</td>
+            <td class="px-3 py-3 text-right tabular-nums">${acc}</td>
+            <td class="px-3 py-3 text-right tabular-nums">${caught}</td>
+            <td class="px-6 py-3 text-right tabular-nums">${accused}</td>
+          </tr>`;
       }).join('');
     }
 
@@ -121,116 +200,160 @@
       if (f === 'miss') return !c.vouch.correct;
       return true;
     }
+    const filtersFor = (s) => FILTERS.filter(([k]) => s.has_plain || k !== 'diff');
+    const count = (s, f) => s.cases.filter(c => passes(c, f)).length;
 
-    function caseCard(s, c) {
-      const [lab, labCls] = LABEL[c.label] || [c.label, 'bg-slate-100 text-slate-700 border-slate-200'];
-      const src = c.source || {};
-      const srcLine = src.type ? [src.type, src.report_date, src.victim_location, src.dollars_lost != null && src.dollars_lost !== '' ? `$${src.dollars_lost} lost` : null, src.location]
-        .filter(Boolean).map(esc).join(' · ') : '';
+    function caseRows(s, c) {
+      const [lab, labCls] = LABEL[c.label] || [c.label, 't-none'];
+      const cols = s.has_plain ? 6 : 5;
       return `
-        <article class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col gap-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${labCls}">${lab}</span>
-            <span class="text-[11px] text-slate-400">${esc(c.category || '')}</span>
-          </div>
-          <div>
-            <h3 class="text-sm font-semibold leading-snug">${esc(c.title)}</h3>
-            <div class="text-xs text-slate-500 mt-0.5">${c.entity ? esc(c.entity) + ' · ' : ''}<span class="font-semibold text-slate-800">${money(c.price)}</span></div>
-            ${c.listing_url ? `<a href="${esc(c.listing_url)}" target="_blank" rel="noopener noreferrer nofollow" class="text-xs text-brand-700 hover:underline break-all">${esc(c.listing_url.replace(/^https?:\/\//, '').slice(0, 70))}${c.listing_url.length > 78 ? '…' : ''} ↗</a>` : ''}
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${chip(c.vouch.correct, 'Vouch: ' + (VERDICT[c.vouch.verdict] || c.vouch.verdict))}
-            ${c.plain ? chip(c.plain.correct, 'Plain: ' + (PLAIN[c.plain.answer] || c.plain.answer)) : ''}
-          </div>
-          <details class="group" data-set="${s.key}" data-id="${esc(c.id)}">
-            <summary class="cursor-pointer text-xs font-semibold text-slate-600 inline-flex items-center gap-1"><span class="group-open:rotate-90 transition">›</span> Details</summary>
-            <div class="details-body mt-2 space-y-2.5 text-xs"></div>
-          </details>
-          ${srcLine ? `<div class="text-[11px] text-slate-400 border-t border-slate-100 pt-2">${srcLine}</div>` : ''}
-        </article>`;
+        <tbody class="border-t border-slate-100" data-set="${s.key}" data-id="${esc(c.id)}">
+          <tr class="case-row" onclick="toggleCase(this)">
+            <td class="pl-6 pr-2 py-3"><span class="tag ${labCls}">${lab}</span></td>
+            <td class="px-2 py-3 min-w-[14rem]"><div class="font-medium leading-snug" title="${txt(c.title)}">${shortTitle(c.title)}</div><div class="text-xs text-slate-500">${txt(c.entity || c.category || '')}</div></td>
+            <td class="px-2 py-3 text-right tabular-nums whitespace-nowrap">${money(c.price)}</td>
+            <td class="px-2 py-3">${chip(c.vouch.correct, VERDICT[c.vouch.verdict] || c.vouch.verdict, VOUCH_TONE[c.vouch.verdict])}</td>
+            ${s.has_plain ? `<td class="px-2 py-3">${c.plain ? chip(c.plain.correct, PLAIN[c.plain.answer] || c.plain.answer, PLAIN_TONE[c.plain.answer]) : ''}</td>` : ''}
+            <td class="pr-6 pl-2 py-3 text-right text-slate-400"><span class="caret">›</span></td>
+          </tr>
+          <tr class="detail-row hidden"><td colspan="${cols}" class="px-6 pb-5 pt-1"><div class="details-body grid md:grid-cols-2 gap-x-6 gap-y-3 text-xs"></div></td></tr>
+        </tbody>`;
     }
 
+
+    // One investigator step, e.g. "[playbook] lookup_domain(x.com) -> x.com: registered 2025-03-31 (254 days ago)".
+    const TOOL = {
+      web_search: 'Web search', fetch_page: 'Opened page', lookup_domain: 'Domain age',
+      check_url_reputation: 'Google Web Risk', reverse_image_search: 'Reverse image search', decode_vin: 'VIN decode',
+    };
+    function parseStep(st) {
+      const m = /^(\[playbook\]\s*)?(\w+)\(/.exec(st);
+      if (!m) return { tool: '', arg: '', result: st, required: false };
+      const rest = st.slice(m[0].length), cut = rest.indexOf(') -> ');
+      return cut < 0 ? { tool: m[2], arg: rest.replace(/\)$/, ''), result: '', required: !!m[1] }
+                     : { tool: m[2], arg: rest.slice(0, cut), result: rest.slice(cut + 5), required: !!m[1] };
+    }
+    function stepTone(tool, result) {
+      if (tool === 'check_url_reputation') return /^not flagged/i.test(result) ? 'ok' : 'bad';
+      if (tool === 'lookup_domain') { const d = /\((\d+) days ago\)/.exec(result); if (d) return +d[1] < 365 ? 'warn' : 'ok'; }
+      return '';
+    }
+    function stepHtml(st, i) {
+      let { tool, arg, result, required } = parseStep(dec(st));
+      const tone = stepTone(tool, result);
+      const toneCls = { ok: 'text-emerald-700', warn: 'text-amber-700', bad: 'text-rose-700' }[tone] || 'text-slate-700';
+      const isUrl = /^https?:\/\//.test(arg);
+      if (tool === 'reverse_image_search' && /^\d+$/.test(arg)) arg = 'Photo ' + arg;
+      const argHtml = !arg ? '' : isUrl
+        ? `<a href="${esc(arg)}" target="_blank" rel="noopener noreferrer nofollow" class="font-mono text-[11px] text-brand-700 hover:underline break-all">${esc(arg.replace(/^https?:\/\/(www\.)?/, '').slice(0, 80))}</a>`
+        : `<span class="font-mono text-[11px] text-slate-600 break-words">${esc(arg.slice(0, 160))}</span>`;
+      const clean = ell(result.replace(/\*\*/g, '').trim());
+      return `
+        <li class="step">
+          <span class="step-n font-mono">${String(i + 1).padStart(2, '0')}</span>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-semibold text-slate-800">${esc(TOOL[tool] || tool || 'Step')}</span>
+              ${required ? '<span class="caps" style="font-size:9.5px">Required Check</span>' : ''}
+            </div>
+            ${argHtml ? `<div>${argHtml}</div>` : ''}
+            ${clean ? `<div class="step-result ${toneCls}" onclick="this.classList.toggle('full')" title="Click to show all">${esc(clean)}</div>` : ''}
+          </div>
+        </li>`;
+    }
+
+    function block(title, inner) { return `<div><div class="caps mb-1.5">${title}</div>${inner}</div>`; }
+
     function detailsHtml(c) {
-      const parts = [];
-      parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Listing</div><p class="whitespace-pre-wrap text-slate-700 bg-slate-50 rounded-lg p-2">${esc(c.listing_text)}</p></div>`);
+      const left = [], right = [];
+      if (c.listing_url) left.push(block('Listing Page', `<a href="${esc(c.listing_url)}" target="_blank" rel="noopener noreferrer nofollow" class="text-brand-700 hover:underline break-all">${esc(c.listing_url)} ↗</a>`));
+      left.push(block('Listing', `<p class="whitespace-pre-wrap text-slate-700 bg-slate-50 p-2 max-h-48 overflow-auto">${txt(c.listing_text)}</p>`));
       if (c.turns && c.turns.length) {
-        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Chat</div><div class="space-y-1">${c.turns.map(t =>
-          `<div class="${t.speaker === 'seller' ? '' : 'text-right'}"><span class="inline-block max-w-[90%] text-left rounded-xl px-2.5 py-1.5 ${t.speaker === 'seller' ? 'bg-slate-100' : 'bg-brand-600 text-white'}">${esc(t.text)}</span></div>`).join('')}</div></div>`);
-      }
-      const inv = c.vouch.investigation;
-      if (inv && inv.steps && inv.steps.length) {
-        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">What Vouch's investigator found</div>
-          ${inv.summary ? `<p class="text-slate-700 mb-1">${esc(inv.summary)}</p>` : ''}
-          ${(inv.evidence || []).map(e => `<div class="rounded-md bg-sky-50 border border-sky-100 px-2 py-1 mb-1">${esc(e.replace(/^(HARD|SOFT):\s*/, ''))}</div>`).join('')}
-          <ol class="list-decimal pl-4 text-slate-600 space-y-0.5">${inv.steps.map(st => `<li class="break-words">${esc(st)}</li>`).join('')}</ol></div>`);
-      }
-      if (c.vouch.signals && c.vouch.signals.length) {
-        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Flags</div><ul class="list-disc pl-4 text-slate-600 space-y-0.5">${c.vouch.signals.map(x => `<li class="break-words">${esc(x)}</li>`).join('')}</ul></div>`);
-      }
-      if (c.vouch.suggested_reply) {
-        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Vouch's suggested message to the seller</div><p class="italic text-slate-700">"${esc(c.vouch.suggested_reply)}"</p></div>`);
+        left.push(block('Chat', `<div class="space-y-1">${c.turns.map(t =>
+          `<div class="${t.speaker === 'seller' ? '' : 'text-right'}"><span class="inline-block max-w-[90%] text-left px-2.5 py-1.5 ${t.speaker === 'seller' ? 'bg-slate-100' : 'bg-brand-600 text-white'}">${txt(t.text)}</span></div>`).join('')}</div>`));
       }
       const src = c.source || {};
-      const srcBits = [];
-      if (src.summary) srcBits.push(esc(src.summary));
-      if (src.evidence && src.evidence.detail) srcBits.push(esc(src.evidence.detail));
+      const srcLine = [src.type && tc(src.type), src.report_date, src.victim_location, src.dollars_lost != null && src.dollars_lost !== '' ? `$${src.dollars_lost} lost` : null].filter(Boolean).map(esc).join(' · ');
+      const srcBits = [srcLine, src.summary && esc(src.summary), src.evidence && src.evidence.detail && esc(src.evidence.detail)].filter(Boolean);
       const srcUrl = src.url || src.bbb_profile || (src.evidence && src.evidence.url);
       if (srcBits.length || srcUrl) {
-        parts.push(`<div><div class="font-semibold text-slate-700 mb-0.5">Where the label comes from</div><p class="text-slate-600">${srcBits.join(' ')}</p>${srcUrl ? `<a href="${esc(srcUrl)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:underline break-all">${esc(srcUrl.slice(0, 90))} ↗</a>` : ''}</div>`);
+        left.push(block('Why It Is Labeled This Way', `<p class="text-slate-600">${srcBits.join('<br>')}</p>${srcUrl ? `<a href="${esc(srcUrl)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:underline break-all">${esc(srcUrl.slice(0, 90))} ↗</a>` : ''}`));
       }
       if (c.build_time_facts && c.build_time_facts.registered) {
         const f = c.build_time_facts;
-        parts.push(`<div class="text-slate-500">Recorded on ${esc(f.observed)}: ${esc(f.domain)} registered ${esc(f.registered)}.</div>`);
+        left.push(`<div class="text-slate-500">Recorded on ${esc(f.observed)}: ${esc(f.domain)} registered ${esc(f.registered)}.</div>`);
       }
-      return parts.join('');
+      const inv = c.vouch.investigation;
+      if (inv && (inv.summary || (inv.evidence || []).length)) {
+        right.push(block("What Vouch Found", `${inv.summary ? `<p class="text-slate-700 mb-1">${txt(inv.summary)}</p>` : ''}
+          ${(inv.evidence || []).map(e => `<div class="bg-sky-50 border border-sky-100 px-2 py-1 mb-1">${txt(e.replace(/^(HARD|SOFT):\s*/, ''))}</div>`).join('')}`));
+      }
+      if (c.vouch.signals && c.vouch.signals.length) {
+        right.push(block('Red Flags', `<ul class="list-disc pl-4 text-slate-600 space-y-0.5">${c.vouch.signals.map(x => `<li class="break-words">${esc(ell(dec(String(x).replace(/^[A-Z_]+\/[A-Z]+\/[^:]*:\s*/, ''))))}</li>`).join('')}</ul>`));
+      }
+      if (c.vouch.suggested_reply) {
+        right.push(block('Suggested Message to the Seller', `<p class="italic text-slate-700">"${txt(c.vouch.suggested_reply)}"</p>`));
+      }
+      if (inv && inv.steps && inv.steps.length) {
+        right.push(`<details class="group"><summary class="cursor-pointer font-semibold text-slate-600"><span class="inline-block group-open:rotate-90 transition">›</span> Tool Calls (${inv.steps.length})</summary>
+          <ol class="steps mt-2">${inv.steps.map((st, i) => stepHtml(st, i)).join('')}</ol></details>`);
+      }
+      return `<div class="space-y-3 min-w-0">${left.join('')}</div><div class="space-y-3 min-w-0">${right.join('')}</div>`;
+    }
+
+    function toggleCase(tr) {
+      const tb = tr.parentElement, det = tb.querySelector('.detail-row'), body = tb.querySelector('.details-body');
+      if (!body.dataset.filled) {
+        const s = DATA.sets.find(x => x.key === tb.dataset.set), c = s && s.cases.find(x => x.id === tb.dataset.id);
+        if (c) { body.innerHTML = detailsHtml(c); body.dataset.filled = '1'; }
+      }
+      det.classList.toggle('hidden');
+      tr.classList.toggle('open', !det.classList.contains('hidden'));
     }
 
     function renderSet(s) {
-      const f = filterState[s.key] || 'all';
+      const f = filterState[s.key];
       const shown = s.cases.filter(c => passes(c, f));
-      document.getElementById(`grid-${s.key}`).innerHTML = shown.length
-        ? shown.map(c => caseCard(s, c)).join('')
-        : `<div class="col-span-full text-sm text-slate-500 bg-white rounded-2xl border border-slate-200 p-6 text-center">No cases match this filter.</div>`;
+      const head = `<thead><tr class="border-b border-slate-200">
+          <th class="caps text-left pl-6 pr-2 py-3">Label</th><th class="caps text-left px-2 py-3">Listing</th>
+          <th class="caps text-right px-2 py-3">Price</th><th class="caps text-left px-2 py-3">Vouch</th>
+          ${s.has_plain ? '<th class="caps text-left px-2 py-3">Gemini</th>' : ''}<th></th></tr></thead>`;
+      document.getElementById(`table-${s.key}`).innerHTML = shown.length
+        ? head + shown.map(c => caseRows(s, c)).join('')
+        : `<tbody><tr><td class="text-sm text-slate-500 p-6 text-center">No Cases Match This Filter.</td></tr></tbody>`;
       document.querySelectorAll(`[data-filter-set="${s.key}"]`).forEach(b => {
         const on = b.dataset.filter === f;
-        b.className = 'text-xs font-semibold px-2.5 py-1 rounded-full border ' + (on ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50');
+        b.className = 'chipbtn' + (on ? ' on' : '');
       });
     }
 
     function renderSets() {
       document.getElementById('sets').innerHTML = DATA.sets.map(s => {
-        const m = s.summary;
+        const [L, name, tests] = parts(s.title);
+        const runs = `${esc(tc(s.system))}, ${s.runs} Run${s.runs > 1 ? 's' : ''}`;
         return `
-          <section id="set-${s.key}" class="scroll-mt-28 space-y-4">
-            <div class="space-y-1.5">
-              <h2 class="text-xl font-bold tracking-tight">${esc(s.title)}</h2>
-              <p class="text-sm text-slate-600 max-w-3xl">${esc(s.about)}</p>
-              <div class="flex flex-wrap gap-2 text-xs text-slate-600">
-                <span class="px-2 py-1 rounded-lg bg-white border border-slate-200">${esc(s.system)} <b>${m.vouch_correct}/${m.n}</b> (${pct(m.vouch_correct, m.n)})</span>
-                ${s.has_plain ? `<span class="px-2 py-1 rounded-lg bg-white border border-slate-200">Plain Gemini <b>${m.plain_correct}/${m.n}</b> (${pct(m.plain_correct, m.n)})</span>` : ''}
-                <span class="px-2 py-1 rounded-lg bg-white border border-slate-200">Data: <code>${esc(s.dataset_file)}</code></span>
-              </div>
+          <section id="set-${s.key}" class="scroll-mt-6 rounded-xl border bg-white">
+            <div class="p-6 pb-4 space-y-3">
+            <div>
+              <h2 class="text-xl font-bold tracking-tight">${L}. ${esc(name)}</h2>
+              <div class="text-sm text-slate-500">${esc(tests)} · ${runs}</div>
+              <details class="mt-1.5 max-w-3xl"><summary class="cursor-pointer text-xs font-semibold text-brand-700">› How This Set Was Built</summary>
+                <p class="text-sm text-slate-600 mt-1">${esc(s.about.replace(/^Set \w\.\s*/, ''))}</p></details>
             </div>
-            <div class="flex flex-wrap gap-1.5">${FILTERS.filter(([k]) => s.has_plain || k !== 'diff').map(([k, t]) =>
-              `<button type="button" data-filter-set="${s.key}" data-filter="${k}" onclick="setFilter('${s.key}','${k}')">${t}</button>`).join('')}</div>
-            <div id="grid-${s.key}" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-start"></div>
+            <div class="flex flex-wrap gap-2.5">${filtersFor(s).map(([k, t]) =>
+              `<button type="button" data-filter-set="${s.key}" data-filter="${k}" onclick="setFilter('${s.key}','${k}')">${t} (${count(s, k)})</button>`).join('')}</div>
+            </div>
+            <div class="panel-rule overflow-x-auto"><table id="table-${s.key}" class="cases w-full text-sm"></table></div>
           </section>`;
       }).join('');
-      DATA.sets.forEach(renderSet);
+      DATA.sets.forEach(s => {
+        // Open on the cases where Vouch and Gemini disagree; fall back to everything.
+        filterState[s.key] = s.has_plain && count(s, 'diff') ? 'diff' : 'all';
+        renderSet(s);
+      });
     }
 
     function setFilter(key, f) { filterState[key] = f; renderSet(DATA.sets.find(s => s.key === key)); }
-
-    // Fill a card's details only when it is opened (keeps the page light).
-    document.addEventListener('toggle', (e) => {
-      const d = e.target;
-      if (!(d instanceof HTMLDetailsElement) || !d.open || !d.dataset.id) return;
-      const body = d.querySelector('.details-body');
-      if (body.dataset.filled) return;
-      const s = DATA.sets.find(x => x.key === d.dataset.set);
-      const c = s && s.cases.find(x => x.id === d.dataset.id);
-      if (c) { body.innerHTML = detailsHtml(c); body.dataset.filled = '1'; }
-    }, true);
 
     fetch('/static/examples.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
       DATA = d;

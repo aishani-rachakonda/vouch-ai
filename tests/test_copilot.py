@@ -349,12 +349,12 @@ class TestCopilotAPI(unittest.TestCase):
 
     def test_ui_has_copilot_panel(self) -> None:
         html = self.client.get("/").text
-        for marker in ("copilotPanel", "Add to the chat", "Paste chat", "Screenshots", "Suggested", "Approve &amp; Create Shopify Checkout"):
+        for marker in ("copilotPanel", "Add to the Chat", "Paste Chat", "Screenshots", "Suggested", "Approve &amp; Create Shopify Checkout"):
             self.assertIn(marker, html)
 
     def test_ui_has_thread_tabs_and_examples_page(self) -> None:
         html = self.client.get("/").text
-        for marker in ("threadTabs", "Your checks", "+ New check", 'href="/examples"'):
+        for marker in ("threadTabs", "Your Checks", "+ New Check", 'href="/examples"'):
             self.assertIn(marker, html)
         ex = self.client.get("/examples")
         self.assertEqual(ex.status_code, 200)
