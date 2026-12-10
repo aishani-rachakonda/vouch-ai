@@ -170,7 +170,6 @@
               <p class="text-sm font-bold text-brand-800">Vouch</p>
               <span id="liveVouchTime" class="text-[11px] font-mono text-slate-500 tabular-nums">0s</span>
             </div>
-            <p class="text-[11px] text-slate-500">Gemini 4 Neon with tools: checks the seller, the price and the chat</p>
             <ol id="liveVouch" class="timeline mt-3 space-y-3 text-xs max-h-[28rem] overflow-y-auto thin-scroll"></ol>
           </div>
           <div class="bg-white border border-slate-300 rounded-2xl p-4">
@@ -178,7 +177,6 @@
               <p class="text-sm font-bold text-slate-700">Plain Gemini</p>
               <span id="liveGeminiTime" class="text-[11px] font-mono text-slate-500 tabular-nums">0s</span>
             </div>
-            <p class="text-[11px] text-slate-500">Same model, no tools: answers from the listing and chat alone</p>
             <ol id="liveGemini" class="timeline mt-3 space-y-3 text-xs"></ol>
             <div id="liveGeminiVerdict" class="hidden mt-3 pt-3 border-t border-slate-200 flex items-center gap-2"></div>
           </div>
@@ -806,7 +804,7 @@
       thinking.classList.toggle('hidden', !hasThoughts);
       if (!hasThoughts) thinking.open = false;
       document.getElementById('plainThoughts').innerHTML = treeHtml(ptree, null, true);
-      document.getElementById('plainThinkingLabel').textContent = 'Show How Gemini Decided (No Tool Calls)';
+      document.getElementById('plainThinkingLabel').textContent = 'Show How Gemini Decided';
       const reason = document.getElementById('plainReason');
       reason.textContent = p.reason || '';
       reason.classList.toggle('hidden', !p.reason);
@@ -911,7 +909,7 @@
       if (doneP) {
         const [label, tone] = PLAIN_STYLE[p.verdict] || PLAIN_STYLE.ERROR;
         gv.innerHTML = `<span class="verdict-stamp inline-flex items-center px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${tone}">${escapeHtml(label)}</span>
-          <span class="text-[11px] text-slate-500">${p.seconds != null ? 'in ' + Math.round(p.seconds) + 's, ' : ''}0 tool calls</span>`;
+          `;
       }
       const tick = () => {
         if (!t.liveStart) return;

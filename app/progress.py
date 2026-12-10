@@ -46,7 +46,7 @@ def split_thought(raw: str) -> Dict[str, str]:
 
 def emit(kind: str, text: str = "", **extra: Any) -> None:
     sink = _sink.get()
-    if sink is None or not text:
+    if sink is None or (not text and kind != "step_done"):  # a step can finish with nothing to add
         return
     try:
         event: Dict[str, Any] = {"kind": kind, "t": round(time.perf_counter() - _t0.get(), 1)}

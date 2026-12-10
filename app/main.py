@@ -215,7 +215,7 @@ async def _plain(req: ThreadAnalyzeRequest, live: bool) -> dict:
         binary=BINARY_VERDICTS, usage=usage, thoughts=thoughts,
         on_thought=(lambda t: progress.emit("thought", t, parent="plain")) if live else None)
     if live:
-        progress.emit("step_done", "Answered without checking anything", id="plain")
+        progress.emit("step_done", "", id="plain")
     return {"verdict": verdict, "reason": reason, "thoughts": [progress.split_thought(t) for t in thoughts[:6]],
             "stage": "CONVERSATION" if req.turns else "LISTING",
             "token_usage": usage.to_dict(model=llm.model), "seconds": round(time.perf_counter() - t0, 1)}
