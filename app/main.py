@@ -61,7 +61,8 @@ app.add_middleware(
 
 # Per-IP sliding-window limit on the paid endpoints (LLM + search calls).
 # In-memory, so it is per Cloud Run instance: a cost guard, not a security boundary.
-_LIMITED_PATHS = ("/api/analyze", "/api/thread/analyze", "/api/thread/analyze/stream", "/api/chat/parse", "/api/plain-verdict")
+_LIMITED_PATHS = ("/api/analyze", "/api/thread/analyze", "/api/thread/analyze/stream", "/api/chat/parse",
+                  "/api/plain-verdict", "/api/plain-verdict/stream")
 _hits: Dict[str, Deque[float]] = defaultdict(deque)
 
 
@@ -174,31 +175,17 @@ async def api_thread_analyze(req: ThreadAnalyzeRequest) -> FinalVerdict:
         raise HTTPException(status_code=500, detail=f"Analysis failed: {exc}") from exc
 
 
-@app.post("/api/plain-verdict")
-async def api_plain_verdict(req: ThreadAnalyzeRequest) -> dict:
-    """Plain Gemini's answer for the same listing and chat: same model, no tools (for comparison)."""
-    li = req.listing
-    llm, usage, t0 = GeminiLLMClient(), TokenUsageAccumulator(), time.perf_counter()
-    verdict, reason = await plain_answer(llm, li.raw_text, li.asking_price, li.listing_url,
-                                         [t.model_dump() for t in req.turns], images=li.images,
-                                         binary=BINARY_VERDICTS, usage=usage)
-    return {"verdict": verdict, "reason": reason, "stage": "CONVERSATION" if req.turns else "LISTING",
-            "token_usage": usage.to_dict(model=llm.model), "seconds": round(time.perf_counter() - t0, 1)}
-
-
-@app.post("/api/thread/analyze/stream")
-async def api_thread_analyze_stream(req: ThreadAnalyzeRequest) -> StreamingResponse:
-    """Same analysis as /api/thread/analyze, streamed as one JSON object per line: each step,
-    tool call and short reasoning note as it happens, then {"kind": "final", "verdict": ...}."""
+def _ndjson(work) -> StreamingResponse:
+    """Run work() (a coroutine returning a JSON-able dict) and stream its progress events, one JSON
+    object per line, then {"kind": "final", "result": ...} or {"kind": "error", "text": ...}."""
     queue: asyncio.Queue = asyncio.Queue()
 
     async def run() -> None:
         progress.set_sink(queue.put_nowait)  # set inside the task: its context reaches every sub-task
         try:
-            verdict = await analyze_thread(req.listing, turns=req.turns, context=req.context)
-            queue.put_nowait({"kind": "final", "verdict": json.loads(verdict.model_dump_json())})
+            queue.put_nowait({"kind": "final", "result": await work()})
         except Exception as exc:
-            logger.exception("Thread analysis failed: %s", exc)
+            logger.exception("Streamed check failed: %s", exc)
             queue.put_nowait({"kind": "error", "text": f"Analysis failed: {exc}"})
 
     async def lines():
@@ -215,6 +202,45 @@ async def api_thread_analyze_stream(req: ThreadAnalyzeRequest) -> StreamingRespo
 
     return StreamingResponse(lines(), media_type="application/x-ndjson",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+async def _plain(req: ThreadAnalyzeRequest, live: bool) -> dict:
+    li = req.listing
+    llm, usage, t0 = GeminiLLMClient(), TokenUsageAccumulator(), time.perf_counter()
+    thoughts: list = []
+    if live:
+        progress.emit("step", "Reading the listing" + (" and the chat" if req.turns else ""), id="plain")
+    verdict, reason = await plain_answer(
+        llm, li.raw_text, li.asking_price, li.listing_url, [t.model_dump() for t in req.turns], images=li.images,
+        binary=BINARY_VERDICTS, usage=usage, thoughts=thoughts,
+        on_thought=(lambda t: progress.emit("thought", t, parent="plain")) if live else None)
+    if live:
+        progress.emit("step_done", "Answered without checking anything", id="plain")
+    return {"verdict": verdict, "reason": reason, "thoughts": [progress.split_thought(t) for t in thoughts[:6]],
+            "stage": "CONVERSATION" if req.turns else "LISTING",
+            "token_usage": usage.to_dict(model=llm.model), "seconds": round(time.perf_counter() - t0, 1)}
+
+
+@app.post("/api/plain-verdict")
+async def api_plain_verdict(req: ThreadAnalyzeRequest) -> dict:
+    """Plain Gemini's answer for the same listing and chat: same model, no tools (for comparison)."""
+    return await _plain(req, live=False)
+
+
+@app.post("/api/plain-verdict/stream")
+async def api_plain_verdict_stream(req: ThreadAnalyzeRequest) -> StreamingResponse:
+    """Plain Gemini's answer, with its thinking streamed as it happens."""
+    return _ndjson(lambda: _plain(req, live=True))
+
+
+@app.post("/api/thread/analyze/stream")
+async def api_thread_analyze_stream(req: ThreadAnalyzeRequest) -> StreamingResponse:
+    """Same analysis as /api/thread/analyze, streamed: each step, tool call and thought summary as it
+    happens, then the verdict."""
+    async def work() -> dict:
+        verdict = await analyze_thread(req.listing, turns=req.turns, context=req.context)
+        return json.loads(verdict.model_dump_json())
+    return _ndjson(work)
 
 
 @app.post("/api/chat/parse", response_model=ChatParseResponse)

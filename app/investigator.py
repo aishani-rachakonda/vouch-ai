@@ -16,6 +16,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 import time
 from typing import Any, Dict, List, Optional, Sequence, Set
 from urllib.parse import urlparse
@@ -99,14 +100,44 @@ TOOL_DECLARATIONS = [
 ]
 
 
-TOOL_NAMES = {"web_search": "Web search", "lookup_domain": "Domain age", "check_url_reputation": "Google Web Risk",
-              "fetch_page": "Read page", "decode_vin": "VIN decode", "reverse_image_search": "Reverse image search"}
-
-
 def _call_text(name: str, args: Dict[str, Any]) -> str:
-    """How a tool call reads in the live progress, e.g. 'Domain age: premierautoshipping.com'."""
-    arg = next(iter(args.values()), "") if args else ""
-    return f"{TOOL_NAMES.get(name, name)}: {str(arg)[:160]}" if arg else TOOL_NAMES.get(name, name)
+    """How a running tool call reads in the live progress, e.g. 'Checking how old example.com is'."""
+    arg = str(next(iter(args.values()), "") if args else "")[:140]
+    return {
+        "lookup_domain": f"Checking how old {arg} is",
+        "check_url_reputation": f"Checking {arg} with Google Web Risk",
+        "fetch_page": f"Reading {arg}",
+        "web_search": f"Searching the web: {arg}",
+        "decode_vin": f"Decoding VIN {arg}",
+    }.get(name, f"{name}: {arg}")
+
+
+def _finding(tool: str, result: Dict[str, Any]) -> str:
+    """A tool result as one short finding for the live progress."""
+    if not result.get("ok"):
+        return "Couldn't check: " + str(result.get("error") or "no answer")[:80]
+    if tool == "lookup_domain":
+        if not result.get("found"):
+            return f"{result.get('domain')}: no registration record"
+        days = result.get("age_days") or 0
+        age = f"only {days} days old" if days < 730 else f"about {days // 365} years old"
+        return f"{result.get('domain')} is {age} (registered {result.get('registered')})"
+    if tool == "check_url_reputation":
+        return ("Flagged by Google Web Risk: " + ", ".join(result["threat_types"]).lower().replace("_", " ")
+                if result.get("flagged") else "Not flagged by Google Web Risk")
+    if tool == "fetch_page":
+        title = (result.get("title") or "").strip()
+        if "verification" in title.lower() or "captcha" in title.lower() or "just a moment" in title.lower():
+            return "The page blocked automated reading"
+        return f"Page loaded: {title}" if title else f"Page loaded (HTTP {result.get('http_status')})"
+    if tool == "web_search":
+        summary = (result.get("summary") or "").strip()
+        # The sentence that matters most: one about scams, complaints or reviews, else the first.
+        sentences = [x.strip().rstrip(".") for x in re.split(r"(?<=[.!?])\s+", summary) if x.strip()]
+        key = re.compile(r"scam|fraud|complain|warn|report|bbb|rating|review|trust|lawsuit|attorney general", re.I)
+        first = next((x for x in sentences if key.search(x)), sentences[0] if sentences else "")
+        return (first[:180] + ("…" if len(first) > 180 else "")) if first else "Nothing relevant found"
+    return _brief(tool, result)
 
 
 def _brief(tool: str, result: Dict[str, Any]) -> str:
@@ -300,10 +331,14 @@ async def investigate(
     seller_sites = {d for d in (tools.registrable_domain(u) for u in artifacts["urls"]) if d}
     t_photos = time.perf_counter()
     if listing.images:
-        progress.emit("tool", f"Reverse image search: {len(listing.images)} listing photo(s)", tool="reverse_image_search")
+        n_img = len(listing.images)
+        progress.emit("tool", f"Searching the web for the listing photo{'' if n_img == 1 else 's'}", id="photos", parent="investigate", tool="reverse_image_search")
     photo_results = await search_photos(listing, seller_sites) if listing.images else []
+    if listing.images:
+        found = sorted({p["site"] for r in photo_results for p in r.get("exact_match_pages", [])})
+        progress.emit("tool_done", (f"Same photo found on {', '.join(found[:4])}" if found
+                                    else "Photos not found anywhere else"), id="photos", ok=True)
     for r in photo_results:
-        progress.emit("result", _brief("reverse_image_search", r)[:300], tool="reverse_image_search")
         steps.append(InvestigationStep(
             n=len(steps) + 1, tool="reverse_image_search", args={"photo": str(r["photo"])}, ok=bool(r.get("ok")),
             result_brief=_brief("reverse_image_search", r)[:300],
@@ -313,7 +348,6 @@ async def investigate(
     t_start = time.perf_counter()
 
     def _append(name: str, args: Dict[str, Any], result: Dict[str, Any], seconds: float, forced: bool = False) -> None:
-        progress.emit("result", _brief(name, result)[:300], tool=name)
         steps.append(InvestigationStep(
             n=len(steps) + 1, tool=name, args={k: str(v)[:200] for k, v in args.items()},
             ok=bool(result.get("ok")), result_brief=_brief(name, result)[:300],
@@ -322,10 +356,15 @@ async def investigate(
         ))
         raw_results.append({"tool": name, "args": args, "result": result})
 
+    call_no = [0]
+
     async def _timed_tool(name: str, args: Dict[str, Any]):
-        progress.emit("tool", _call_text(name, args), tool=name)
+        call_no[0] += 1
+        cid = f"tool{call_no[0]}"
+        progress.emit("tool", _call_text(name, args), id=cid, parent="investigate", tool=name)
         t0 = time.perf_counter()
         result = await _run_tool(name, args, llm, usage)
+        progress.emit("tool_done", _finding(name, result), id=cid, ok=bool(result.get("ok")))
         return result, time.perf_counter() - t0
 
     async def _record(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
@@ -357,7 +396,7 @@ async def investigate(
         for _ in range(max_calls + 2):
             calls, text, model_content = await llm.generate_turn_with_tools(
                 system_prompt=system, contents=contents, function_declarations=TOOL_DECLARATIONS,
-                usage=usage, temperature=0.0, on_thought=lambda t: progress.emit("thought", t),
+                usage=usage, temperature=0.0, on_thought=lambda t: progress.emit("thought", t, parent="investigate"),
             )
             contents.append(model_content)
             if not calls:

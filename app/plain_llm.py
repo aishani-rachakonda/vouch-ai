@@ -7,7 +7,7 @@ lookups, no scam policy, no price data. Only the answer format is fixed so it ca
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 from app.llm_client import GeminiLLMClient, TokenUsageAccumulator
 
@@ -49,17 +49,32 @@ def build_prompt(listing_text: str, asking_price: float, listing_url: Optional[s
     )
 
 
+def _both(thoughts: Optional[List[str]], on_thought: Optional[Callable[[str], None]]):
+    if thoughts is None and on_thought is None:
+        return None
+    def f(t: str) -> None:
+        if thoughts is not None:
+            thoughts.append(t)
+        if on_thought is not None:
+            on_thought(t)
+    return f
+
+
 async def plain_answer(llm: GeminiLLMClient, listing_text: str, asking_price: float,
                        listing_url: Optional[str], turns: List[Dict[str, str]],
                        images: Optional[List[str]] = None,
-                       usage: Optional[TokenUsageAccumulator] = None, binary: bool = False) -> Tuple[str, str]:
+                       usage: Optional[TokenUsageAccumulator] = None, binary: bool = False,
+                       thoughts: Optional[List[str]] = None,
+                       on_thought: Optional[Callable[[str], None]] = None) -> Tuple[str, str]:
     """Plain Gemini's answer and its one-sentence reason. The verdict is BUY, CAUTION, OVERPRICED, RUN
-    (only BUY or RUN if binary), or ERROR."""
+    (only BUY or RUN if binary), or ERROR. Pass a list as `thoughts` to also get Gemini's thought
+    summaries (the prompt is unchanged); pass on_thought to get each one live as Gemini streams."""
     images = images or []
     prompt = build_prompt(listing_text, asking_price, listing_url, turns, len(images), binary)
     try:
         data = await llm.generate_json(system_prompt=SYSTEM, user_prompt=prompt, usage=usage, temperature=1.0,
-                                       images=images or None)
+                                       images=images or None,
+                                       on_thought=_both(thoughts, on_thought), stream=on_thought is not None)
         v = str(data.get("verdict") or "").upper()
         if v not in (VERDICTS_BINARY if binary else VERDICTS):
             return "ERROR", ""

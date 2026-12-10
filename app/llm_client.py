@@ -228,6 +228,54 @@ class GeminiLLMClient:
                 raise RuntimeError(f"Gemini API timed out after {self.timeout_s}s: {exc}") from exc
         raise RuntimeError(f"Gemini API request failed: {last_exc}")
 
+    async def _post_stream(self, payload: Dict[str, Any], model: Optional[str],
+                           on_thought: Callable[[str], None]) -> Dict[str, Any]:
+        """Like _post, but streamed: each thought summary goes to on_thought as it arrives.
+        Returns the same shape as _post (one candidate with all parts merged, plus usageMetadata)."""
+        headers, project = await self._auth()
+        url = self._endpoint(model, project).replace(":generateContent", ":streamGenerateContent") + "?alt=sse"
+        client_kwargs: Dict[str, Any] = {"timeout": httpx.Timeout(self.timeout_s)}
+        if self._transport is not None:
+            client_kwargs["transport"] = self._transport
+        for attempt in range(3):
+            thought_buf, text_parts, usage_meta = "", [], None
+            async with httpx.AsyncClient(**client_kwargs) as client:
+                async with client.stream("POST", url, headers=headers, json=payload) as resp:
+                    if resp.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+                        await asyncio.sleep(2.0 * (2 ** attempt) + random.uniform(0, 1))
+                        continue
+                    if resp.status_code >= 400:
+                        body = (await resp.aread()).decode(errors="replace")
+                        raise RuntimeError(f"Gemini API HTTP {resp.status_code} ({model or self.model}): {body[:400]}")
+                    async for line in resp.aiter_lines():
+                        if not line.startswith("data:"):
+                            continue
+                        try:
+                            chunk = json.loads(line[5:].strip())
+                        except ValueError:
+                            continue
+                        usage_meta = chunk.get("usageMetadata") or usage_meta
+                        for cand in (chunk.get("candidates") or [])[:1]:
+                            for part in (cand.get("content") or {}).get("parts") or []:
+                                if not isinstance(part, dict) or "text" not in part:
+                                    continue
+                                if part.get("thought"):
+                                    # A new summary starts with a bold title; send the previous one on.
+                                    if part["text"].lstrip().startswith("**") and thought_buf.strip():
+                                        on_thought(thought_buf.strip())
+                                        thought_buf = ""
+                                    thought_buf += part["text"]
+                                else:
+                                    if thought_buf.strip():
+                                        on_thought(thought_buf.strip())
+                                        thought_buf = ""
+                                    text_parts.append(part["text"])
+            if thought_buf.strip():
+                on_thought(thought_buf.strip())
+            return {"candidates": [{"content": {"role": "model", "parts": [{"text": "".join(text_parts)}]}}],
+                    "usageMetadata": usage_meta}
+        raise RuntimeError("Gemini API request failed after retries")
+
     async def generate_json(
         self,
         system_prompt: str,
@@ -238,11 +286,15 @@ class GeminiLLMClient:
         model: Optional[str] = None,
         thinking_level: str = "low",
         max_images: int = 3,
+        on_thought: Optional[Callable[[str], None]] = None,
+        stream: bool = False,
     ) -> Dict[str, Any]:
         """Request a structured JSON object response from Gemini.
 
         `model` overrides the client's default model for this call (e.g. the small
         guard model), and `thinking_level` sets the reasoning effort ("low"/"high").
+        With `on_thought`, Gemini also returns short summaries of its thinking; each is
+        passed to on_thought and kept out of the JSON.
         """
         parts: List[Dict[str, Any]] = [{"text": user_prompt}]
         for img in (images or [])[:max_images]:
@@ -256,12 +308,16 @@ class GeminiLLMClient:
             "generationConfig": {
                 "temperature": temperature,
                 "responseMimeType": "application/json",
-                "thinkingConfig": {"thinkingLevel": thinking_level},
+                "thinkingConfig": {"thinkingLevel": thinking_level, **({"includeThoughts": True} if on_thought else {})},
             },
         }
         # One retry if the model returns empty or malformed JSON (rare, but it kills a whole analysis).
         for attempt in range(2):
-            data = await self._post(payload, model=model)
+            if stream and on_thought is not None:
+                # Thoughts were already passed on live; don't send them again below.
+                data, on_thought_after = await self._post_stream(payload, model, on_thought), None
+            else:
+                data, on_thought_after = await self._post(payload, model=model), on_thought
             if usage is not None:
                 usage.add(data.get("usageMetadata"))
             candidates = data.get("candidates") or []
@@ -269,8 +325,14 @@ class GeminiLLMClient:
                 if not candidates:
                     raise ValueError(f"Gemini returned no candidates: {str(data)[:300]}")
                 resp_parts = (candidates[0].get("content") or {}).get("parts") or []
-                text = "".join(p.get("text", "") for p in resp_parts if isinstance(p, dict) and "text" in p)
-                return extract_json_object(text)
+                text = "".join(p.get("text", "") for p in resp_parts
+                               if isinstance(p, dict) and "text" in p and not p.get("thought"))
+                result = extract_json_object(text)
+                if on_thought_after is not None:
+                    for p in resp_parts:
+                        if isinstance(p, dict) and p.get("thought") and str(p.get("text") or "").strip():
+                            on_thought(str(p["text"]).strip())
+                return result
             except ValueError as exc:  # json.JSONDecodeError is a ValueError
                 if attempt == 1:
                     raise RuntimeError(f"Gemini returned invalid JSON twice: {exc}") from exc
