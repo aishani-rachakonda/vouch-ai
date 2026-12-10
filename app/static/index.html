@@ -249,7 +249,7 @@
       <div class="px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2">
         <div class="min-w-0">
           <h2 class="text-sm font-bold truncate" id="chatTitle">Chat with the Seller</h2>
-          <p id="threadStatus" class="text-xs text-slate-500 truncate">Check a listing first</p>
+          <p id="threadStatus" class="text-xs text-slate-500 truncate empty:hidden"></p>
         </div>
         <span id="liveVerdictPill" class="hidden tag shrink-0"></span>
       </div>
@@ -830,7 +830,7 @@
       const busyHere = pendingIds.has(state.id);
 
       if (!state.listing) {
-        status.textContent = 'Check a listing first';
+        status.textContent = '';
         list.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center px-6 py-10 text-slate-500 space-y-2">
             <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold">?</div>
