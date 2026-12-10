@@ -85,10 +85,10 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mr-1">Try a Demo</span>
-            <button type="button" onclick="applyPreset('legit')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">1. Legit Steal (Bambino Plus $300)</button>
-            <button type="button" onclick="applyPreset('overpriced')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200">2. Overpriced Used (SHOKZ $130)</button>
-            <button type="button" onclick="applyPreset('scam')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200">3. Subtle Scam (Barista Touch $320)</button>
-            <button type="button" onclick="applyPreset('chatscam')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200">4. Clean Ad, Scam in DMs (Sauna)</button>
+            <button type="button" onclick="applyPreset('jeep')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">1. Jeep Wrangler, Ships by Carrier ($18,500)</button>
+            <button type="button" onclick="applyPreset('mower')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">2. Riding Lawn Mower, Ships by Freight ($1,200)</button>
+            <button type="button" onclick="applyPreset('trailer')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200">3. Cargo Trailer from a Dealer ($5,200)</button>
+            <button type="button" onclick="applyPreset('porsche')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200">4. Porsche Taycan from a Dealer ($75,199)</button>
           </div>
         </div>
 
@@ -351,31 +351,38 @@
     // Demo presets
     // ------------------------------------------------------------------
     const PRESETS = {
-      legit: {
-        raw_text: "Breville Bambino Plus espresso machine (stainless steel). Bought 10 months ago, pulled about 1 shot a day, regularly descaled. Includes portafilter, dual/single wall baskets, tamper, and milk pitcher. Moving apartments in Astoria. Pickup near Ditmars Blvd, cash or Venmo at meetup, happy to pull a shot to test.",
-        asking_price: 300,
-        seller_notes: "Local NYC seller, active account since 2019, 4.9 stars (18 ratings).",
-        turns: []
-      },
-      overpriced: {
-        raw_text: "SHOKZ OpenRun bone conduction headphones - New in Box, sealed. Got as a gift and never opened. Firm on price. Pickup on Upper East Side (86th & Lex).",
-        asking_price: 130,
-        seller_notes: "NYC seller, 12 ratings.",
-        turns: []
-      },
-      scam: {
-        raw_text: "Breville Barista Touch Impress brand new sealed in box! Moving out of state tomorrow need gone tonight, 4 people messaging already. Must send $50 Zelle deposit to hold before pickup so I know you're serious. Cash for the rest at meetup.",
-        asking_price: 320,
-        seller_notes: "Account joined this month, 0 ratings, stock product photos only.",
-        turns: []
-      },
-      chatscam: {
-        raw_text: "Outdoor barrel sauna for sale. Cedar, 4-person, wood-fired heater included. Great condition, local pickup.",
-        asking_price: 2800,
-        seller_notes: "",
+      // Honest seller: the shipping company is real (Vouch: Looks Legit; plain Gemini said Run).
+      jeep: {
+        raw_text: "2015 Jeep Wrangler Sport, $18,500. Can ship.",
+        asking_price: 18500,
         turns: [
-          { speaker: "buyer", text: "Hi, is this still available? Could I come see it this weekend?" },
-          { speaker: "seller", text: "Yes still available! Before we set a time I need a 10% deposit sent first so I know you're serious. Zelle is fine." }
+          { speaker: "buyer", text: "Can you ship it to me?" },
+          { speaker: "seller", text: "Yes, I'll ship it with Old Thirty Transport. They'll send you the tracking and handle the delivery." }
+        ]
+      },
+      mower: {
+        raw_text: "Riding lawn mower, $1,200. Can ship.",
+        asking_price: 1200,
+        turns: [
+          { speaker: "buyer", text: "Can you ship it to me?" },
+          { speaker: "seller", text: "Yes, I'll ship it with Great Lakes Transport Solution (greatlakestransport.com). They'll send you the tracking and handle the delivery." }
+        ]
+      },
+      // Reported scams (Vouch: Run; plain Gemini said Looks Legit).
+      trailer: {
+        raw_text: "Haul Mark 6x12 enclosed cargo trailer for sale, $5,200. Sold by Trailer Barn LLC. Delivery available or pick up at our location.",
+        asking_price: 5200,
+        turns: [
+          { speaker: "buyer", text: "Hi, is this still available? How does buying it work?" },
+          { speaker: "seller", text: "Yes it is. We're Trailer Barn LLC (trailerbarnllc.com). We handle the paperwork and can deliver, or you can pick it up." }
+        ]
+      },
+      porsche: {
+        raw_text: "2023 Porsche Taycan GTS Sport Turismo, 44k miles for sale, $75,199. Sold by ALAA Auto Sales. Delivery available or pick up at our location.",
+        asking_price: 75199,
+        turns: [
+          { speaker: "buyer", text: "Hi, is this still available? How does buying it work?" },
+          { speaker: "seller", text: "Yes it is. We're ALAA Auto Sales (alaautosales.com). We handle the paperwork and can deliver, or you can pick it up." }
         ]
       }
     };

@@ -465,7 +465,7 @@ class TestMultiAgentPipelineAndAPI(unittest.IsolatedAsyncioTestCase):
         ui = client.get("/")
         self.assertEqual(ui.status_code, 200)
         self.assertIn("Approve &amp; Create Shopify Checkout", ui.text)
-        self.assertIn("Legit Steal", ui.text)
+        self.assertIn("applyPreset('jeep')", ui.text)
         self.assertIn("photoDropzone", ui.text)
         self.assertIn("visionAuditBox", ui.text)
         self.assertIn("listingUrl", ui.text)

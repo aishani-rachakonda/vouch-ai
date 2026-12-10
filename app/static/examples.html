@@ -81,10 +81,10 @@
     <section class="rounded-xl border bg-white">
       <div class="p-6 space-y-2">
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Vouch vs. Plain Gemini, Case by Case</h1>
-        <p class="text-slate-600 max-w-3xl">Vouch (agents that look up the seller with real tools, then a judge) against Plain Gemini (the same model, given the same listing, price and chat, with no tools). Both answer Run or Buy.</p>
+        <p class="text-slate-600 max-w-3xl">Vouch (agents that look up the seller with real tools, then a judge) against Plain Gemini (the same model, given the same listing, price and chat, with no tools). Both answer Run or Looks Legit.</p>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
           <span class="caps">Verdicts</span>
-          <span class="tag t-run">Run</span><span class="tag t-legit">Looks Legit / Buy</span>
+          <span class="tag t-run">Run</span><span class="tag t-legit">Looks Legit</span>
           <span class="text-xs text-slate-500"><span class="mark ok">✓</span> Matches the Label · <span class="mark no">✗</span> Doesn't (a Reported Scam Needs Run)</span>
         </div>
       </div>
@@ -107,7 +107,6 @@
     <div id="sets" class="space-y-8"></div>
 
     <footer class="rounded-xl border bg-white p-5 text-xs text-slate-600 space-y-1.5">
-      <p><b>About the Labels:</b> "Reported scam" means the website or business was named in a BBB Scam Tracker victim report or a public scam database. I did not verify these reports myself. Do not enter personal or payment details on any reported site.</p>
       <p>Plain Gemini's answer is its majority across 3 runs. Facts were recorded in December 2026; live pages change over time.</p>
     </footer>
   </main>
@@ -123,7 +122,7 @@
     const VERDICT = {
       RUN_BUY_NEW: 'Run', OVERPRICED_BUY_NEW: 'Overpriced', BUY_USED_VERIFY_IN_PERSON: 'Verify in Person', BUY_USED: 'Looks Legit', OUT_OF_SCOPE: "Can't Check",
     };
-    const PLAIN = { RUN: 'Run', CAUTION: 'Caution', BUY: 'Buy', OVERPRICED: 'Overpriced', ERROR: 'Error' };
+    const PLAIN = { RUN: 'Run', CAUTION: 'Caution', BUY: 'Looks Legit', OVERPRICED: 'Overpriced', ERROR: 'Error' };
     const FILTERS = [['diff', 'Vouch and Gemini Differ'], ['miss', 'Vouch Wrong'], ['scam', 'Reported Scams'], ['honest', 'Honest'], ['all', 'All']];
     let DATA = null;
     const filterState = {};
