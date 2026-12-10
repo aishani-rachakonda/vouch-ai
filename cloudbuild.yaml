@@ -1,0 +1,10 @@
+# Continuous deploy: a Cloud Build trigger on pushes to main runs this, which redeploys the
+# vouch-ai Cloud Run service from source (built with the repo's Dockerfile). Flags not given here
+# (access, environment variables, CPU, memory, timeout) keep their current values.
+steps:
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args: ["run", "deploy", "vouch-ai", "--source=.", "--region=us-east1", "--quiet"]
+timeout: 1800s
+options:
+  logging: CLOUD_LOGGING_ONLY
