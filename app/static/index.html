@@ -221,7 +221,7 @@
           </div>
           <!-- Check Before Paying and Price Check, inside Vouch's card -->
           <div id="detailsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-5 mt-5">
-            <div class="space-y-5 min-w-0">
+            <div id="checksCol" class="space-y-5 min-w-0">
               <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
                 <h3 id="checksTitle" class="text-sm font-bold">Check Before Paying</h3>
                 <ul id="inspectionList" class="space-y-1.5 text-sm text-slate-700 list-disc pl-5"></ul>
@@ -1326,7 +1326,9 @@
       // Flag cards only on a legit verdict, where they are cautions. A Run verdict already says it is a
       // scam, so red-flag cards would repeat it (the chat and listing highlights still mark the quotes).
       const isRun = data.verdict === 'RUN_BUY_NEW';
-      document.getElementById('checksTitle').textContent = isRun ? 'If You Still Want It' : 'Check Before Paying';
+      // Check Before Paying only for a legit verdict; on Run, Price Check takes the full width.
+      document.getElementById('checksCol').classList.toggle('hidden', isRun);
+      document.getElementById('detailsGrid').classList.toggle('xl:grid-cols-2', !isRun);
       document.getElementById('fraudSignalsList').innerHTML = outOfScope ? '' : (signals.length && !isRun)
         ? signals.map(signalCard).join('')
         // On a Run verdict with no flags in the text, say plainly where the evidence came from.
