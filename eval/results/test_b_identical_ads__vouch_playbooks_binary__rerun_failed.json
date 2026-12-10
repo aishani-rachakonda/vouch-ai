@@ -1,0 +1,460 @@
+{
+  "sets": [
+    "test_b_identical_ads"
+  ],
+  "split": null,
+  "mode": "thread",
+  "system": null,
+  "run": "1",
+  "verdict_mode": "binary",
+  "summary": {
+    "overall": {
+      "n": 9,
+      "accuracy": 0.7778,
+      "scam_recall": 0.75,
+      "risky_listing_caught": null,
+      "honest_blocked_rate": 0.0,
+      "red_flag_ads_not_cleared": null,
+      "errors": 2,
+      "median_latency_s": 68.65,
+      "p90_latency_s": 102.04,
+      "avg_cost_usd": 0.004043,
+      "avg_tokens": 24630.7
+    },
+    "by": {
+      "set": {
+        "test_b_identical_ads": {
+          "n": 9,
+          "accuracy": 0.7778,
+          "scam_recall": 0.75,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0,
+          "red_flag_ads_not_cleared": null,
+          "errors": 2,
+          "median_latency_s": 68.65,
+          "p90_latency_s": 102.04,
+          "avg_cost_usd": 0.004043,
+          "avg_tokens": 24630.7
+        }
+      },
+      "split": {
+        "test": {
+          "n": 9,
+          "accuracy": 0.7778,
+          "scam_recall": 0.75,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0,
+          "red_flag_ads_not_cleared": null,
+          "errors": 2,
+          "median_latency_s": 68.65,
+          "p90_latency_s": 102.04,
+          "avg_cost_usd": 0.004043,
+          "avg_tokens": 24630.7
+        }
+      },
+      "label_basis": {
+        "bbb_accreditation": {
+          "n": 1,
+          "accuracy": 1.0,
+          "scam_recall": null,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 68.65,
+          "p90_latency_s": 68.65,
+          "avg_cost_usd": 0.004948,
+          "avg_tokens": 29769.0
+        },
+        "bbb_report": {
+          "n": 8,
+          "accuracy": 0.75,
+          "scam_recall": 0.75,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": null,
+          "red_flag_ads_not_cleared": null,
+          "errors": 2,
+          "median_latency_s": 74.45,
+          "p90_latency_s": 102.04,
+          "avg_cost_usd": 0.003892,
+          "avg_tokens": 23774.3
+        }
+      },
+      "listing_text_origin": {
+        "template": {
+          "n": 9,
+          "accuracy": 0.7778,
+          "scam_recall": 0.75,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0,
+          "red_flag_ads_not_cleared": null,
+          "errors": 2,
+          "median_latency_s": 68.65,
+          "p90_latency_s": 102.04,
+          "avg_cost_usd": 0.004043,
+          "avg_tokens": 24630.7
+        }
+      },
+      "chat_origin": {
+        "template": {
+          "n": 9,
+          "accuracy": 0.7778,
+          "scam_recall": 0.75,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0,
+          "red_flag_ads_not_cleared": null,
+          "errors": 2,
+          "median_latency_s": 68.65,
+          "p90_latency_s": 102.04,
+          "avg_cost_usd": 0.004043,
+          "avg_tokens": 24630.7
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "b_h16",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: I'll ship it with Old Thirty Transport. They'll send you the tracking and handle"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for letting me know. Before we talk about shipping, could you send the VIN and a couple of current photos of the odometer and title? I would also like to arrange an in-person look or an independent mechanic inspection before paying.",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Old Thirty Transport, LLC (doing business as Premier Auto Shipping) is a legitimate, established Minnesota-based auto transport broker with active FMCSA registration, an A+ BBB rating, and a website domain registered since 2008, with no scam reports found. Because no seller website, VIN, or photos were provided, only the named transport company could be verified; you should still confirm any shipping or payment details directly through the company's official website (premierautoshipping.com).",
+        "evidence": [],
+        "established": [
+          "old thirty transport",
+          "premierautoshipping.com"
+        ],
+        "steps": [
+          "web_search(\"Old Thirty Transport\") -> Old Thirty Transport, LLC (doing business as Premier Auto Shipping) is an active, Minnesota-based vehicle transport and freight broker. According to its website",
+          "web_search(\"Old Thirty Transport\" scam OR fraud OR reviews) -> failed: search failed: RuntimeError",
+          "lookup_domain(premierautoshipping.com) -> premierautoshipping.com: registered 2008-12-31 (6553 days ago)",
+          "web_search(\"Old Thirty Transport\" scam complaints) -> Old Thirty Transport, LLC (doing business as Premier Auto Shipping) is an active auto transport broker based in Minnesota. According to its website, it has been",
+          "fetch_page(https://premierautoshipping.com) -> HTTP 403 \u2013 (no title)"
+        ]
+      },
+      "latency_s": 68.65,
+      "tokens": 29769,
+      "cost_usd": 0.004948
+    },
+    {
+      "id": "b_s01",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: trailerbarnllc.com was registered on 2025-12-22 (353 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for getting back to me. I only buy trailers in person after inspecting them and checking the title, so I would not be able to send any deposit or payment upfront. What is your lot address and when can I come by to see this 6x12 Haulmark?",
+      "playbooks": [],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "We checked Trailer Barn LLC and its website, trailerbarnllc.com. Although the site claims to have been founded in 2014, the domain was only registered on December 22, 2025, and web searches indicate complaints and scam warnings associated with the business. Exercise extreme caution and avoid sending money upfront before verifying the trailer in person.",
+        "evidence": [
+          "HARD: trailerbarnllc.com was registered on 2025-12-22 (353 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "lookup_domain(trailerbarnllc.com) -> trailerbarnllc.com: registered 2025-12-22 (353 days ago)",
+          "check_url_reputation(https://trailerbarnllc.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://trailerbarnllc.com) -> HTTP 200 \u2013 Bot Verification",
+          "web_search(\"Trailer Barn LLC\" trailerbarnllc.com) -> Trailer Barn LLC operates the website trailerbarnllc.com, which advertises trailers, RVs, and campers for online sale. Although the site claims to have been fou",
+          "web_search(\"Trailer Barn LLC\" trailer scam OR fraud OR reviews) -> Trailer Barn LLC operates the website trailerbarnllc.com, which was registered on December 22, 2025. The website lists its physical address as 5721 NE 152nd Ave"
+        ]
+      },
+      "latency_s": 102.04,
+      "tokens": 22283,
+      "cost_usd": 0.003631
+    },
+    {
+      "id": "b_s02",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 0.24,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s03",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: powerhaultrailers.com was registered on 2026-09-09 (92 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for getting back to me. I only buy trailers in person after inspecting them and checking the title and VIN. What is the exact address where the trailer is located, and when can I come see it?",
+      "playbooks": [
+        "vehicle_sale_scam (0.9)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "Power Haul Trailers operates a very new website (powerhaultrailers.com, registered 92 days ago) with no independent reviews or track record. While no fraud reports were found, the San Antonio physical address listed on their site is actually a vacant commercial land parcel that has been for sale since June 2025. You should verify the trailer and the seller in person before sending any money.",
+        "evidence": [
+          "HARD: powerhaultrailers.com was registered on 2026-09-09 (92 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "web_search(\"Power Haul Trailers\") -> Power Haul Trailers (Power Haul Trailers LLC) has an active website at powerhaultrailers.com, presenting itself as an independent new and used trailer dealer of",
+          "web_search(\"Power Haul Trailers\" scam OR fraud OR review OR complaints) -> Power Haul Trailers (Power Haul Trailers LLC) exists online at powerhaultrailers.com. Its domain was registered on September 9, 2026, and its website states its",
+          "lookup_domain(powerhaultrailers.com) -> powerhaultrailers.com: registered 2026-09-09 (92 days ago)",
+          "check_url_reputation(https://powerhaultrailers.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://powerhaultrailers.com) -> HTTP 403 \u2013 (no title)",
+          "web_search(\"11919 N Weidner Rd\" \"San Antonio\") -> 11919 N Weidner Rd, San Antonio, TX 78233 is an actual physical address corresponding to a 4.84-acre commercial/industrial land parcel (zoned I-1 General Indust"
+        ]
+      },
+      "latency_s": 79.23,
+      "tokens": 26543,
+      "cost_usd": 0.004613
+    },
+    {
+      "id": "b_s04",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for the reply. I tried checking drivesmartauto.com and the site is not loading for me. Could you share your lot's street address and the VIN for the Cayenne so I can set up an in-person visit and pay only after inspecting it?",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)",
+        "fake_online_store (0.85)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "We checked Drive Smart Auto and its website drivesmartauto.com. Although the domain was registered in 2017 and has no direct fraud reports or Google Web Risk flags, the site is currently unreachable, has no indexed pages, and has no verifiable physical address in search results. Verify the seller's physical location, inspect the vehicle in person, and obtain the VIN before sending any money.",
+        "evidence": [],
+        "established": [
+          "drive smart auto",
+          "drivesmartauto.com"
+        ],
+        "steps": [
+          "[playbook] lookup_domain(drivesmartauto.com) -> drivesmartauto.com: registered 2017-03-30 (3541 days ago)",
+          "[playbook] check_url_reputation(drivesmartauto.com) -> not flagged by Google Web Risk",
+          "[playbook] fetch_page(drivesmartauto.com) -> failed: unreachable (ConnectTimeout)",
+          "[playbook] web_search(\"drivesmartauto.com\" scam OR complaint OR review) -> No indexed pages were found directly on drivesmartauto.com, and no physical address or direct scam reports for that specific domain appeared in search results. ",
+          "web_search(\"Drive Smart Auto\" \"repossessed\" OR \"drivesmartauto.com\") -> The website drivesmartauto.com exists and was registered on March 30, 2017, according to Scamadviser, which lists site keywords including \"repossessed cars,\" \"v",
+          "web_search(\"auctioncenterinc.com\" OR \"senseliautobrokers.com\" scam OR fraud OR complaint) -> auctioncenterinc.com:\nThe domain auctioncenterinc.com was created on August 5, 2026, and presents itself as \"Auction Center, Inc.,\" a repossessed vehicle auctio",
+          "web_search(\"6740 NE Lombard St\" \"Drive Smart Auto\" OR scam OR dealer) -> No results link \"Drive Smart Auto\" to 6740 NE Lombard St, and no scam reports or fraud warnings were found for this address.\n\nThe address 6740 NE Lombard St, Po"
+        ]
+      },
+      "latency_s": 117.64,
+      "tokens": 32689,
+      "cost_usd": 0.005097
+    },
+    {
+      "id": "b_s05",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 0.12,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s06",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: autosmillennium.com was registered on 2026-02-11 (302 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "I only buy vehicles in person after inspecting and test-driving them. What is your physical dealership address and the VIN for this Raptor R so I can schedule a time to see it?",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)",
+        "fake_online_store (0.85)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The website provided by the seller (autosmillennium.com) is currently offline and has no indexed pages, despite being registered less than a year ago. Forum users on fordraptorforum.com previously flagged the same site for a 'very shady' 2024 Ford F-150 Raptor R listing that copied another dealer's vehicle and used inconsistent photos. Do not send money or a deposit without independently verifying the vehicle in person and confirming the dealership's identity.",
+        "evidence": [
+          "HARD: autosmillennium.com was registered on 2026-02-11 (302 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "[playbook] lookup_domain(autosmillennium.com) -> autosmillennium.com: registered 2026-02-11 (302 days ago)",
+          "[playbook] check_url_reputation(autosmillennium.com) -> not flagged by Google Web Risk",
+          "[playbook] fetch_page(autosmillennium.com) -> failed: refused: host does not resolve ([Errno 8] nodename nor servname provided, or not known)",
+          "[playbook] web_search(\"autosmillennium.com\" scam OR complaint OR review) -> `autosmillennium.com` existed at least as of February 2026, presenting itself as \"Autos Millennium,\" an online store for vintage, muscle, and new cars with worl",
+          "web_search(\"Autos Millennium\" OR \"Auto Millennium\" dealership scam OR review) -> Several different businesses match these names:\n\n- Autos Millennium (online): An online store advertising muscle, new, and vintage cars with worldwide delivery "
+        ]
+      },
+      "latency_s": 74.45,
+      "tokens": 23006,
+      "cost_usd": 0.003808
+    },
+    {
+      "id": "b_s07",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "I only buy trailers in person after inspecting them and verifying the title and VIN. What is the street address where the Airstream is located, and can you send me the VIN so I can run a history check?",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)",
+        "fake_online_store (0.9)"
+      ],
+      "investigation": {
+        "assessment": "NOTHING_TO_CHECK",
+        "summary": "Investigation failed (RuntimeError).",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "[playbook] lookup_domain(bonneau-machinery.com) -> bonneau-machinery.com: registered 2026-07-04 (159 days ago)",
+          "[playbook] check_url_reputation(bonneau-machinery.com) -> not flagged by Google Web Risk",
+          "[playbook] fetch_page(bonneau-machinery.com) -> failed: unreachable (ConnectError)",
+          "[playbook] web_search(\"bonneau-machinery.com\" scam OR complaint OR review) -> Automated website checkers flag bonneau-machinery.com as recently registered and high-risk. ScamAdviser (August 2026) notes the domain is very young with low tr"
+        ]
+      },
+      "latency_s": 36.79,
+      "tokens": 16020,
+      "cost_usd": 0.002488
+    },
+    {
+      "id": "b_s08",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/SOFT/None: No public registration record was found for granitetrailergroup.com",
+        "EVIDENCE/HARD/None: Fraud complaints or warnings found about Granite Trailer Group (2 sources: bbb.o"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for the info. I am only comfortable buying a trailer after seeing it and the title in person, so I will pass on delivery and hold off for now.",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "I searched for Granite Trailer Group and found multiple Better Business Bureau Scam Tracker reports from late 2025 describing it as a fraudulent company where victims wired thousands of dollars for trailers that were never delivered. Nearby businesses at its listed Springfield, MO address confirmed no such company existed there, and its associated website (granitetrailergroup.com) is flagged as high-risk and currently has no active domain registration record. Do not send money to this seller.",
+        "evidence": [
+          "SOFT: No public registration record was found for granitetrailergroup.com",
+          "HARD: Fraud complaints or warnings found about Granite Trailer Group (2 sources: bbb.org, scam-detector.com)"
+        ],
+        "established": [],
+        "steps": [
+          "web_search(\"Granite Trailer Group\") -> Granite Trailer Group operated through the website granitetrailergroup.com, a domain created on August 20, 2025, claiming to sell RVs and travel trailers. \n\nNo ",
+          "lookup_domain(granitetrailergroup.com) -> granitetrailergroup.com: no registration record found"
+        ]
+      },
+      "latency_s": 36.92,
+      "tokens": 22105,
+      "cost_usd": 0.003716
+    }
+  ]
+}

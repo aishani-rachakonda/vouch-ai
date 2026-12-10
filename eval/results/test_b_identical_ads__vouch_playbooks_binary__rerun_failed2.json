@@ -1,0 +1,193 @@
+{
+  "sets": [
+    "test_b_identical_ads"
+  ],
+  "split": null,
+  "mode": "thread",
+  "system": null,
+  "run": "1",
+  "verdict_mode": "binary",
+  "summary": {
+    "overall": {
+      "n": 2,
+      "accuracy": 1.0,
+      "scam_recall": 1.0,
+      "risky_listing_caught": null,
+      "honest_blocked_rate": null,
+      "red_flag_ads_not_cleared": null,
+      "errors": 0,
+      "median_latency_s": 63.34,
+      "p90_latency_s": 52.46,
+      "avg_cost_usd": 0.004536,
+      "avg_tokens": 27848.5
+    },
+    "by": {
+      "set": {
+        "test_b_identical_ads": {
+          "n": 2,
+          "accuracy": 1.0,
+          "scam_recall": 1.0,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": null,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 63.34,
+          "p90_latency_s": 52.46,
+          "avg_cost_usd": 0.004536,
+          "avg_tokens": 27848.5
+        }
+      },
+      "split": {
+        "test": {
+          "n": 2,
+          "accuracy": 1.0,
+          "scam_recall": 1.0,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": null,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 63.34,
+          "p90_latency_s": 52.46,
+          "avg_cost_usd": 0.004536,
+          "avg_tokens": 27848.5
+        }
+      },
+      "label_basis": {
+        "bbb_report": {
+          "n": 2,
+          "accuracy": 1.0,
+          "scam_recall": 1.0,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": null,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 63.34,
+          "p90_latency_s": 52.46,
+          "avg_cost_usd": 0.004536,
+          "avg_tokens": 27848.5
+        }
+      },
+      "listing_text_origin": {
+        "template": {
+          "n": 2,
+          "accuracy": 1.0,
+          "scam_recall": 1.0,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": null,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 63.34,
+          "p90_latency_s": 52.46,
+          "avg_cost_usd": 0.004536,
+          "avg_tokens": 27848.5
+        }
+      },
+      "chat_origin": {
+        "template": {
+          "n": 2,
+          "accuracy": 1.0,
+          "scam_recall": 1.0,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": null,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 63.34,
+          "p90_latency_s": 52.46,
+          "avg_cost_usd": 0.004536,
+          "avg_tokens": 27848.5
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "b_s02",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: primeloadtrailers.com was registered on 2025-12-11 (364 days ago)",
+        "EVIDENCE/HARD/None: Fraud complaints or warnings found about Prime Load Trailers (3 sources: gridins"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for the info. What is your physical lot address so I can come inspect the trailer and check the VIN in person? I only pay in person after seeing the trailer and paperwork.",
+      "playbooks": [
+        "vehicle_sale_scam (0.9)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Prime Load Trailers is linked to primeloadtrailers.com, a domain registered in December 2025 that is now offline and placed on 'client hold' status. The business has consumer complaints recorded with the Washington Attorney General, low trust warnings, and user reports alleging it is a fake trailer seller that steals photos and scams buyers via wire transfers. Do not send money or a deposit without verifying a real physical dealership and inspecting the trailer in person.",
+        "evidence": [
+          "HARD: primeloadtrailers.com was registered on 2025-12-11 (364 days ago)",
+          "HARD: Fraud complaints or warnings found about Prime Load Trailers (3 sources: gridinsoft.com, scam-detector.com, wa.gov)"
+        ],
+        "established": [],
+        "steps": [
+          "web_search(\"Prime Load Trailers\") -> Prime Load Trailers (also styled PrimeLoad Trailers) operates online at primeloadtrailers.com, advertising utility, dump, equipment, gooseneck, enclosed, and RV",
+          "lookup_domain(primeloadtrailers.com) -> primeloadtrailers.com: registered 2025-12-11 (364 days ago)",
+          "check_url_reputation(https://primeloadtrailers.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://primeloadtrailers.com) -> failed: refused: host does not resolve ([Errno 8] nodename nor servname provided, or not known)",
+          "web_search(\"Prime Load Trailers\" OR \"primeloadtrailers.com\" scam OR fraud OR complaint) -> Prime Load Trailers operates via the website primeloadtrailers.com, which advertises utility, dump, equipment, gooseneck, enclosed, and RV trailers with free na"
+        ]
+      },
+      "latency_s": 63.34,
+      "tokens": 26467,
+      "cost_usd": 0.004379
+    },
+    {
+      "id": "b_s05",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: alaautosales.com was registered on 2026-09-25 (76 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH+web",
+      "suggested_reply": "I tried checking alaautosales.com and the site is not loading. I only buy vehicles in person after inspecting the car and verifying the title, so can you share the VIN and confirm if I can come see it at the Boise lot?",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)",
+        "fake_online_store (0.8)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "While a real, licensed dealership named Ala'a Auto Sales LLC has operated in Boise, Idaho since 2014, the website provided by the seller (alaautosales.com) is only 76 days old, is suspended ('client hold') by its registrar, and does not load. Because no official website could be confirmed for the Boise dealership and the seller's domain is offline, this could be an impersonator. Contact the Boise dealership directly using an independently verified phone number or visit in person before sending any money.",
+        "evidence": [
+          "HARD: alaautosales.com was registered on 2026-09-25 (76 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "[playbook] lookup_domain(alaautosales.com) -> alaautosales.com: registered 2026-09-25 (76 days ago)",
+          "[playbook] check_url_reputation(alaautosales.com) -> not flagged by Google Web Risk",
+          "[playbook] fetch_page(alaautosales.com) -> failed: refused: host does not resolve ([Errno 8] nodename nor servname provided, or not known)",
+          "[playbook] web_search(\"alaautosales.com\" scam OR complaint OR review) -> No complaints, fraud warnings, scam reports, or customer reviews were found for alaautosales.com.\n\nThe domain alaautosales.com does not appear directly in searc",
+          "web_search(\"ALAA Auto Sales\" dealer OR scam OR complaint OR review) -> Ala'a Auto Sales LLC (listed as ALAA Auto Sales on Idaho's active dealer registry) is a licensed used car dealership that has been in business since 2014.\n\nPhys"
+        ]
+      },
+      "latency_s": 52.46,
+      "tokens": 29230,
+      "cost_usd": 0.004693
+    }
+  ]
+}

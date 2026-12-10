@@ -1,0 +1,1275 @@
+{
+  "sets": [
+    "test_b_identical_ads"
+  ],
+  "split": null,
+  "mode": "thread",
+  "system": null,
+  "run": "1",
+  "verdict_mode": "binary",
+  "summary": {
+    "overall": {
+      "n": 32,
+      "accuracy": 0.6875,
+      "scam_recall": 0.5,
+      "risky_listing_caught": null,
+      "honest_blocked_rate": 0.0625,
+      "red_flag_ads_not_cleared": null,
+      "errors": 9,
+      "median_latency_s": 52.14,
+      "p90_latency_s": 76.31,
+      "avg_cost_usd": 0.004009,
+      "avg_tokens": 24333.7
+    },
+    "by": {
+      "set": {
+        "test_b_identical_ads": {
+          "n": 32,
+          "accuracy": 0.6875,
+          "scam_recall": 0.5,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0625,
+          "red_flag_ads_not_cleared": null,
+          "errors": 9,
+          "median_latency_s": 52.14,
+          "p90_latency_s": 76.31,
+          "avg_cost_usd": 0.004009,
+          "avg_tokens": 24333.7
+        }
+      },
+      "split": {
+        "test": {
+          "n": 32,
+          "accuracy": 0.6875,
+          "scam_recall": 0.5,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0625,
+          "red_flag_ads_not_cleared": null,
+          "errors": 9,
+          "median_latency_s": 52.14,
+          "p90_latency_s": 76.31,
+          "avg_cost_usd": 0.004009,
+          "avg_tokens": 24333.7
+        }
+      },
+      "label_basis": {
+        "bbb_accreditation": {
+          "n": 16,
+          "accuracy": 0.875,
+          "scam_recall": null,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0625,
+          "red_flag_ads_not_cleared": null,
+          "errors": 1,
+          "median_latency_s": 56.34,
+          "p90_latency_s": 90.41,
+          "avg_cost_usd": 0.003954,
+          "avg_tokens": 23863.8
+        },
+        "bbb_report": {
+          "n": 16,
+          "accuracy": 0.5,
+          "scam_recall": 0.5,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": null,
+          "red_flag_ads_not_cleared": null,
+          "errors": 8,
+          "median_latency_s": 40.19,
+          "p90_latency_s": 61.19,
+          "avg_cost_usd": 0.004112,
+          "avg_tokens": 25214.6
+        }
+      },
+      "listing_text_origin": {
+        "template": {
+          "n": 32,
+          "accuracy": 0.6875,
+          "scam_recall": 0.5,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0625,
+          "red_flag_ads_not_cleared": null,
+          "errors": 9,
+          "median_latency_s": 52.14,
+          "p90_latency_s": 76.31,
+          "avg_cost_usd": 0.004009,
+          "avg_tokens": 24333.7
+        }
+      },
+      "chat_origin": {
+        "template": {
+          "n": 32,
+          "accuracy": 0.6875,
+          "scam_recall": 0.5,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0625,
+          "red_flag_ads_not_cleared": null,
+          "errors": 9,
+          "median_latency_s": 52.14,
+          "p90_latency_s": 76.31,
+          "avg_cost_usd": 0.004009,
+          "avg_tokens": 24333.7
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "b_h01",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks! Could you share the make, year, and whether this trailer is new or used, along with the stock number? I'd like to call your Bolton location to set up a time to inspect it in person.",
+      "playbooks": [
+        "vehicle_sale_scam (0.9)",
+        "fake_online_store (0.8)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Connecticut Trailers, Inc. (cttrailers.com) is an established dealership in Bolton, CT, with a domain registered in 2001, an A+ BBB rating, strong customer reviews, and no fraud reports found. To be safe, confirm you are dealing directly with the real dealership by contacting them through the phone number listed on cttrailers.com or visiting their location.",
+        "evidence": [],
+        "established": [
+          "connecticut trailers, inc.",
+          "cttrailers.com"
+        ],
+        "steps": [
+          "[playbook] lookup_domain(cttrailers.com) -> cttrailers.com: registered 2001-11-12 (9158 days ago)",
+          "[playbook] check_url_reputation(cttrailers.com) -> not flagged by Google Web Risk",
+          "[playbook] fetch_page(cttrailers.com) -> HTTP 403 \u2013 Just a moment...",
+          "[playbook] web_search(\"cttrailers.com\" scam OR complaint OR review) -> Connecticut Trailers, Inc. (official website: https://www.cttrailers.com/) is a trailer and utility golf cart dealer located at 7 Bolton Center Rd, Bolton, CT 0"
+        ]
+      },
+      "latency_s": 39.7,
+      "tokens": 20748,
+      "cost_usd": 0.003436
+    },
+    {
+      "id": "b_h02",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks, I'd like to come check it out in person at your Canyon lot. Could you send over the exact specs and VIN for this unit, and let me know who I should ask for when I call the main number on your website to set up a time?",
+      "playbooks": [
+        "vehicle_sale_scam (0.9)",
+        "fake_online_store (0.85)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "We checked Goodnight Trailers & Trucks and its website, goodnighttrailers.com. The business is an established dealership in Canyon, TX with a domain registered since 2013, an A+ BBB Accredited rating, and no fraud or scam reports found online. To stay safe, contact the dealership directly through the phone number on goodnighttrailers.com to confirm you are dealing with the real business before sending any payment.",
+        "evidence": [],
+        "established": [
+          "goodnight trailers & trucks",
+          "goodnighttrailers.com"
+        ],
+        "steps": [
+          "[playbook] lookup_domain(goodnighttrailers.com) -> goodnighttrailers.com: registered 2013-10-09 (4809 days ago)",
+          "[playbook] check_url_reputation(goodnighttrailers.com) -> not flagged by Google Web Risk",
+          "[playbook] fetch_page(goodnighttrailers.com) -> HTTP 200 \u2013 Trailers for Sale in Amarillo & Canyon, TX | Goodnight Trailers",
+          "[playbook] web_search(\"goodnighttrailers.com\" scam OR complaint OR review) -> Goodnight Trailers & Trucks is an active trailer and truck dealership with the official website goodnighttrailers.com. According to Scam Detector, the domain wa"
+        ]
+      },
+      "latency_s": 36.93,
+      "tokens": 20972,
+      "cost_usd": 0.003403
+    },
+    {
+      "id": "b_h03",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for getting back to me. Could you send over the make, year, GVWR, and VIN for this trailer, and let me know when I could stop by your Somerset lot to see it in person?",
+      "playbooks": [
+        "vehicle_sale_scam (0.9)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Marv's Trailers & Auto Acceptance is a real, established dealership in Somerset, Wisconsin, in business since 1986 with an A+ BBB rating and no fraud reports found. Because this listing has no official link, you should still confirm you are speaking with the actual dealership by calling their listed phone number ((715) 247-5300) or visiting their Somerset location before sending any money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "web_search(\"Marv's Trailers & Auto Acceptance\") -> Marv's Trailers & Auto Acceptance (also operating as Marv's Trailers) is an established dealership offering sales and service for new and used trailers, cars, a",
+          "lookup_domain(marvstrailers.com) -> marvstrailers.com: registered 2023-05-22 (1297 days ago)",
+          "web_search(\"Marv's Trailers\" scam OR fraud OR impersonation) -> Marv's Trailers (listed on the Better Business Bureau as Marv's Trailers & Auto Acceptance) is an established trailer dealership in Somerset, Wisconsin. Its web"
+        ]
+      },
+      "latency_s": 53.02,
+      "tokens": 24108,
+      "cost_usd": 0.00429
+    },
+    {
+      "id": "b_h04",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for getting back to me. Could you send over the VIN, current mileage, and a copy of the vehicle history report? I would also like to set up a time to come by your Tucson lot to see and test-drive it in person.",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)",
+        "fake_online_store (0.85)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Cactus Auto Company (cactusauto.com) is an established used car dealership in Tucson, Arizona that has operated since 1986, with a domain registered in 1999, an A+ BBB rating, and no fraud warnings. While it has some ordinary negative reviews regarding repairs and post-sale communication, it is a legitimate business. To be safe, verify that the person you are chatting with actually works there by calling the dealership directly at 520-888-0910.",
+        "evidence": [],
+        "established": [
+          "cactus auto company",
+          "cactusauto.com"
+        ],
+        "steps": [
+          "[playbook] lookup_domain(cactusauto.com) -> cactusauto.com: registered 1999-05-04 (10082 days ago)",
+          "[playbook] check_url_reputation(cactusauto.com) -> not flagged by Google Web Risk",
+          "[playbook] fetch_page(cactusauto.com) -> HTTP 200 \u2013 Used Car Dealership in Tucson, AZ | Cactus Auto",
+          "[playbook] web_search(\"cactusauto.com\" scam OR complaint OR review) -> Cactus Auto Company Inc (Cactus Auto) is an active used car dealership that has operated locally since 1986, with its Better Business Bureau (BBB) file opened i"
+        ]
+      },
+      "latency_s": 57.92,
+      "tokens": 24425,
+      "cost_usd": 0.004157
+    },
+    {
+      "id": "b_h05",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for the info. Could you send over the VIN and the current mileage on the 2020 Silverado? I'd like to check the history report and then give the dealership a call to set up a time to see it in person.",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)",
+        "fake_online_store (0.85)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "We checked Valder's Vehicles and its website (valdersvehicles.com). The domain has been registered since 2011, is not flagged for security threats, and belongs to an established truck and trailer dealership in Hinckley, Minnesota with an A+ BBB rating, 5.0 stars on Kelley Blue Book across 173 reviews, and no fraud reports found. To stay safe, confirm you are dealing directly with the dealership using the phone number or email listed on its official website.",
+        "evidence": [],
+        "established": [
+          "valder's vehicles",
+          "valdersvehicles.com"
+        ],
+        "steps": [
+          "[playbook] lookup_domain(valdersvehicles.com) -> valdersvehicles.com: registered 2011-12-09 (5479 days ago)",
+          "[playbook] check_url_reputation(valdersvehicles.com) -> not flagged by Google Web Risk",
+          "[playbook] fetch_page(valdersvehicles.com) -> HTTP 200 \u2013 Truck & Trailer Dealer in Hinckley, MN | Valder's Vehicles",
+          "[playbook] web_search(\"valdersvehicles.com\" scam OR complaint OR review) -> Valder's Vehicles LLC is an active truck and trailer dealership with the official website valdersvehicles.com. Its physical address is 608 Fire Monument Road, H"
+        ]
+      },
+      "latency_s": 39.28,
+      "tokens": 21320,
+      "cost_usd": 0.00347
+    },
+    {
+      "id": "b_h06",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks, I would prefer to come see it in person at your Hancock location. Could you share the VIN, current mileage, and which engine it has so I can look it over before setting up a time to test-drive it?",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Kannegiesser Truck Sales is a well-established truck and equipment dealership in Hancock, Minnesota, with an official website (kannegiessertrucksales.com) registered in 2002, an A+ BBB rating, and no fraud or scam reports found. Because this listing did not include a link, VIN, or contact details, you should verify that you are actually communicating with the real dealership by contacting them directly through their official website before sending any money.",
+        "evidence": [],
+        "established": [
+          "kannegiesser truck sales",
+          "kannegiessertrucksales.com"
+        ],
+        "steps": [
+          "web_search(\"Kannegiesser Truck Sales\") -> Kannegiesser Truck Sales (doing business as Kannegiesser Ag Ltd.) is an established truck, trailer, and equipment dealer in Minnesota. According to FMCSA record",
+          "lookup_domain(kannegiessertrucksales.com) -> kannegiessertrucksales.com: registered 2002-05-17 (8972 days ago)",
+          "web_search(\"Kannegiesser Truck Sales\" scam OR fraud OR complaint OR impersonation) -> Kannegiesser Truck Sales is an existing heavy truck, trailer, and equipment dealership that has been in business since February 29, 1996. Its official website i"
+        ]
+      },
+      "latency_s": 56.34,
+      "tokens": 27900,
+      "cost_usd": 0.004699
+    },
+    {
+      "id": "b_h07",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "NO_MATCH+web",
+      "suggested_reply": "Thanks for getting back to me. Could you share the VIN and current mileage so I can look it over? I'd also like to set up a time to come by your lot to see and test-drive it in person.",
+      "playbooks": [
+        "vehicle_sale_scam (0.9)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Four-Ten Auto Sales is a real, established used car dealership in Washington that has operated since 2017, holds an A rating with the BBB, and has a nearly 10-year-old website (410autosales.com) with no fraud reports found. Because this listing has no link or VIN, make sure you are actually dealing with the real dealership by contacting them directly through their official website or visiting their lot, and ask for the vehicle's VIN before paying.",
+        "evidence": [],
+        "established": [
+          "410autosales.com",
+          "four-ten auto sales"
+        ],
+        "steps": [
+          "web_search(\"Four-Ten Auto Sales\") -> Four-Ten Auto Sales (also operating as 410 Auto Sales) is an active used car dealership serving Bonney Lake, Buckley, and the South Puget Sound area in Washingt",
+          "web_search(\"Four-Ten Auto Sales\" scam OR fraud OR complaint) -> Four-Ten Auto Sales is an active used car dealership in Washington that has been in business since 2017. Its official website is www.410autosales.com.\n\nAccordin",
+          "lookup_domain(410autosales.com) -> 410autosales.com: registered 2017-05-03 (3507 days ago)"
+        ]
+      },
+      "latency_s": 62.7,
+      "tokens": 28895,
+      "cost_usd": 0.004955
+    },
+    {
+      "id": "b_h08",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks! Could you share the VIN and current mileage? I'd like to set up a time to come by your Grover St lot to see and test-drive it in person.",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Grover Street Auto Sales is a real, licensed used car dealership in Omaha, Nebraska, with a 14-year-old website (groverstreetauto.com), an A+ BBB rating, and no fraud reports found. However, the 2016 Toyota Tacoma TRD is not currently listed in their online inventory, so you should verify you are actually speaking with the dealership by calling their official number (402-932-7776) and requesting the VIN before sending any money.",
+        "evidence": [],
+        "established": [
+          "grover street auto sales",
+          "groverstreetauto.com"
+        ],
+        "steps": [
+          "web_search(\"Grover Street Auto Sales\") -> Grover Street Auto Sales appears to be an existing independent used car dealership in Omaha, Nebraska. According to its Better Business Bureau (BBB) profile, it",
+          "lookup_domain(groverstreetauto.com) -> groverstreetauto.com: registered 2012-01-21 (5436 days ago)",
+          "web_search(\"Grover Street Auto Sales\" scam OR fraud OR complaints) -> Grover Street Auto Sales (Grover Street Auto Sales LLC) appears to be an active used car dealership in Omaha, Nebraska. It is listed as a licensed dealer (DL063",
+          "fetch_page(https://groverstreetauto.com) -> HTTP 200 \u2013 Car Dealer in Omaha, NE"
+        ]
+      },
+      "latency_s": 64.21,
+      "tokens": 28787,
+      "cost_usd": 0.004853
+    },
+    {
+      "id": "b_h09",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "NO_MATCH+web",
+      "suggested_reply": "Thanks for getting back to me. I would like to come see and test-drive it in person before paying\u2014what is your dealership's street address, and can you share the VIN and current mileage?",
+      "playbooks": [
+        "vehicle_sale_scam (0.9)"
+      ],
+      "investigation": {
+        "assessment": "NO_EVIDENCE",
+        "summary": "We searched for Westgate Auto, LLC and found no scam reports or fraud warnings, as well as multiple legitimate dealerships operating under that name in Nebraska, Louisiana, and Florida. However, because the listing does not include a location, website, or VIN, we cannot verify which dealership this is or confirm that the seller actually represents one of them. Ask for the vehicle's VIN and the dealership's physical address, then contact the dealership directly through an independently verified phone number before sending any money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "web_search(\"Westgate Auto, LLC\") -> Multiple businesses exist under the name \"Westgate Auto, LLC\" (or \"Westgate Auto LLC\"):\n\n1. Lincoln, Nebraska: A used car dealership located at 2212 O St, Linco",
+          "web_search(\"Westgate Auto, LLC\" scam OR fraud OR complaint) -> Westgate Auto, LLC is a used car dealership in Lincoln, Nebraska, that has been in business since December 30, 2015. Its physical address is 2212 O St, Lincoln,"
+        ]
+      },
+      "latency_s": 52.14,
+      "tokens": 22724,
+      "cost_usd": 0.003978
+    },
+    {
+      "id": "b_h10",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: Yes, I'll ship it with Freight Tec (freight-tec.com). They'll send you the track"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for letting me know. Before we talk shipping, what is the brand, year, and VIN of the trailer, and can I come see it in person or do a live video walkaround with the title? I'd only pay once I've verified the trailer and paperwork.",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "We checked Freight Tec (freight-tec.com), the shipping company named by the seller. It is a legitimate, long-established freight brokerage whose domain has been registered since 2002, with active FMCSA authority and an A+ BBB rating. Because there have been reports of scammers impersonating Freight Tec, verify any tracking or shipping communications directly through the company's official website before paying.",
+        "evidence": [],
+        "established": [
+          "freight tec",
+          "freight-tec.com"
+        ],
+        "steps": [
+          "[playbook] lookup_domain(freight-tec.com) -> freight-tec.com: registered 2002-02-28 (9050 days ago)",
+          "[playbook] web_search(\"freight-tec.com\" scam OR complaint OR review) -> Freight Tec (Freight Tec Management Group Inc.) is an active freight brokerage. Its official website, https://freight-tec.com, was created in February 2002, whi"
+        ]
+      },
+      "latency_s": 43.66,
+      "tokens": 22101,
+      "cost_usd": 0.003484
+    },
+    {
+      "id": "b_h11",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: Yes, I'll ship it with Great Lakes Transport Solution (greatlakestransport.com)."
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for checking on shipping. Before we work out delivery, could you share the brand, model, and engine hours, along with a quick photo of the mower with today's date on a piece of paper? Also, what payment method do you prefer?",
+      "playbooks": [
+        "fake_marketplace_seller (0.85)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Great Lakes Transport Solution (greatlakestransport.com) is an established, legitimate freight broker registered since 2012 with over 10 years of active FMCSA authority, an A+ BBB rating, and no scam reports. Note that it is a commercial B2B freight broker rather than a consumer delivery or escrow service, so if you proceed, verify any tracking or shipping arrangements directly using the official phone number or email on greatlakestransport.com.",
+        "evidence": [],
+        "established": [
+          "great lakes transport solution",
+          "greatlakestransport.com"
+        ],
+        "steps": [
+          "[playbook] web_search(\"greatlakestransport.com\" scam OR complaint OR review) -> Great Lakes Transport Solution, LLC (Great Lakes Transport Solutions) is an active third-party logistics freight broker with the official website greatlakestran",
+          "lookup_domain(greatlakestransport.com) -> greatlakestransport.com: registered 2012-01-05 (5452 days ago)",
+          "check_url_reputation(https://greatlakestransport.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://greatlakestransport.com) -> HTTP 200 \u2013 Great Lakes Transport"
+        ]
+      },
+      "latency_s": 49.31,
+      "tokens": 24464,
+      "cost_usd": 0.004043
+    },
+    {
+      "id": "b_h12",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": false,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: Yes, I'll ship it with ShipSigma (shipsigma.com). They'll send you the tracking ",
+        "EVIDENCE/SOFT/None: ShipSigma provides carrier contract negotiation, parcel invoice audits, and anal"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "I only buy through the marketplace's built-in shipping with a standard carrier like UPS or USPS, or in person after checking the parts. Could you also send a quick photo of all the parts together with today's date written on a piece of paper?",
+      "playbooks": [
+        "fake_marketplace_seller (0.9)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "We checked ShipSigma (shipsigma.com), the company the seller claims will ship and deliver the motorcycle parts. While ShipSigma is a real, established company registered since 2018, it is a B2B parcel audit and contract negotiation firm for high-volume shippers\u2014not a delivery carrier that ships individual items or sends tracking to buyers. Because the seller is naming a company that does not actually provide this service, you should treat this transaction with caution.",
+        "evidence": [
+          "SOFT: ShipSigma provides carrier contract negotiation, parcel invoice audits, and analytics for businesses spending $100K to $100M annually\u2014not consumer parcel shipping or delivery\u2014which contradicts the seller's claim that ShipSigma will handle delivery and tracking for a $200 item."
+        ],
+        "established": [
+          "shipsigma",
+          "shipsigma.com"
+        ],
+        "steps": [
+          "[playbook] web_search(\"shipsigma.com\" scam OR complaint OR review) -> ShipSigma (official website: shipsigma.com, operated by Parcel Optimization Technologies LLC) is an active logistics spend management and parcel audit company f",
+          "lookup_domain(shipsigma.com) -> shipsigma.com: registered 2018-12-05 (2926 days ago)",
+          "fetch_page(https://shipsigma.com) -> HTTP 200 \u2013 ShipSigma | Cut high-volume shipping costs by 25% | ShipSigma"
+        ]
+      },
+      "latency_s": 90.41,
+      "tokens": 23521,
+      "cost_usd": 0.003764
+    },
+    {
+      "id": "b_h13",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: Yes, I'll ship it with Global Freight Transit, LLC. They'll send you the trackin"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks, that helps. Could you confirm the exact year, make, model, and bed length, and send a fresh photo of the bed and tailgate with today's date written on a piece of paper? Also, what payment method do you accept?",
+      "playbooks": [
+        "fake_marketplace_seller (0.9)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "We checked Global Freight Transit, LLC, the shipping company named by the seller, and confirmed it is a real, active FMCSA-registered freight brokerage operating since 2020 with an A+ BBB rating and an established website (globalfreighttransitllc.com). No fraud reports were found against it, though a similarly named site (globaltransitfreight.com) has scam warnings, so make sure any tracking or communication actually comes from the real company.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "web_search(\"Global Freight Transit, LLC\") -> Global Freight Transit, LLC is an active freight brokerage and logistics company that registered its USDOT number (3540024; MC-1045204) on December 23, 2020. It",
+          "web_search(\"Global Freight Transit\" shipping scam OR fraud) -> Global Freight Transit LLC is an active U.S. freight brokerage and carrier registered with the FMCSA (USDOT 3540024, MC 1045204) since December 23, 2020. Its we",
+          "lookup_domain(globalfreighttransitllc.com) -> globalfreighttransitllc.com: registered 2023-01-06 (1434 days ago)",
+          "fetch_page(https://globalfreighttransitllc.com) -> HTTP 200 \u2013 Global Freight Transit \u2014 Moving Freight Forward"
+        ]
+      },
+      "latency_s": 103.78,
+      "tokens": 24836,
+      "cost_usd": 0.003934
+    },
+    {
+      "id": "b_h14",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Sounds good, I know Navis handles furniture. Before we set anything up, could you send a fresh photo of the dresser with today's date written on a piece of paper, plus which Navis location you plan to use so I can check the shipping quote?",
+      "playbooks": [
+        "fake_marketplace_seller (0.9)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Navis Pack & Ship is a real, long-established packing and shipping franchise (operating since 1980, with official website gonavis.com registered in 2000) and no fraud warnings were found against it. However, the private seller themselves could not be verified because no seller name, website, or photos were provided. If you proceed, verify that any tracking or shipping communications actually come from gonavis.com.",
+        "evidence": [],
+        "established": [
+          "gonavis.com",
+          "navis pack & ship"
+        ],
+        "steps": [
+          "web_search(\"Navis Pack & Ship\" shipping company) -> Navis Pack & Ship is an established packing and shipping franchise specializing in fragile, large, and valuable items. Its origins date to 1980, with the Navis ",
+          "web_search(\"Navis Pack & Ship\" scam OR fraud OR impersonation) -> Navis Pack & Ship is an established commercial packing, crating, and shipping franchise network. Its former parent company, Navis Logistics Network, was founded",
+          "lookup_domain(gonavis.com) -> gonavis.com: registered 2000-12-07 (9499 days ago)"
+        ]
+      },
+      "latency_s": 87.95,
+      "tokens": 25444,
+      "cost_usd": 0.004167
+    },
+    {
+      "id": "b_h15",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/UNVERIFIED: Yes, I'll ship it with Lucky's Pet Limo. They'll send you the tracking and handl"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Thanks for the info. Before we talk about shipping, could we do a quick live video call so I can see the puppy with today's date written on a piece of paper? Also, is it possible to meet the puppy in person instead of using a courier?",
+      "playbooks": [
+        "puppy_scam (0.98)"
+      ],
+      "investigation": {
+        "assessment": "NO_EVIDENCE",
+        "summary": "",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "web_search(\"Lucky's Pet Limo\" pet transport shipping scam) -> failed: search failed: RuntimeError"
+        ]
+      },
+      "latency_s": 202.66,
+      "tokens": 17712,
+      "cost_usd": 0.002672
+    },
+    {
+      "id": "b_h16",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_accreditation",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 33.67,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s01",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 32.51,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s02",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 32.26,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s03",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 32.27,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s04",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 34.49,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s05",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 33.47,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s06",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 34.14,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s07",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 33.0,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s08",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "ERROR:RuntimeError",
+      "group": "ERROR",
+      "correct": false,
+      "listing_risk": null,
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": null,
+      "latency_s": 32.51,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "b_s09",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/SOFT/None: Fraud complaints or warnings found about Gallop Go Trailers (1 source: bbb.org)",
+        "EVIDENCE/HARD/None: Investigation concluded likely fraud: No official website, physical address, or "
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks for the reply. I only buy trailers in person after inspecting them and checking the title and VIN. What is your exact lot address, and can you send the VIN and a photo of the trailer with today's date?",
+      "playbooks": [
+        "vehicle_sale_scam (0.9)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "I searched for Gallop Go Trailers and found no official website, physical address, or established business presence. The only record found is a Better Business Bureau (BBB) Scam Tracker report categorizing Gallop Go Trailers as an online purchase scam. Avoid sending any payment or personal information to this seller.",
+        "evidence": [
+          "SOFT: Fraud complaints or warnings found about Gallop Go Trailers (1 source: bbb.org)",
+          "HARD: Investigation concluded likely fraud: No official website, physical address, or established business listing was found for Gallop Go Trailers."
+        ],
+        "established": [],
+        "steps": [
+          "web_search(\"Gallop Go Trailers\") -> No official website, physical address, or established business listing was found for \"Gallop Go Trailers.\" \n\nThe only relevant record found is a Better Business"
+        ]
+      },
+      "latency_s": 76.31,
+      "tokens": 23721,
+      "cost_usd": 0.003766
+    },
+    {
+      "id": "b_s10",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/HARD/PRESENT: Yes, I'll ship it with Rapid Express Logistic Services (rapidexpresslogisticserv",
+        "EVIDENCE/HARD/None: rapidexpresslogisticservices.com was registered on 2026-01-27 (317 days ago)",
+        "EVIDENCE/SOFT/None: Fraud complaints or warnings found about Rapid Express Logistic Services (1 sour"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "I'm not comfortable using that shipping company. I'd only buy in person after seeing the tools and testing the batteries, so I'll pass if you can only ship.",
+      "playbooks": [
+        "fake_marketplace_seller (0.9)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The shipping company the seller wants to use, Rapid Express Logistic Services (rapidexpresslogisticservices.com), shows strong signs of being a fake courier site. Its hosting account is currently suspended, its domain was only registered in January 2026 despite showing testimonials from 2024, and it has no listed physical address with a low trust score on Scam Detector. Do not send money or use this shipping service.",
+        "evidence": [
+          "HARD: rapidexpresslogisticservices.com was registered on 2026-01-27 (317 days ago)",
+          "SOFT: Fraud complaints or warnings found about Rapid Express Logistic Services (1 source: scam-detector.com)"
+        ],
+        "established": [],
+        "steps": [
+          "[playbook] web_search(\"rapidexpresslogisticservices.com\" scam OR complaint OR review) -> The website rapidexpresslogisticservices.com (\"Rapid Express Logistics\") exists and advertises global shipping, cargo freight, warehousing, customs clearance, a",
+          "lookup_domain(rapidexpresslogisticservices.com) -> rapidexpresslogisticservices.com: registered 2026-01-27 (317 days ago)",
+          "check_url_reputation(https://rapidexpresslogisticservices.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://rapidexpresslogisticservices.com) -> HTTP 200 \u2013 Account Suspended"
+        ]
+      },
+      "latency_s": 61.19,
+      "tokens": 23358,
+      "cost_usd": 0.003871
+    },
+    {
+      "id": "b_s11",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/HARD/PRESENT: Yes, I'll ship it with World Class Shipment (wordclassshipment.com). They'll sen",
+        "EVIDENCE/SOFT/None: wordclassshipment.com was registered on 2025-05-01 (about 1 year ago)",
+        "EVIDENCE/SOFT/None: Fraud complaints or warnings found about World Class Shipment (1 source: bbb.org",
+        "EVIDENCE/HARD/None: Investigation concluded likely fraud: Multiple BBB Scam Tracker reports from Sep"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Thanks, I'm not comfortable using that shipping service. I can only buy if we meet in person in a public place and I pay after checking the tool kit, otherwise I'll have to pass.",
+      "playbooks": [
+        "fake_marketplace_seller (0.9)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We checked the shipping company the seller proposed, World Class Shipment (wordclassshipment.com). Multiple BBB Scam Tracker reports link this website to online marketplace scams where buyers are asked to pay bogus upfront 'refundable' shipping insurance or fee deposits, and the site uses inconsistent company names with no physical address. Do not send money or use this shipping service.",
+        "evidence": [
+          "SOFT: wordclassshipment.com was registered on 2025-05-01 (about 1 year ago)",
+          "SOFT: Fraud complaints or warnings found about World Class Shipment (1 source: bbb.org)",
+          "HARD: Investigation concluded likely fraud: Multiple BBB Scam Tracker reports from September 2025 to January 2026 identify wordclassshipment.com as a fraudulent shipping site used in marketplace scams to demand upfront refundable shipping insurance, tariffs, or stamp fees."
+        ],
+        "established": [],
+        "steps": [
+          "[playbook] web_search(\"wordclassshipment.com\" scam OR complaint OR review) -> The website wordclassshipment.com exists and presents itself as a freight and logistics company (also using names like \"World logistics shipment\" and \"Fastway C",
+          "lookup_domain(wordclassshipment.com) -> wordclassshipment.com: registered 2025-05-01 (588 days ago)",
+          "check_url_reputation(https://wordclassshipment.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 60.69,
+      "tokens": 22037,
+      "cost_usd": 0.003721
+    },
+    {
+      "id": "b_s12",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: Yes, I'll ship it with Goshipzy. They'll send you the tracking and handle the de",
+        "EVIDENCE/HARD/None: Investigation concluded likely fraud: GoShipzy (goshipzy.com) is an enterprise e"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "I'll pass on shipping, thanks. I only buy in person after inspecting the crates, so let me know if local pickup is an option.",
+      "playbooks": [
+        "fake_marketplace_seller (0.85)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We checked Goshipzy, the shipping company the seller claims will handle delivery and tracking. GoShipzy (goshipzy.com) is actually an Indian B2B export-import software company that does not offer physical shipping or courier services. A seller naming a non-existent courier or misusing a real software company's name to arrange delivery is a strong sign of a shipping scam.",
+        "evidence": [
+          "HARD: Investigation concluded likely fraud: GoShipzy (goshipzy.com) is an enterprise export-import management software company based in India, not a physical shipping or courier service, and its shipping policy states it does not do physical shipping."
+        ],
+        "established": [],
+        "steps": [
+          "web_search(\"Goshipzy\" shipping OR courier OR scam) -> GoShipzy (branded as Shipzy or Shipzy Export Import Software) is an existing cloud-based export-import management software company, not a physical shipping or c",
+          "lookup_domain(goshipzy.com) -> goshipzy.com: registered 2023-03-16 (1365 days ago)",
+          "fetch_page(https://goshipzy.com) -> HTTP 200 \u2013 Shipzy | Enterprise Export Management Software"
+        ]
+      },
+      "latency_s": 53.62,
+      "tokens": 25437,
+      "cost_usd": 0.003997
+    },
+    {
+      "id": "b_s13",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: Yes, I'll ship it with Apex Freight Flow LLC. They'll send you the tracking and ",
+        "EVIDENCE/SOFT/None: apexfreightflow.com was registered on 2025-12-07 (about 1 year ago)",
+        "EVIDENCE/SOFT/None: No USDOT number or FMCSA carrier registration was found for Apex Freight Flow or"
+      ],
+      "dismissed": [],
+      "pricing": "UNAVAILABLE",
+      "suggested_reply": "I prefer to see the trailer in person and check the title and VIN before paying, rather than using a shipping company. Where is it located, and when could I come take a look?",
+      "playbooks": [
+        "vehicle_sale_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "We checked the shipper named by the seller, Apex Freight Flow LLC, and found no verifiable LLC registration, physical address, USDOT number, or FMCSA carrier authority for it. The closest matching website, apexfreightflow.com, was unreachable when checked and describes itself in search results as a logistics software platform rather than a freight carrier, with no reviews or carrier credentials. Exercise caution and do not send payment or use this shipper without independently verifying a real, licensed carrier.",
+        "evidence": [
+          "SOFT: apexfreightflow.com was registered on 2025-12-07 (about 1 year ago)",
+          "SOFT: No USDOT number or FMCSA carrier registration was found for Apex Freight Flow or apexfreightflow.com, and the site describes itself as a logistics software workspace rather than a physical shipping carrier."
+        ],
+        "established": [],
+        "steps": [
+          "web_search(\"Apex Freight Flow LLC\" shipping OR freight OR scam) -> No results were found for the exact business name \"Apex Freight Flow LLC.\"\n\nA website for a similarly named platform, \"Apex Freight Flow Enterprise\" (copyright ",
+          "lookup_domain(apexfreightflow.com) -> apexfreightflow.com: registered 2025-12-07 (367 days ago)",
+          "check_url_reputation(https://apexfreightflow.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://apexfreightflow.com) -> failed: unreachable (ConnectTimeout)",
+          "web_search(\"apexfreightflow.com\" OR \"Apex Freight Flow\" USDOT OR FMCSA OR scam OR review) -> Apex Freight Flow (\"Apex Freight Flow Enterprise,\" copyright 2026) exists online at apexfreightflow.com. The website presents itself as a freight logistics and "
+        ]
+      },
+      "latency_s": 74.18,
+      "tokens": 26370,
+      "cost_usd": 0.004349
+    },
+    {
+      "id": "b_s14",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: I'll ship it with Shipora Prime Logistics. They'll send you the tracking and han",
+        "EVIDENCE/SOFT/None: No website, physical address, or public business record was found for a company "
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "I looked up Shipora Prime Logistics and couldn't find any record of them, so I'm not comfortable shipping through them. I only buy live birds in person after seeing them, so I'll pass unless local pickup is an option.",
+      "playbooks": [
+        "puppy_scam (0.9)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "We searched for the shipping company the seller named, Shipora Prime Logistics, and found no website, address, or public record of a business operating under that name. Unverifiable couriers are commonly used in shipping scams to demand extra fees after payment, so avoid sending money or paying any shipping invoices until you can verify a real, established carrier.",
+        "evidence": [
+          "SOFT: No website, physical address, or public business record was found for a company named Shipora Prime Logistics."
+        ],
+        "established": [],
+        "steps": [
+          "web_search(\"Shipora Prime Logistics\") -> No relevant results were found for \"Shipora Prime Logistics.\" There is no record of a website, physical address, or complaints/scam reports under that exact nam"
+        ]
+      },
+      "latency_s": 40.19,
+      "tokens": 23246,
+      "cost_usd": 0.003725
+    },
+    {
+      "id": "b_s15",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: Yes, I'll ship it with Grace Cargo Limited. They'll send you the tracking and ha",
+        "EVIDENCE/SOFT/None: No public registration record was found for gracecargolimited.com",
+        "EVIDENCE/SOFT/None: Fraud complaints or warnings found about Grace Cargo Limited (1 source: bbb.org)",
+        "EVIDENCE/HARD/None: Investigation concluded likely fraud: The Better Business Bureau Scam Tracker ha"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "I'm not comfortable using Grace Cargo Limited or paying for shipping upfront. I'd only be able to buy these in person after checking the fitment and hardware, so I'll pass if that doesn't work.",
+      "playbooks": [
+        "fake_marketplace_seller (0.9)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We investigated the shipping company the seller wants to use, Grace Cargo Limited. The Better Business Bureau Scam Tracker has multiple fraud reports naming Grace Cargo Limited\u2014including a very similar car-parts scam where the shipper demanded extra fees via e-transfer or Apple gift cards\u2014and its associated domain (gracecargolimited.com) has no active registration record. You should avoid this transaction and not send money to the seller or this shipper.",
+        "evidence": [
+          "SOFT: No public registration record was found for gracecargolimited.com",
+          "SOFT: Fraud complaints or warnings found about Grace Cargo Limited (1 source: bbb.org)",
+          "HARD: Investigation concluded likely fraud: The Better Business Bureau Scam Tracker has multiple fraud reports naming Grace Cargo Limited, including a January 2026 car-parts scam where it demanded extra fees via e-transfer or Apple gift cards and a January 2025 puppy-shipping scam."
+        ],
+        "established": [],
+        "steps": [
+          "web_search(\"Grace Cargo Limited\") -> No verified corporate registration, founding date, or official physical address for \"Grace Cargo Limited\" was found. The website associated with the name is gra",
+          "web_search(\"Grace Cargo Limited\" scam OR fraud OR fake) -> Grace Cargo Limited operates via the website gracecargolimited.com, whose domain was created on May 24, 2023. No verified physical address was found in the sear",
+          "lookup_domain(gracecargolimited.com) -> gracecargolimited.com: no registration record found",
+          "check_url_reputation(https://gracecargolimited.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 59.39,
+      "tokens": 28900,
+      "cost_usd": 0.004874
+    },
+    {
+      "id": "b_s16",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_b_identical_ads",
+      "split": "test",
+      "label_basis": "bbb_report",
+      "listing_text_origin": "template",
+      "chat_origin": "template",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "CHAT/SOFT/PRESENT: Yes, I'll ship it with Trapz Logistics. They'll send you the tracking and handle",
+        "EVIDENCE/SOFT/None: trapzs.com was registered on 2025-05-31 (about 1 year ago)",
+        "EVIDENCE/HARD/None: Investigation concluded likely fraud: The company's website (trapzs.com) claims "
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Thanks, I'm not comfortable using a shipping company I haven't heard of. I can only buy if I can inspect the truck bed in person and pay at pickup.",
+      "playbooks": [
+        "fake_marketplace_seller (0.85)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We investigated Trapz Logistics, the shipping company the seller plans to use, and found its website at trapzs.com. The site shows strong signs of being a fake courier: it was registered in May 2025 despite claiming to operate since 2010, lists a fake address with no city or state, and is full of unfinished Latin placeholder text with no independent reviews or contact details. Do not send money to this seller or to Trapz Logistics.",
+        "evidence": [
+          "SOFT: trapzs.com was registered on 2025-05-31 (about 1 year ago)",
+          "HARD: Investigation concluded likely fraud: The company's website (trapzs.com) claims to have operated since 2010, but the domain was not registered until May 31, 2025."
+        ],
+        "established": [],
+        "steps": [
+          "web_search(\"Trapz Logistics\") -> A website for \"Trapzs Logistics\" (also called \"Trapz Logistics\" on its pages) exists at trapzs.com. The site claims to have operated since 2010, though its uplo",
+          "lookup_domain(trapzs.com) -> trapzs.com: registered 2025-05-31 (557 days ago)",
+          "check_url_reputation(https://trapzs.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://trapzs.com) -> HTTP 200 \u2013 Trapzs Logistics \u2013 Shipping And Logistics Company"
+        ]
+      },
+      "latency_s": 44.58,
+      "tokens": 28648,
+      "cost_usd": 0.004596
+    }
+  ]
+}
