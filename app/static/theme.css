@@ -99,3 +99,7 @@ div:has(> #mcpStatusPill){justify-content:flex-start!important;gap:8px} div:has(
 
 /* DM Mono has no bold: use its medium instead of a faked bold. */
 body { font-synthesis-weight: none; }
+
+/* Secondary header button: a white block next to the dark one. */
+.navblock { background: #fff !important; color: #0d1b33 !important; border: 1.5px solid #0d1b33 !important; box-shadow: 3px 3px 0 #0d1b33 !important; }
+.navblock:hover { background: #1d3cae !important; color: #fff !important; transform: translate(1px, 1px); box-shadow: 2px 2px 0 #0d1b33 !important; }
