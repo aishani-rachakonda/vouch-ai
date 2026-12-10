@@ -73,7 +73,7 @@ Each task is one click on a **Demo** button in the UI (they call the live `POST 
   - Chat panel (right): the seller bubble has a red outline, the deposit sentence is highlighted, and a "Red flag" note explains it. The panel pill says **RUN**.
   - `verdict`: `RUN_BUY_NEW`, `stage`: `CONVERSATION`.
   - **Suggested reply** card: a copy-paste boundary message (no payment before seeing the item) and a "Watch for next" list.
-- **Then continue the conversation:** click **Mark as sent**, type a new seller reply in the composer (e.g. *"Ok no deposit. But I'm out of state, my movers have it, just pay them the delivery fee first."*) and press Enter. Vouch re-checks only the chat (listing pricing is reused, ~20–30s) and flags the new message.
+- **Then continue the conversation:** click **Mark as Sent**, type a new seller reply in the composer (e.g. *"Ok no deposit. But I'm out of state, my movers have it, just pay them the delivery fee first."*) and press Enter. Vouch re-checks only the chat (listing pricing is reused, ~20–30s) and flags the new message.
 - **Also try:** **Paste chat** (paste a whole conversation, check the Seller/Me labels, then *Add messages & check*) or **Screenshots** (upload Messenger/iMessage screenshots; right-side bubbles are read as you).
 
 ### Task 5 — Investigate a live listing link (fake golf-cart store)
