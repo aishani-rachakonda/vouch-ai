@@ -25,17 +25,17 @@ Vouch protects people buying secondhand on marketplaces like Facebook Marketplac
 
 | Concept (group) | What it does here | Files |
 | :--- | :--- | :--- |
-| **Tool-using agent** (Tools & Harnesses) | The investigator plans which external checks to run and in what order, and follows leads across tool results. | [app/investigator.py](app/investigator.py), [app/tools.py](app/tools.py) |
-| **Third-party MCP server** (Coding Agents) | Shopify Shop MCP for live retail prices (`search_catalog`, `get_product`) and guest checkout (`create_checkout`). | [app/mcp_client.py](app/mcp_client.py), [app/agents.py](app/agents.py) |
-| **Parallel fan-out** (Multi-Agent) | Listing auditor, conversation auditor, pricing agent, and investigator run concurrently. | [app/agents.py](app/agents.py) (`analyze_thread`) |
-| **Generator/Critic** (Multi-Agent) | Auditors propose flags; the claim checker on a separate small model accepts or rejects each one. | [app/verifier.py](app/verifier.py) |
+| **Structured output** (Tools and Harnesses) | Every agent returns JSON validated into Pydantic models. | [app/schemas.py](app/schemas.py) |
+| **Guardrails** (Tools and Harnesses) | Quote verification, seller-only attribution, URL fetch safety, rate limiting. | [app/guardrails.py](app/guardrails.py), [app/netguard.py](app/netguard.py), [app/main.py](app/main.py) |
+| **Human-in-the-loop approval** (Tools and Harnesses) | Vouch never messages or pays: you copy the suggested reply, confirm imported chat speakers, and approve checkout in a modal. | [app/static/index.html](app/static/index.html), [app/main.py](app/main.py) |
+| **RunContext / State** (Tools and Harnesses) | `ThreadContext` caches listing results and the investigation across chat turns. | [app/schemas.py](app/schemas.py), [app/agents.py](app/agents.py) |
+| **Inspecting reasoning tokens** (Reasoning) | Gemini's thought summaries (`includeThoughts`) are streamed while a check runs and shown live, for both Vouch and plain Gemini, and kept under "Show How Vouch Decided" / "Show How Gemini Decided". | [app/llm_client.py](app/llm_client.py), [app/progress.py](app/progress.py), [app/static/index.html](app/static/index.html) |
 | **Dynamic reasoning effort** (Reasoning) | The claim checker re-asks only low-confidence claims at high thinking. | [app/verifier.py](app/verifier.py) |
-| **Guardrails** (Tools & Harnesses) | Quote verification, seller-only attribution, URL fetch safety, rate limiting. | [app/guardrails.py](app/guardrails.py), [app/netguard.py](app/netguard.py), [app/main.py](app/main.py) |
-| **RunContext / State** (Tools & Harnesses) | `ThreadContext` caches listing results and the investigation across chat turns. | [app/schemas.py](app/schemas.py), [app/agents.py](app/agents.py) |
-| **Human-in-the-loop approval** (Tools & Harnesses) | Vouch never messages or pays: you copy the suggested reply, confirm imported chat speakers, and approve checkout in a modal. | [app/static/index.html](app/static/index.html), [app/main.py](app/main.py) |
-| **Offline eval suite** (Evaluation) | Gold labels, deterministic checks, plain-LLM baseline, held-out set. | [eval/](eval/) |
-| **Structured output** (Tools & Harnesses) | Every agent returns JSON validated into Pydantic models. | [app/schemas.py](app/schemas.py) |
-
+| **An offline eval suite** (Evaluation) | Gold-labeled test sets with deterministic checks, scored against a plain-LLM baseline. | [eval/](eval/) |
+| **Parallel fan-out** (Multi-Agent) | Listing auditor, conversation auditor, pricing agent, and investigator run concurrently. | [app/agents.py](app/agents.py) (`analyze_thread`) |
+| **Deep research** (Multi-Agent) | The investigator plans its own research on the seller: it decides which checks to run, follows leads across results (search a name → find its site → check how old the domain is → read its pages), and returns facts with sources. Up to 8 tool calls / 75 s. | [app/investigator.py](app/investigator.py), [app/tools.py](app/tools.py) |
+| **Generator/Critic pattern** (Multi-Agent) | Auditors propose flags; the claim checker on a separate small model accepts or rejects each one. | [app/verifier.py](app/verifier.py) |
+| **Including a third-party MCP Server** (Coding Agents) | Shopify Shop MCP for live retail prices (`search_catalog`, `get_product`) and guest checkout (`create_checkout`). | [app/mcp_client.py](app/mcp_client.py), [app/agents.py](app/agents.py) |
 ---
 
 ## Grader Tasks & Expected Outputs
