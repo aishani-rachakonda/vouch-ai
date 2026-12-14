@@ -12,7 +12,7 @@ Vouch is a multi-agent system which, when given the price, description, images, 
 
 ### 3. Evaluation  
 
-I tuned and evaluated various iterations of Vouch on different data sets. For the final evaluation, I prepared 4 separate data sets, locked them down, and evaluated Vouch on each. I also evaluated plain Gemini on each data set, feeding the exact same information. In all cases, the underlying model was Gemini 4 Neon, and the only acceptable responses were Run or Looks Legit. See EVALUATIONS.md for more detail.  
+I tuned and evaluated various iterations of Vouch on different data sets. For the final evaluation, I prepared 4 separate data sets, locked them down, and evaluated Vouch on each. I also evaluated plain Gemini on each data set, feeding the exact same information. In all cases, the underlying model was Gemini 4 Neon, and the only acceptable responses were Run or Looks Legit. See [EVALUATIONS.md](EVALUATIONS.md) for more detail.  
 
 All of the scam data was sourced from actual victims, from the BBB, PetScams.com, and various threads on r/Scams. The non-scam data was all from legitimate companies, some accredited with the BBB and most well established, with one or two fairly new. 
 
