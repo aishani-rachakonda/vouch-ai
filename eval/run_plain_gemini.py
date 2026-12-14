@@ -7,8 +7,8 @@ The prompt is what a careful user would type, plus a fixed answer format so it c
 Each case is asked `--runs` times (default 3) at the model's normal temperature (1.0),
 so we can see how often the answer changes for the same input.
 
-Results are saved as eval/results/<set>__plain_gemini__run<N>.json; one file holds every run
-(e.g. __run1-3.json for --runs 3).
+Results are saved as eval/results/<set>__plain_gemini.json; one file holds every run, and a new
+run replaces the file.
 
 Usage
   python3 eval/run_plain_gemini.py --sets test_a_business_websites --runs 3
@@ -130,13 +130,12 @@ def main() -> None:
     for x in report["details"]:
         if not x["all_correct"]:
             print(f"  {x['id']:<14} label={x['label']:<10} answers={x['answers']}")
-    runs = "1" if args.runs == 1 else f"1-{args.runs}"
     if args.name:
         name = args.name
     elif len(args.sets) == 1:
-        name = results_name(args.sets[0], "plain_gemini", runs) + ("__nochat" if args.no_chat else "")
+        name = results_name(args.sets[0], "plain_gemini") + ("__nochat" if args.no_chat else "")
     else:
-        name = f"{'+'.join(args.sets) if args.sets != list(SET_NAMES) else 'all'}__{args.split or 'all'}__plain_gemini__run{runs}"
+        name = f"{'+'.join(args.sets) if args.sets != list(SET_NAMES) else 'all'}__{args.split or 'all'}__plain_gemini"
     out = Path(__file__).resolve().parent / "results" / f"{name}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")

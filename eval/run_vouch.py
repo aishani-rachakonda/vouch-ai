@@ -7,10 +7,10 @@ Modes
 Results are summarized overall and broken down by set, split, label basis, and where the
 listing and chat text came from, so numbers from different kinds of cases are never mixed silently.
 
-Results are saved as eval/results/<set>__<system>__run<N>.json (see eval/dataset.py).
+Results are saved as eval/results/<set>__vouch.json (see eval/dataset.py); a new run replaces the file.
 
 Usage
-  python3 eval/run_vouch.py --sets test_a_business_websites --system vouch --run 1
+  python3 eval/run_vouch.py --sets test_a_business_websites
   python3 eval/run_vouch.py --sets dev_bbb_reports --mode listing --name scratch_listing_only
   python3 eval/run_vouch.py --sets dev_synthetic --ablation       # also text-only vs. photos
 """
@@ -34,7 +34,7 @@ if str(ROOT) not in sys.path:
 
 from app.agents import analyze_thread  # noqa: E402
 from app.schemas import ChatTurn, ListingInput  # noqa: E402
-from eval.dataset import ACCEPT, SET_NAMES, SLICE_KEYS, SPLITS, SYSTEMS, load_cases, results_name, slice_values  # noqa: E402
+from eval.dataset import ACCEPT, SET_NAMES, SLICE_KEYS, SPLITS, load_cases, results_name, slice_values  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
@@ -189,9 +189,6 @@ def main() -> None:
     parser.add_argument("--mode", choices=["thread", "listing"], default="thread")
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--ablation", action="store_true", help="Also run text-only vs. photo ablation.")
-    parser.add_argument("--system", choices=SYSTEMS[1:], default=None,
-                        help="Which version of Vouch this run measures; with one set and --run, names the file by the scheme.")
-    parser.add_argument("--run", default="1", help="Run number for the results file name.")
     parser.add_argument("--name", default="", help="Results file name (overrides the naming scheme).")
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING)
@@ -200,7 +197,7 @@ def main() -> None:
     if not cases:
         raise SystemExit("No cases match those filters.")
     results = asyncio.run(run(cases, args.mode, args.concurrency))
-    report = {"sets": args.sets, "split": args.split, "mode": args.mode, "system": args.system, "run": args.run,
+    report = {"sets": args.sets, "split": args.split, "mode": args.mode, "system": "vouch",
               "summary": summarize(results), "details": results}
 
     print(f"\n=== Vouch eval | sets={','.join(args.sets)} | split={args.split or 'all'} | mode={args.mode} ===")
@@ -226,8 +223,8 @@ def main() -> None:
 
     if args.name:
         name = args.name
-    elif args.system and len(args.sets) == 1:
-        name = results_name(args.sets[0], args.system, args.run)
+    elif len(args.sets) == 1 and not args.split and not args.ids and args.mode == "thread":
+        name = results_name(args.sets[0], "vouch")
     else:
         name = f"{'+'.join(args.sets) if args.sets != list(SET_NAMES) else 'all'}__{args.split or 'all'}__{args.mode}"
     out = Path(__file__).resolve().parent / "results" / f"{name}.json"

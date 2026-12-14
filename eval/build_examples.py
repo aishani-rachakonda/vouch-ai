@@ -1,8 +1,8 @@
 """Build app/static/examples.json for the /examples page: the Set B examples (identical ads), with
 Vouch's and plain Gemini's answers (Run or Looks Legit) and the investigator's findings.
 
-Reads eval/results/test_b_identical_ads__vouch__run1.json (with the cases that crashed in that run taken
-from its __run1_rerun<M>.json files) and test_b_identical_ads__plain_gemini__run1-3.json (majority answer).
+Reads eval/results/test_b_identical_ads__vouch.json and test_b_identical_ads__plain_gemini.json
+(majority answer across its runs).
 
 Usage:  python3 eval/build_examples.py        # re-run after a new Set B run to refresh the page
 """
@@ -113,16 +113,6 @@ def build_set(name: str, vouch: Dict[str, Any], plain: Dict[str, Any]) -> Option
             "dataset_file": None, "has_plain": has_plain, "summary": summary, "cases": out_cases}
 
 
-def _vouch_answers(run: Path) -> Dict[str, Any]:
-    """Each case's answer from the Vouch run, with crashed cases taken from that run's rerun files."""
-    out = {r["id"]: r for r in json.loads(run.read_text(encoding="utf-8"))["details"]}
-    for rerun in sorted(run.parent.glob(f"{run.stem}_rerun*.json")):
-        for r in json.loads(rerun.read_text(encoding="utf-8"))["details"]:
-            if str(out.get(r["id"], {}).get("verdict", "")).startswith("ERROR"):
-                out[r["id"]] = r
-    return out
-
-
 def _majority_plain(path: Path) -> Dict[str, Any]:
     out = {}
     for r in json.loads(path.read_text(encoding="utf-8"))["details"]:
@@ -132,8 +122,8 @@ def _majority_plain(path: Path) -> Dict[str, Any]:
 
 def main() -> None:
     results = EVAL / "results"
-    built = build_set(SET, _vouch_answers(results / f"{SET}__vouch__run1.json"),
-                      _majority_plain(results / f"{SET}__plain_gemini__run1-3.json"))
+    vouch = {r["id"]: r for r in json.loads((results / f"{SET}__vouch.json").read_text(encoding="utf-8"))["details"]}
+    built = build_set(SET, vouch, _majority_plain(results / f"{SET}__plain_gemini.json"))
     built.update({"system": "Vouch vs. Plain Gemini, using Gemini 4 Neon", "runs": 1})
     OUT.write_text(json.dumps({"sets": [built]}, ensure_ascii=False), encoding="utf-8")
     print(f"{built['key']}: {built['summary']}")

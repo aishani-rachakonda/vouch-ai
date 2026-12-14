@@ -13,11 +13,11 @@ eval/sets/
     dev_bbb_reports.json                48
     dev_synthetic.json                  39
 
-eval/results/<set>__<system>__run<N>.json
+eval/results/<set>__<system>.json      the latest results only; a new run replaces the file
   systems: vouch · plain_gemini
-  e.g. test_a_business_websites__vouch__run1.json
-  (plain_gemini files hold all of their runs in one file, e.g. __run1-3.json;
-   cases that crashed in a Vouch run are rerun into __run<N>_rerun<M>.json)
+  e.g. test_a_business_websites__vouch.json
+  (a plain_gemini file holds every run it made, e.g. 3 runs scored by majority; a Vouch file lists in
+   `rerun_ids` any cases that crashed and were run again)
 
 Case ids: <set letter>_s<NN> = scam, <set letter>_h<NN> = honest (d_<NN> for Set D).
 Dev cases: dev_<rb|bbb|syn>_<s|h|r|o><NN> (rb = real businesses, bbb = BBB reports, syn = synthetic;
@@ -74,9 +74,9 @@ def set_path(name: str) -> Path:
     return SETS_DIR / ("test" if name.startswith("test_") else "dev") / f"{name}.json"
 
 
-def results_name(set_name: str, system: str, run: str) -> str:
-    """Results file stem in the naming scheme, e.g. test_a_business_websites__vouch__run1."""
-    return f"{set_name}__{system}__run{run}"
+def results_name(set_name: str, system: str) -> str:
+    """Results file stem in the naming scheme, e.g. test_a_business_websites__vouch."""
+    return f"{set_name}__{system}"
 
 
 def load_set(name: str) -> Dict[str, Any]:

@@ -89,17 +89,14 @@ eval/sets/
     test_c_pet_photos.json              62  (49 / 13)
     test_d_non_marketplace_scams.json    7  (the r/Scams posts)
 
-eval/results/   (the runs reported above)
-  test_a_business_websites__vouch__run1.json
-  test_a_business_websites__vouch__run1_rerun1.json      (the 4 cases that crashed in run 1, rerun)
-  test_a_business_websites__plain_gemini__run1-3.json
-  test_b_identical_ads__vouch__run1.json
-  test_b_identical_ads__vouch__run1_rerun1.json          (the 9 cases that crashed in run 1, rerun)
-  test_b_identical_ads__vouch__run1_rerun2.json          (the 2 that crashed again, rerun)
-  test_b_identical_ads__plain_gemini__run1-3.json
-  test_c_pet_photos__vouch__run1.json
-  test_c_pet_photos__plain_gemini__run1.json
-  test_d_non_marketplace_scams__vouch__run1.json
+eval/results/   (the results reported above; a new run replaces its file)
+  test_a_business_websites__vouch.json
+  test_a_business_websites__plain_gemini.json
+  test_b_identical_ads__vouch.json
+  test_b_identical_ads__plain_gemini.json
+  test_c_pet_photos__vouch.json
+  test_c_pet_photos__plain_gemini.json
+  test_d_non_marketplace_scams__vouch.json
 ```
 
 Case ids: `a_s01…`/`a_h01…`, `b_s01…`/`b_h01…`, `c_s01…`/`c_h01…`, `d_01…` (s = scam, h = honest). Images are in `eval/images/<set>/`.
@@ -124,8 +121,8 @@ Open `http://localhost:8080` in your browser, or verify health at `GET http://lo
 python3 -m unittest discover -s tests -v
 
 # Live evals (need LLM_API_KEY). Results are written to eval/results/ by the naming scheme above.
-python3 eval/run_vouch.py --sets test_c_pet_photos --name test_c_pet_photos__vouch__run1
-python3 eval/run_plain_gemini.py --sets test_c_pet_photos --runs 1 --binary --name test_c_pet_photos__plain_gemini__run1
+python3 eval/run_vouch.py --sets test_c_pet_photos
+python3 eval/run_plain_gemini.py --sets test_c_pet_photos --runs 1 --binary
 ```
 
 ## API
