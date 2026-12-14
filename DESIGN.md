@@ -18,10 +18,10 @@ All of the scam data was sourced from actual victims, from the BBB, PetScams.com
 
 |Test Set|Number of Cases|Plain Gemini|Vouch|
 |:---|:---:|:---:|:---:|
-|A.  Business websites, to identify fake stores|42 (19 scam, 23 non-scam)|40 out of 42 (95%)|42 out of 42 (100%)|
-|B.  Same ad, different sellers|32 (16 scam, 16 non-scam)|19 out of 32 (59%)|31 out of 32 (97%)|
-|C.  Pet images|62 (49 scam, 13 non-scam)|29 out of 62 (47%)|60 out of 62 (97%)|
-|D.  Other non-Marketplace scenarios|7|-|7 out of 7 (100%)|
+|A.  Business Websites|42 (19 scam, 23 non-scam)|40 out of 42 (95%)|42 out of 42 (100%)|
+|B.  Identical Ads|32 (16 scam, 16 non-scam)|19 out of 32 (59%)|31 out of 32 (97%)|
+|C.  Pet Photos|62 (49 scam, 13 non-scam)|29 out of 62 (47%)|60 out of 62 (97%)|
+|D.  Non-Marketplace Scams|7|-|7 out of 7 (100%)|
 
 
 To be correct, a scam listing should return "Run" in the response, an honest seller should return "Looks Legit", and an irrelevant case should be labeled as out of scope.
