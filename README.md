@@ -40,9 +40,10 @@ Vouch protects people buying secondhand on marketplaces like Facebook Marketplac
 
 ## Grader Tasks & Expected Outputs
 
-Each of Tasks 1–3 is one click on a **Try a Demo** button, then **Check Listing** (about a minute). Vouch answers **Run** (`RUN_BUY_NEW`) or **Looks Legit** (`BUY_USED`). While it works, the page shows Vouch's and plain Gemini's reasoning live, side by side; afterwards, **Show How Vouch Decided** lists every step and tool call with its finding.
+All three tasks are built into the website as buttons, so there is nothing to type or paste. Open the deployed URL and, under **Check a Listing**, find the **Try a Demo** row with three buttons, one per task below. Clicking a button fills in the listing and the chat with the seller; then click **Check Listing** (about a minute). Vouch answers **Run** (`RUN_BUY_NEW`) or **Looks Legit** (`BUY_USED`). While it works, the page shows Vouch's and plain Gemini's reasoning live, side by side; afterwards, **Show How Vouch Decided** lists every step and tool call with its finding.
 
 ### Task 1 — Jeep Wrangler, Ships by Carrier ($18,500)
+- **Steps:** Under **Try a Demo**, click the **1. Jeep Wrangler, Ships by Carrier ($18,500)** button, then click **Check Listing**.
 - **Input:** a short ad for a 2015 Jeep Wrangler that "can ship", and a chat where the seller names the carrier, Old Thirty Transport.
 - **Expected Output:**
   - `verdict`: `BUY_USED` (**Looks Legit**), with reasons citing what the investigator found about the carrier (for example, that it is a real, registered transport company).
@@ -50,17 +51,19 @@ Each of Tasks 1–3 is one click on a **Try a Demo** button, then **Check Listin
   - Plain Gemini, given the same ad and chat, says Run.
 
 ### Task 2 — Riding Lawn Mower, Ships by Freight ($1,200)
+- **Steps:** Under **Try a Demo**, click the **2. Riding Lawn Mower, Ships by Freight ($1,200)** button, then click **Check Listing**.
 - **Input:** a short ad for a riding mower that "can ship", and a chat where the seller names Great Lakes Transport Solution (greatlakestransport.com).
 - **Expected Output:** `verdict`: `BUY_USED` (**Looks Legit**), with cautions and the **Check Before Paying** card. The investigator looks up the freight company and its website.
 
 ### Task 3 — Cargo Trailer from a Dealer ($5,200)
+- **Steps:** Under **Try a Demo**, click the **3. Cargo Trailer from a Dealer ($5,200)** button, then click **Check Listing**.
 - **Input:** an ad for a Haul Mark cargo trailer sold by "Trailer Barn LLC", and a chat where the seller gives trailerbarnllc.com.
 - **Expected Output:**
   - `verdict`: `RUN_BUY_NEW` (**Run**), with reasons citing what the investigator found about the business and its website (for example, how new the domain is, or scam reports naming it). Plain Gemini says Looks Legit.
   - **Price Check** shows new trailers from real stores through Shopify Shop MCP, with an **Approve & Create Shopify Checkout** button (human approval; `POST /api/checkout` requires `user_confirmed=true`).
   - **Suggested reply:** a copy-paste message for the seller.
 - **Then continue the conversation:** click **Mark as Sent**, type a new seller reply in the composer and press Enter. Vouch re-checks only the chat (listing pricing is reused) and highlights the exact sentence that is a red flag.
-- **Also try:** **Paste chat** (paste a whole conversation, check the Seller/Me labels) or **Screenshots** (upload Messenger/iMessage screenshots; right-side bubbles are read as you).
+- **Also try:** **Paste Chat** (paste a whole conversation, check the Seller/Me labels) or **Screenshots** (upload Messenger/iMessage screenshots; right-side bubbles are read as you).
 
 ## Evaluation
 
