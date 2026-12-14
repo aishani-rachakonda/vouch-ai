@@ -62,11 +62,6 @@ Each of Tasks 1–3 is one click on a **Try a Demo** button, then **Check Listin
 - **Then continue the conversation:** click **Mark as Sent**, type a new seller reply in the composer and press Enter. Vouch re-checks only the chat (listing pricing is reused) and highlights the exact sentence that is a red flag.
 - **Also try:** **Paste chat** (paste a whole conversation, check the Seller/Me labels) or **Screenshots** (upload Messenger/iMessage screenshots; right-side bubbles are read as you).
 
-### Task 4 — Investigate a live listing link (fake golf-cart store)
-- **Steps:** Paste `https://utvgolfcart.com/product/golf-cart-windshield-clear-folding/` into **Listing Link**, click **Import URL**, then **Check Listing** (about 60–90 s).
-- **Expected Output:** `verdict`: `RUN_BUY_NEW` (**Run**), with reasons citing facts the investigator found (for example, how new the domain is, or that the store's address belongs to a different business). **Show How Vouch Decided** lists each tool call (RDAP lookup, Google Web Risk, Google Search, Page Fetch) with its finding.
-- **Compare:** paste a real golf-cart dealer's listing, `https://www.kenfieldgolfcars.com/listing/used-2018-efi-gas-club-car-tempo-austin-texas-12945/`; it is not accused.
-
 ## Evaluation
 
 Full write-up, with example cases and every number: [EVALUATIONS.md](EVALUATIONS.md). Baseline: plain Gemini, the same model (`gemini-4-neon`) given the same listing text, price, URL, and chat, with no tools. Both answer only **Run** or **Looks Legit**.

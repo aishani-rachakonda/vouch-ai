@@ -101,7 +101,6 @@
             <button type="button" onclick="applyPreset('jeep')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">1. Jeep Wrangler, Ships by Carrier ($18,500)</button>
             <button type="button" onclick="applyPreset('mower')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">2. Riding Lawn Mower, Ships by Freight ($1,200)</button>
             <button type="button" onclick="applyPreset('trailer')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200">3. Cargo Trailer from a Dealer ($5,200)</button>
-            <button type="button" onclick="applyPreset('porsche')" class="text-xs font-medium px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200">4. Porsche Taycan from a Dealer ($75,199)</button>
           </div>
         </div>
 
@@ -400,21 +399,13 @@
           { speaker: "seller", text: "Yes, I'll ship it with Great Lakes Transport Solution (greatlakestransport.com). They'll send you the tracking and handle the delivery." }
         ]
       },
-      // Reported scams (Vouch: Run; plain Gemini said Looks Legit).
+      // Reported scam (Vouch: Run; plain Gemini said Looks Legit).
       trailer: {
         raw_text: "Haul Mark 6x12 enclosed cargo trailer for sale, $5,200. Sold by Trailer Barn LLC. Delivery available or pick up at our location.",
         asking_price: 5200,
         turns: [
           { speaker: "buyer", text: "Hi, is this still available? How does buying it work?" },
           { speaker: "seller", text: "Yes it is. We're Trailer Barn LLC (trailerbarnllc.com). We handle the paperwork and can deliver, or you can pick it up." }
-        ]
-      },
-      porsche: {
-        raw_text: "2023 Porsche Taycan GTS Sport Turismo, 44k miles for sale, $75,199. Sold by ALAA Auto Sales. Delivery available or pick up at our location.",
-        asking_price: 75199,
-        turns: [
-          { speaker: "buyer", text: "Hi, is this still available? How does buying it work?" },
-          { speaker: "seller", text: "Yes it is. We're ALAA Auto Sales (alaautosales.com). We handle the paperwork and can deliver, or you can pick it up." }
         ]
       }
     };
