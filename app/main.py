@@ -19,7 +19,7 @@ from app.agents import BINARY_VERDICTS, analyze_listing, analyze_thread
 from app.chat import parse_chat
 from app.config import get_settings
 from app.llm_client import GeminiLLMClient, TokenUsageAccumulator
-from app.plain_llm import plain_answer
+from app.plain_gemini import plain_answer
 from app import progress, tools
 from app.mcp_client import shop_mcp_client
 from app.schemas import (

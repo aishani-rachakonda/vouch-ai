@@ -124,8 +124,8 @@ Open `http://localhost:8080` in your browser, or verify health at `GET http://lo
 python3 -m unittest discover -s tests -v
 
 # Live evals (need LLM_API_KEY). Results are written to eval/results/ by the naming scheme above.
-python3 eval/run_eval.py --sets test_c_pet_photos --name test_c_pet_photos__vouch__run1
-python3 eval/run_plain_llm.py --sets test_c_pet_photos --runs 1 --binary --name test_c_pet_photos__plain_gemini__run1
+python3 eval/run_vouch.py --sets test_c_pet_photos --name test_c_pet_photos__vouch__run1
+python3 eval/run_plain_gemini.py --sets test_c_pet_photos --runs 1 --binary --name test_c_pet_photos__plain_gemini__run1
 ```
 
 ## API

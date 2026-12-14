@@ -11,7 +11,7 @@ Everything in a case's listing comes from the live page through the same import 
 uses (structured data first, then the small model reading the page text). Nothing is typed in.
 Cases whose page can't be fetched or has no price are reported and left out.
 
-Usage:  python3 eval/build_agent_set.py --sources sources/new_test.json --out sources/new_test_built.json --split test
+Usage:  python3 eval/build_live_listing_set.py --sources sources/new_test.json --out sources/new_test_built.json --split test
         (paths relative to eval/)
 """
 

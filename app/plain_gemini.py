@@ -1,6 +1,6 @@
 """Plain Gemini: the same model as Vouch, asked the question a buyer would type, with no tools.
 
-Used by the eval baseline (eval/run_plain_llm.py) and by the app, which shows plain Gemini's
+Used by the eval baseline (eval/run_plain_gemini.py) and by the app, which shows plain Gemini's
 answer next to Vouch's so a buyer can compare. Nothing else is added: no web search, no seller
 lookups, no scam policy, no price data. Only the answer format is fixed so it can be read.
 """

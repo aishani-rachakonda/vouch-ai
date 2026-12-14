@@ -11,8 +11,8 @@ Results are saved as eval/results/<set>__plain_gemini__run<N>.json; one file hol
 (e.g. __run1-3.json for --runs 3).
 
 Usage
-  python3 eval/run_plain_llm.py --sets test_a_business_websites --runs 3
-  python3 eval/run_plain_llm.py --sets test_c_pet_photos --runs 1
+  python3 eval/run_plain_gemini.py --sets test_a_business_websites --runs 3
+  python3 eval/run_plain_gemini.py --sets test_c_pet_photos --runs 1
 """
 
 from __future__ import annotations
@@ -31,11 +31,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from app.llm_client import GeminiLLMClient, TokenUsageAccumulator  # noqa: E402
-from eval.run_eval import load_local_images_as_data_uris  # noqa: E402
+from eval.run_vouch import load_local_images_as_data_uris  # noqa: E402
 from eval.dataset import ACCEPT, SET_NAMES, SLICE_KEYS, SPLITS, load_cases, results_name, slice_values  # noqa: E402
 
-# The prompt lives in app/plain_llm.py so the app and this baseline ask exactly the same question.
-from app.plain_llm import plain_verdict  # noqa: E402
+# The prompt lives in app/plain_gemini.py so the app and this baseline ask exactly the same question.
+from app.plain_gemini import plain_verdict  # noqa: E402
 
 
 async def ask(llm: GeminiLLMClient, usage: TokenUsageAccumulator, item: Dict[str, Any], with_chat: bool,
