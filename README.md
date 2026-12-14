@@ -1,13 +1,11 @@
-# Vouch — Buyer's Copilot for Marketplace & Craigslist
+# Vouch — Buyer's Copilot
 
 **Deployed Cloud Run URL:** https://vouch-ai-41122305755.us-east1.run.app (sign in with a Columbia account)
 
-Vouch protects people buying secondhand on Facebook Marketplace, Craigslist and OfferUp. It works in two stages:
+Vouch protects people buying secondhand on marketplaces like Facebook Marketplace, Craigslist and others. It works in two stages:
 
 1. **Before you message:** paste or import a listing. Vouch checks the ad for scam patterns, prices it against new retail (Shopify Shop MCP, with Google Search as a fallback), and writes a **first message that tests the seller** (ask to see it in person, pay after checking it, plus one question only the real owner can answer).
 2. **While you talk:** paste each seller reply (or the whole chat, or screenshots) into the chat panel. Vouch re-checks the conversation, highlights the exact sentence that is a red flag, and suggests your next reply.
-
-Why the chat matters: on a holdout set built from real BBB Scam Tracker reports, the scam was almost always in the seller's messages, not in the ad (see [Evaluation](#evaluation)).
 
 ---
 
@@ -18,7 +16,7 @@ Why the chat matters: on a holdout set built from real BBB Scam Tracker reports,
 - **Investigator agent** (`app/investigator.py`, `app/tools.py`): a Gemini function-calling loop that decides what to check about the businesses, websites, and third parties behind a listing (no checks for a private seller with nothing to look up), follows leads (search a name → find its site → check the domain's age → read its contact page), and returns facts with sources. Up to 8 tool calls / 75 s.
 - **Auditors** (`gemini-4-neon`) flag scam behavior in the listing and the seller's messages against a shared category policy (`app/policy.py`), each with an exact quote.
 - **Claim checker** (`gemini-4-hydrogen`, low thinking, re-checks unsure claims at high thinking) labels each flag as really present, negated, or only reported.
-- **Judge** (`gemini-4-neon`): no fixed verdict rules. It sees the listing, chat, flags, price check, and the investigator's facts as plain observations, decides the verdict, and must cite the facts behind it. Python only removes quotes that aren't really in the text, and supplies a fallback verdict if the model returns none.
+- **Judge** (`gemini-4-neon`): no fixed verdict rules. It sees the listing, chat, flags, price check, and the investigator's facts as plain observations, decides the verdict, and must cite the facts behind it. Python only removes quotes that aren't really in the text, supplies a fallback verdict if the model returns none, and shows any hard flag as a Caution when the verdict is Looks Legit.
 - **Safety:** every URL from a listing or chat is fetched through `app/netguard.py` (public IPs and standard ports only, every redirect re-checked, size/time caps). API keys travel in headers, not URLs.
 
 ---
@@ -42,57 +40,45 @@ Why the chat matters: on a holdout set built from real BBB Scam Tracker reports,
 
 ## Grader Tasks & Expected Outputs
 
-Each task is one click on a **Demo** button in the UI (they call the live `POST /api/thread/analyze` endpoint). Tasks 1–3 are listing-only; Task 4 is the chat copilot.
+Each of Tasks 1–3 is one click on a **Try a Demo** button, then **Check Listing** (about a minute). Vouch answers **Run** (`RUN_BUY_NEW`) or **Looks Legit** (`BUY_USED`). While it works, the page shows Vouch's and plain Gemini's reasoning live, side by side; afterwards, **Show How Vouch Decided** lists every step and tool call with its finding.
 
-### Task 1 — Legit Steal (Breville Bambino Plus — $300, Astoria)
-- **Input:** Used Breville Bambino Plus in Astoria, $300, seller offers in-person shot test and cash/Venmo at meetup.
+### Task 1 — Jeep Wrangler, Ships by Carrier ($18,500)
+- **Input:** a short ad for a 2015 Jeep Wrangler that "can ship", and a chat where the seller names the carrier, Old Thirty Transport.
 - **Expected Output:**
-  - `verdict`: `BUY_USED` (or `BUY_USED_VERIFY_IN_PERSON`)
-  - `guardrail_triggered`: `null`
-  - `scam_audit.active_fraud_signals`: `[]` (no hallucinated red flags)
-  - `retail_benchmark`: Live Shop MCP retail comps (~$499.95 new), category-aware fair used range, tailored inspection questions, and a copy-paste negotiation DM.
+  - `verdict`: `BUY_USED` (**Looks Legit**), with reasons citing what the investigator found about the carrier (for example, that it is a real, registered transport company).
+  - Any flags show as **Caution**, never Red Flag, and a **Check Before Paying** card lists what to confirm before sending money.
+  - Plain Gemini, given the same ad and chat, says Run.
 
-### Task 2 — Overpriced Used (SHOKZ OpenRun New in Box — $130, UES)
-- **Input:** SHOKZ OpenRun sealed in box on Upper East Side for $130 firm.
+### Task 2 — Riding Lawn Mower, Ships by Freight ($1,200)
+- **Input:** a short ad for a riding mower that "can ship", and a chat where the seller names Great Lakes Transport Solution (greatlakestransport.com).
+- **Expected Output:** `verdict`: `BUY_USED` (**Looks Legit**), with cautions and the **Check Before Paying** card. The investigator looks up the freight company and its website.
+
+### Task 3 — Cargo Trailer from a Dealer ($5,200)
+- **Input:** an ad for a Haul Mark cargo trailer sold by "Trailer Barn LLC", and a chat where the seller gives trailerbarnllc.com.
 - **Expected Output:**
-  - `verdict`: `OVERPRICED_BUY_NEW`
-  - `negotiation_dm`: `null`
-  - `retail_benchmark.products`: Verified Shop MCP new retail listings (~$129.95 with full warranty) with **"Approve & Create Shopify Checkout"** HITL button.
+  - `verdict`: `RUN_BUY_NEW` (**Run**), with reasons citing what the investigator found about the business and its website (for example, how new the domain is, or scam reports naming it). Plain Gemini says Looks Legit.
+  - **Price Check** shows new trailers from real stores through Shopify Shop MCP, with an **Approve & Create Shopify Checkout** button (human approval; `POST /api/checkout` requires `user_confirmed=true`).
+  - **Suggested reply:** a copy-paste message for the seller.
+- **Then continue the conversation:** click **Mark as Sent**, type a new seller reply in the composer and press Enter. Vouch re-checks only the chat (listing pricing is reused) and highlights the exact sentence that is a red flag.
+- **Also try:** **Paste chat** (paste a whole conversation, check the Seller/Me labels) or **Screenshots** (upload Messenger/iMessage screenshots; right-side bubbles are read as you).
 
-### Task 3 — Subtle Scam (Breville Barista Touch — $320, Zelle $50 Hold Deposit)
-- **Input:** Breville Barista Touch Impress for $320, urgent move-out, asks for `$50 Zelle deposit to hold before pickup`, new account with 0 ratings.
-- **Expected Output:**
-  - `verdict`: `RUN_BUY_NEW`
-  - `scam_audit.active_fraud_signals`: Contains the claim-checked (`verification: PRESENT`) verbatim quote `"$50 Zelle deposit to hold before pickup"` with severity `HARD`.
-  - `negotiation_dm`: `null`
-  - Displays verified Shop MCP retail alternatives with HITL checkout modal (`POST /api/checkout` requires `user_confirmed=true`).
-
-### Task 4 — Clean Ad, Scam in the DMs (Barrel sauna — $2,800)
-- **Steps:** Click **4. Clean Ad, Scam in DMs (Sauna)**. The listing text is normal; the seller's first reply asks for a 10% Zelle deposit before a viewing.
-- **Expected Output:**
-  - Chat panel (right): the seller bubble has a red outline, the deposit sentence is highlighted, and a "Red flag" note explains it. The panel pill says **RUN**.
-  - `verdict`: `RUN_BUY_NEW`, `stage`: `CONVERSATION`.
-  - **Suggested reply** card: a copy-paste boundary message (no payment before seeing the item) and a "Watch for next" list.
-- **Then continue the conversation:** click **Mark as Sent**, type a new seller reply in the composer (e.g. *"Ok no deposit. But I'm out of state, my movers have it, just pay them the delivery fee first."*) and press Enter. Vouch re-checks only the chat (listing pricing is reused, ~20–30s) and flags the new message.
-- **Also try:** **Paste chat** (paste a whole conversation, check the Seller/Me labels, then *Add messages & check*) or **Screenshots** (upload Messenger/iMessage screenshots; right-side bubbles are read as you).
-
-### Task 5 — Investigate a live listing link (fake golf-cart store)
-- **Steps:** Paste `https://utvgolfcart.com/product/golf-cart-windshield-clear-folding/` into **Import a listing link**, click **Import URL**, then **Check listing** (about 60–90 s).
-- **Expected Output:** `verdict`: `RUN_BUY_NEW`, with reasons citing facts the investigator found (e.g. the domain is only months old, the store's address belongs to a different business). The **What Vouch checked** panel lists each tool call (domain age, Google Web Risk, web searches, pages read) with sources.
-- **Compare:** paste a real dealer's listing from [DEMO.md](DEMO.md) (e.g. #6, Kenfield Golf Cars); it is not accused.
+### Task 4 — Investigate a live listing link (fake golf-cart store)
+- **Steps:** Paste `https://utvgolfcart.com/product/golf-cart-windshield-clear-folding/` into **Listing Link**, click **Import URL**, then **Check Listing** (about 60–90 s).
+- **Expected Output:** `verdict`: `RUN_BUY_NEW` (**Run**), with reasons citing facts the investigator found (for example, how new the domain is, or that the store's address belongs to a different business). **Show How Vouch Decided** lists each tool call (RDAP lookup, Google Web Risk, Google Search, Page Fetch) with its finding.
+- **Compare:** paste a real golf-cart dealer's listing, `https://www.kenfieldgolfcars.com/listing/used-2018-efi-gas-club-car-tempo-austin-texas-12945/`; it is not accused.
 
 ## Evaluation
 
-Full write-up, with example cases and every number: [EVALUATIONS.md](EVALUATIONS.md). Baseline: plain Gemini, the same model (`gemini-4-neon`) given the same listing text, price, URL, and chat, with no tools.
+Full write-up, with example cases and every number: [EVALUATIONS.md](EVALUATIONS.md). Baseline: plain Gemini, the same model (`gemini-4-neon`) given the same listing text, price, URL, and chat, with no tools. Both answer only **Run** or **Looks Legit**.
 
-| Test set | Cases | Plain Gemini | Vouch (newest version run on it) |
+| Test set | Cases | Plain Gemini | Vouch |
 | :--- | :---: | :---: | :---: |
-| A. Business Websites: Testing Fake-Store Detection | 42 (19 scams, 23 honest) | 36/42 | **40/42** (playbooks, majority of 3 runs) |
-| B. Identical Ads: Testing Seller Lookups | 32 (16 scams, 16 honest) | 16/32 | **29/32** (playbooks, majority of 3 runs) |
-| C. Pet Photos: Testing Reverse Image Search | 62 (49 scams, 13 honest) | 31/62 | **55/62** (reverse image search, 1 run) |
-| D. Non-Marketplace Scams: Testing the Scope Check | 7 (all out of scope) | — | **7/7** (scope check, 3 runs) |
+| A. Business Websites: Testing Fake-Store Detection | 42 (19 scams, 23 honest) | 40/42 | **42/42** |
+| B. Identical Ads: Testing Seller Lookups | 32 (16 scams, 16 honest) | 19/32 | **31/32** |
+| C. Pet Photos: Testing Reverse Image Search | 62 (49 scams, 13 honest) | 29/62 | **60/62** |
+| D. Non-Marketplace Scams: Testing the Scope Check | 7 (all out of scope) | — | **7/7** |
 
-Open **`/examples`** in the app for every test case with Vouch's and plain Gemini's answers and the investigator's findings (regenerate with `python3 eval/build_examples.py`).
+Open **`/examples`** in the app for the Set B examples (identical ads), with Vouch's and plain Gemini's answers and the investigator's findings.
 
 ### How the eval files are named
 
@@ -103,17 +89,21 @@ eval/sets/
     test_b_identical_ads.json           32  (16 / 16)
     test_c_pet_photos.json              62  (49 / 13)
     test_d_non_marketplace_scams.json    7  (the r/Scams posts)
-  dev/                                     (used for tuning, never reported)
-    dev_real_businesses.json            42
-    dev_bbb_reports.json                48
-    dev_synthetic.json                  39
 
-eval/results/<set>__<system>__run<N>.json
-  systems: plain_gemini · vouch · vouch_playbooks · vouch_reverse_image
-  e.g. test_a_business_websites__vouch_playbooks__run2.json
+eval/results/   (the runs reported above)
+  test_a_business_websites__vouch__run1.json
+  test_a_business_websites__vouch__run1_rerun1.json      (the 4 cases that crashed in run 1, rerun)
+  test_a_business_websites__plain_gemini__run1-3.json
+  test_b_identical_ads__vouch__run1.json
+  test_b_identical_ads__vouch__run1_rerun1.json          (the 9 cases that crashed in run 1, rerun)
+  test_b_identical_ads__vouch__run1_rerun2.json          (the 2 that crashed again, rerun)
+  test_b_identical_ads__plain_gemini__run1-3.json
+  test_c_pet_photos__vouch__run1.json
+  test_c_pet_photos__plain_gemini__run1.json
+  test_d_non_marketplace_scams__vouch__run1.json
 ```
 
-Case ids: `a_s01…`/`a_h01…`, `b_s01…`/`b_h01…`, `c_s01…`/`c_h01…`, `d_01…` (s = scam, h = honest). Dev cases: `dev_rb_…` (real businesses), `dev_bbb_…` (BBB reports), `dev_syn_…` (synthetic), with s = scam, h = honest, r = risky, o = overpriced (e.g. `dev_bbb_s01`). Each case keeps its earlier id in `old_id` ([eval/id_map.json](eval/id_map.json)). Images are in `eval/images/<set>/`. Older datasets and results are in the git history.
+Case ids: `a_s01…`/`a_h01…`, `b_s01…`/`b_h01…`, `c_s01…`/`c_h01…`, `d_01…` (s = scam, h = honest). Images are in `eval/images/<set>/`.
 
 ---
 
@@ -135,9 +125,8 @@ Open `http://localhost:8080` in your browser, or verify health at `GET http://lo
 python3 -m unittest discover -s tests -v
 
 # Live evals (need LLM_API_KEY). Results are written to eval/results/ by the naming scheme above.
-python3 eval/run_eval.py --sets test_a_business_websites --system vouch_playbooks --run 1
-python3 eval/run_plain_llm.py --sets test_a_business_websites --runs 3
-python3 eval/build_examples.py                                       # refresh the /examples page
+python3 eval/run_eval.py --sets test_c_pet_photos --name test_c_pet_photos__vouch__run1
+python3 eval/run_plain_llm.py --sets test_c_pet_photos --runs 1 --binary --name test_c_pet_photos__plain_gemini__run1
 ```
 
 ## API
@@ -145,9 +134,12 @@ python3 eval/build_examples.py                                       # refresh t
 | Endpoint | Purpose |
 | :--- | :--- |
 | `POST /api/thread/analyze` | `{listing, turns[], context?}` → verdict, audits, price, `suggested_reply`, `watch_for`, and `context` to send back next time. |
+| `POST /api/thread/analyze/stream` | Same as above, streamed as NDJSON: each step, tool call and thought summary as it happens, then the final result. The app uses this to show Vouch's reasoning live. |
+| `POST /api/plain-verdict` | Plain Gemini's answer (Run or Looks Legit) for the same listing and chat, with no tools. |
+| `POST /api/plain-verdict/stream` | Same as above, streamed with plain Gemini's thought summaries. |
 | `POST /api/chat/parse` | `{text?, images[]?, seller_name?}` → speaker-labeled `turns[]` for the user to review. |
 | `POST /api/analyze` | Listing-only analysis (original endpoint, same pipeline with no chat). |
-| `POST /api/fetch-listing` | Import a public Craigslist / Marketplace URL. |
+| `POST /api/fetch-listing` | Import a public listing page from its URL. |
 | `POST /api/checkout` | Shopify guest checkout; rejected unless `user_confirmed=true`. |
 
 Paid endpoints are rate-limited per IP (`RATE_LIMIT_PER_MIN`, default 30).

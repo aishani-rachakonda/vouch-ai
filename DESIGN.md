@@ -13,30 +13,30 @@ Vouch is a multi-agent system for marketplace listings. It takes the price, desc
 
 ### Evaluation
 
-For this agent, evaluation was conducted at 3 stages of development using various datasets. First, while building the base agent (four sub-agents, a judge, and their suite of tools), I kept tuning it on development datasets. Once it was built, I collected new test sets, froze them, and evaluated it against plain Gemini (same model, same input, no tools). In the next stages I added features and kept evaluating, on the same frozen sets or on new frozen sets built for each feature. The full details are in [EVALUATIONS.md](EVALUATIONS.md).
+While building Vouch, I tuned it on separate development sets. To evaluate it, I collected new test sets, froze them, and ran Vouch on all four, compared against plain Gemini (same model, same input, no tools). Both use Gemini 4 Neon, and both answer only **Run** or **Looks Legit**. The full details are in [EVALUATIONS.md](EVALUATIONS.md).
 
-The scams come from real victim reports (BBB Scam Tracker, PetScams.com's scam list, and r/Scams posts), and the honest sellers are BBB-accredited or long-established businesses. Each set was run 3 times, and the majority answer counts.
+The scams come from real victim reports (BBB Scam Tracker, PetScams.com's scam list, and r/Scams posts), and the honest sellers are real businesses: BBB-accredited, long-established, or young but real.
 
 <div align="center">
 
 | Test Set | Cases | Accuracy (Plain Gemini) | Accuracy (Vouch) |
 |:---|:---:|:---:|:---:|
-| A. Business Websites: Testing Fake-Store Detection | 42<br>(19 scam, 23 honest) | 36/42 (86%) | 40/42 (95%) |
-| B. Identical Ads: Testing Seller Lookups | 32<br>(16 scam, 16 honest) | 16/32 (50%) | 29/32 (91%) |
-| C. Pet Photos: Testing Reverse Image Search | 62<br>(49 scam, 13 honest) | 31/62 (50%) | 55/62 (89%) |
+| A. Business Websites: Testing Fake-Store Detection | 42<br>(19 scam, 23 honest) | 40/42 (95%) | 42/42 (100%) |
+| B. Identical Ads: Testing Seller Lookups | 32<br>(16 scam, 16 honest) | 19/32 (59%) | 31/32 (97%) |
+| C. Pet Photos: Testing Reverse Image Search | 62<br>(49 scam, 13 honest) | 29/62 (47%) | 60/62 (97%) |
 | D. Non-Marketplace Scams: Testing the Scope Check | 7 | — | 7/7 (100%) |
 
 </div>
 
-Correct means a scam was told to run, an honest seller was not called a scam or overpriced, and a Set D case was called out of scope.
+Correct means a scam got Run, an honest seller got Looks Legit, and a Set D case was called out of scope.
 
-These evaluations prove that Vouch does a far better job than a plain LLM at identifying whether a listing is a scam or not.
+These evaluations show that Vouch does a far better job than a plain LLM at identifying whether a listing is a scam or not.
 
 ### 4. Token Cost
 
-A full check of a listing takes about a minute and costs **about $0.12–0.17**:
+A full check of a listing takes about a minute and costs **about $0.13–0.18**:
 
-- **Gemini (gemini-4-neon):** about 25,000 tokens, mostly input, at $3 per million input tokens and $15 per million output, so $0.09–0.13 per check.
+- **Gemini (gemini-4-neon):** about 30,000 tokens, mostly input, at $3 per million input tokens and $15 per million output, so $0.10–0.14 per check.
 - **Grounded Google Search:** about 2 searches per check. The first 5,000 a month are free, then $14 per 1,000, so about $0.03 per check.
 - **Cloud Vision Web Detection (reverse image search):** the first 1,000 images a month are free, then $3.50 per 1,000 images. Vouch searches every photo, up to 3, so that's $0.0035–0.0105 per check.
 - **Google Web Risk (URL lookup):** the first 100,000 calls a month are free, then $0.50 per 1,000 calls. Vouch makes about 0.5–1 call per check, so about $0.0005 per check. It's effectively free at this scale.
@@ -50,6 +50,6 @@ A full check of a listing takes about a minute and costs **about $0.12–0.17**:
 
 ### 6. Risks
 
-- **How well plain Gemini would do.** I was quite surprised at how well plain Gemini performed on its own. I didn't expect it to do as well as it did: on real business websites it got 86% right, with no tools at all. That made me wonder whether the tools were worth it. The answer showed up where reading isn't enough: on identical ads and on clean pet ads, plain Gemini dropped to 50%, a coin flip, while Vouch stayed around 90%.
+- **How well plain Gemini would do.** I was quite surprised at how well plain Gemini performed on its own. I didn't expect it to do as well as it did: on items from real business websites it got 95% right, with no tools at all. That made me wonder whether the tools were worth it. The answer showed up where reading isn't enough: on identical ads and on clean pet ads, plain Gemini dropped to 59% and 47%, about a coin flip, while Vouch stayed at 97%.
 
-- **Reverse image search.** I wasn't really sure how it would work. Honest breeders post the same photos on many sites too, so a match alone doesn't mean a scam. It worked well: Vouch caught 32 of the 34 pet scams whose photos had been taken from somewhere else, and didn't accuse a single honest breeder.
+- **Reverse image search.** I wasn't really sure how it would work. Honest breeders post the same photos on many sites too, so a match alone doesn't mean a scam. It worked well: Vouch caught all 34 pet scams whose photos had been taken from somewhere else, and accused only 1 of the 13 honest breeders.

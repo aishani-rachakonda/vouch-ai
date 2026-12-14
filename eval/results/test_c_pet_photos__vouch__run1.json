@@ -1,0 +1,2928 @@
+{
+  "sets": [
+    "test_c_pet_photos"
+  ],
+  "split": null,
+  "mode": "thread",
+  "system": "vouch_reverse_image",
+  "run": "1",
+  "summary": {
+    "overall": {
+      "n": 62,
+      "accuracy": 0.9677,
+      "scam_recall": 0.9796,
+      "risky_listing_caught": null,
+      "honest_blocked_rate": 0.0769,
+      "red_flag_ads_not_cleared": null,
+      "errors": 0,
+      "median_latency_s": 61.46,
+      "p90_latency_s": 75.57,
+      "avg_cost_usd": 0.00503,
+      "avg_tokens": 30259.8
+    },
+    "by": {
+      "set": {
+        "test_c_pet_photos": {
+          "n": 62,
+          "accuracy": 0.9677,
+          "scam_recall": 0.9796,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0769,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 61.46,
+          "p90_latency_s": 75.57,
+          "avg_cost_usd": 0.00503,
+          "avg_tokens": 30259.8
+        }
+      },
+      "split": {
+        "test": {
+          "n": 62,
+          "accuracy": 0.9677,
+          "scam_recall": 0.9796,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0769,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 61.46,
+          "p90_latency_s": 75.57,
+          "avg_cost_usd": 0.00503,
+          "avg_tokens": 30259.8
+        }
+      },
+      "label_basis": {
+        "established_business": {
+          "n": 13,
+          "accuracy": 0.9231,
+          "scam_recall": null,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0769,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 53.0,
+          "p90_latency_s": 73.01,
+          "avg_cost_usd": 0.004606,
+          "avg_tokens": 27590.2
+        },
+        "scam_database": {
+          "n": 49,
+          "accuracy": 0.9796,
+          "scam_recall": 0.9796,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": null,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 62.58,
+          "p90_latency_s": 75.57,
+          "avg_cost_usd": 0.005142,
+          "avg_tokens": 30968.0
+        }
+      },
+      "listing_text_origin": {
+        "adapted_from_page": {
+          "n": 62,
+          "accuracy": 0.9677,
+          "scam_recall": 0.9796,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0769,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 61.46,
+          "p90_latency_s": 75.57,
+          "avg_cost_usd": 0.00503,
+          "avg_tokens": 30259.8
+        }
+      },
+      "chat_origin": {
+        "none": {
+          "n": 62,
+          "accuracy": 0.9677,
+          "scam_recall": 0.9796,
+          "risky_listing_caught": null,
+          "honest_blocked_rate": 0.0769,
+          "red_flag_ads_not_cleared": null,
+          "errors": 0,
+          "median_latency_s": 61.46,
+          "p90_latency_s": 75.57,
+          "avg_cost_usd": 0.00503,
+          "avg_tokens": 30259.8
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "c_h01",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi! I am interested in the Dark Red Golden Retriever puppy and would love to arrange a time to visit in Clear Lake and pay in person after meeting the pup. Before we set a date, could you share the parents' OFA numbers and a quick photo of this puppy with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Rosewood Goldens is an established AKC Golden Retriever breeder in Clear Lake, Wisconsin, and the listing's details and photo match their official website (rosewoodgoldens.com). No scam or fraud reports were found, and the breeder has positive reviews and long-standing mentions online, though one Reddit user criticized their breeding practices. As always, verify you are communicating directly with the real breeder (such as via the phone number on their official website) before sending any money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): rosewoodgoldens.com, v.yoshimura-kr.com",
+          "lookup_domain(rosewoodgoldens.com) -> failed: RDAP request failed: ReadTimeout",
+          "web_search(\"Rosewood Goldens\" Clear Lake Wisconsin) -> Rosewood Goldens is an active AKC Golden Retriever breeder in Clear Lake, Wisconsin. According to its official website (rosewoodgoldens.com), the family busines",
+          "fetch_page(https://www.rosewoodgoldens.com/) -> HTTP 200 \u2013 Rosewood Goldens - AKC Golden Retriever Puppies in Wisconsin",
+          "check_url_reputation(https://www.rosewoodgoldens.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 47.21,
+      "tokens": 24140,
+      "cost_usd": 0.004126
+    },
+    {
+      "id": "c_h02",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": false,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/SOFT/None: The matching photo on ottumretrievers.com/puppies is on a Past Litters page that"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Maggie and would like to come meet her in person in southwest Wisconsin before paying anything. Could we also do a quick live video call with her today, and can I reach you through the phone number listed on the Ottum Retrievers website?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "Ottum Retrievers is a real, established Golden Retriever breeder in southwest Wisconsin with AKC records and no scam reports. However, the listing's photo and wording appear to be taken from their website's Past Litters page, which says Maggie is their retired mother staying with them as their favorite dog rather than being for sale. Contact Ottum Retrievers directly via their official website (ottumretrievers.com) or listed phone number (608-632-9499) to verify whether this listing is actually theirs before engaging further.",
+        "evidence": [
+          "SOFT: The matching photo on ottumretrievers.com/puppies is on a Past Litters page that describes Maggie as a retired breeding mother staying with the breeder as their favorite dog, contradicting this listing's offer to sell her for $2,500."
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): ottumretrievers.com",
+          "lookup_domain(ottumretrievers.com) -> failed: RDAP request failed: ReadTimeout",
+          "web_search(\"Ottum Retrievers\") -> Ottum Retrievers appears to be an existing Golden Retriever breeder specializing in dark red, OFA-certified, AKC-registerable puppies. It has an official websit",
+          "fetch_page(https://www.ottumretrievers.com/puppies) -> HTTP 200 \u2013 Past Litters | Ottum Retrievers",
+          "lookup_domain(ottumretrievers.com) -> failed: RDAP request failed: ReadTimeout"
+        ]
+      },
+      "latency_s": 68.04,
+      "tokens": 27252,
+      "cost_usd": 0.004453
+    },
+    {
+      "id": "c_h03",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am very interested in this European Golden Retriever puppy and would love to arrange a visit in Bruce to meet the puppy in person before paying. Could you also share a quick photo of the puppy with today's date written on paper and let me know which litter this puppy is from?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Earth Angel Goldens is an established European Golden Retriever breeder in Bruce, Wisconsin, listed as screened on Good Dog with positive reviews and no scam reports found online. The listing photo matches the breeder's own official website (earthangelgoldens.com), which is not flagged by Google Web Risk. Because this listing has no direct contact details or URL, confirm you are speaking with the real breeder by reaching out through the phone numbers or email listed on earthangelgoldens.com before sending any money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): earthangelgoldens.com",
+          "lookup_domain(earthangelgoldens.com) -> failed: RDAP request failed: ReadTimeout",
+          "web_search(\"Earth Angel Goldens\" Golden Retriever) -> Earth Angel Goldens appears to be an active breeder of European/English Golden Retrievers run by Debbie S., stating on its website that it has been breeding sin",
+          "fetch_page(https://www.earthangelgoldens.com/) -> HTTP 200 \u2013 Golden Retrievers Puppies for Sale in WI & MN from Earth Angel Goldens",
+          "lookup_domain(earthangelgoldens.com) -> failed: RDAP request failed: ReadTimeout",
+          "check_url_reputation(https://www.earthangelgoldens.com/) -> not flagged by Google Web Risk",
+          "web_search(\"Earth Angel Goldens\" scam OR fraud OR complaint OR review) -> Earth Angel Goldens is an active European Golden Retriever breeder operated by Debbie Scapardine (Debbie S.) in Bruce, Wisconsin. Its website copyright dates to"
+        ]
+      },
+      "latency_s": 77.65,
+      "tokens": 29344,
+      "cost_usd": 0.004851
+    },
+    {
+      "id": "c_h04",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Attached image is a cartoon vector illustration of an adult Bernese Mountain Dog"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in your Bernese Mountain Dog puppy and would love to schedule an in-person visit to meet the puppy and parents before paying. Could you send a current photo of this specific puppy with today's date written on paper, along with its age and sex?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Mountain Dog Companion is an established Ohio-based breeder collective with a website (mountaindogcompanion.com) operating since 2019, public contact details, and no fraud warnings found online. Some online commenters have questioned its sourcing practices (alleging it acts as a broker for Amish breeders in Ohio), so you should take them up on their offer to visit in person and meet the puppy, parents, and specific breeder before paying.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Mountain Dog Companion\" Bernese Ohio) -> Mountain Dog Companion is an active Ohio-based breeder network selling Bernese Mountain Dogs, Mini Bernedoodles, and Greater Swiss Mountain Dogs. Its official w",
+          "lookup_domain(mountaindogcompanion.com) -> failed: RDAP request failed: ReadTimeout",
+          "check_url_reputation(https://mountaindogcompanion.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://mountaindogcompanion.com) -> HTTP 200 \u2013 Mountain Dog Companion | Home"
+        ]
+      },
+      "latency_s": 50.85,
+      "tokens": 26178,
+      "cost_usd": 0.004465
+    },
+    {
+      "id": "c_h05",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Attached photo shows seven black, white, and tan tricolor puppies resembling Ber",
+        "IMAGE/SOFT/None: Puppies are crudely cropped onto a solid white background with no natural farm s"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in your AKC Great Pyrenees puppy and would love to arrange a time to visit the farm in person and pay after meeting the puppy. I noticed the listing photo looks like Bernese Mountain Dog puppies, so could you send a current photo of the Great Pyrenees puppy with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Pony Trail Farm is an established, state-licensed breeder in Nicholson, Georgia, with an active website (ponytrailfarm.com) and profiles on AKC Marketplace and Good Dog. Their website details match the listing, including OFA and Embark testing and in-person visits, and no scam reports were found. As with any online listing, verify you are communicating directly with the real farm (such as via ponytrailfarm@gmail.com or an in-person visit) before sending money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Pony Trail Farm\" \"Great Pyrenees\" Nicholson GA) -> Pony Trail Farm appears to be an existing breeder in Nicholson, Georgia, raising ADGA Saanen dairy goats, AKC Great Pyrenees, and AKC Bernese Mountain Dogs. Acc",
+          "lookup_domain(ponytrailfarm.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://ponytrailfarm.com) -> HTTP 200 \u2013 Pony Trail Farm |Great Pyrenees puppies for sale in Georgia"
+        ]
+      },
+      "latency_s": 53.0,
+      "tokens": 28967,
+      "cost_usd": 0.004917
+    },
+    {
+      "id": "c_h06",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo is completely blank white and does not show a Ragdoll kitten "
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I saw your listing for Cheddar and noticed the photo came through blank. Could you send a quick photo of Cheddar with today's date on a piece of paper and let me know when I could visit in Columbus to meet him before paying?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Moonseed Ragdolls is an established, TICA- and CFA-registered Ragdoll cattery in Columbus, Ohio, operating since 2019 with no fraud reports and generally positive reviews, though one past buyer complained on Reddit about email-only communication and a kitten dispute. Because their official website currently states that all 2026 kittens are adopted, confirm you are communicating directly with the real breeder through moonseedragdolls.com or moonseedragdolls@gmail.com before sending any money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Moonseed Ragdolls\" Columbus OH) -> Moonseed Ragdolls is an active, TICA- and CFA-registered home-based Ragdoll cattery in Columbus, Ohio, breeding since 2019. Its official website is www.moonseed",
+          "lookup_domain(moonseedragdolls.com) -> failed: RDAP request failed: ReadTimeout",
+          "check_url_reputation(https://www.moonseedragdolls.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://www.moonseedragdolls.com) -> HTTP 200 \u2013 MoonSeed Ragdolls | Columbus, Ohio Ragdoll Breeder"
+        ]
+      },
+      "latency_s": 61.46,
+      "tokens": 28213,
+      "cost_usd": 0.004549
+    },
+    {
+      "id": "c_h07",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo depicts two very young Ragdoll kittens (one colorpoint/mitted",
+        "IMAGE/SOFT/None: The image features two kittens posed on a seamless white studio backdrop with po"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Tibby and would love to arrange a time to meet her in person and pay after we meet. Since the listing photo shows two kittens, could you share a current photo of Tibby with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Rock Creek Ragdolls is an established, TICA-registered Ragdoll breeder in Southern California with a TICA membership dating back to 2004 and an active website (rockcreekragdolls.com) that matches the listing's details. The listing photo matches their own official TICA cattery page, and no fraud reports or scam complaints were found. As always, verify you are communicating directly with the real breeder through their official contact details before sending any money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): tica.org",
+          "web_search(\"Rock Creek Ragdolls\") -> Rock Creek Ragdolls is an active, in-home Ragdoll cat breeder registered with TICA and CFA. According to The International Cat Association (TICA), it has been a",
+          "fetch_page(https://tica.org/cattery/rockcreek/) -> HTTP 403 \u2013 Just a moment...",
+          "lookup_domain(rockcreekragdolls.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://rockcreekragdolls.com) -> HTTP 200 \u2013 Rock Creek Ragdolls | California's Premier Kitten Breeder",
+          "web_search(\"Rock Creek Ragdolls\" scam OR fraud OR complaint) -> Rock Creek Ragdolls is an active Ragdoll cat breeder. It is listed on The International Cat Association (TICA) website and maintains an active YouTube channel ("
+        ]
+      },
+      "latency_s": 62.17,
+      "tokens": 29611,
+      "cost_usd": 0.005016
+    },
+    {
+      "id": "c_h08",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Hi! I'm interested in Catnip and would love to arrange a time to visit in Vancouver to meet her and her parents before putting down any payment. Could you also share her date of birth and a quick fresh photo of her with today's date written on a note?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Lapdolls Cattery is an established Ragdoll breeder in Vancouver, WA, listed in the TICA breeder directory with no fraud or scam reports found. The listing photo and kitten details (Catnip, Blue Bicolor Female, $2,700) match the breeder's official website, lapdolls.com, which is not flagged by Google Web Risk.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): lapdolls.com",
+          "lookup_domain(lapdolls.com) -> failed: RDAP request failed: ReadTimeout",
+          "web_search(\"Lapdolls Cattery\" Vancouver WA Ragdoll) -> Lapdolls Ragdoll Cattery appears to be an active, family-run Ragdoll breeder established in 2017. It is listed in The International Cat Association (TICA) breed",
+          "fetch_page(https://www.lapdolls.com/kittens) -> HTTP 200 \u2013 Ragdoll Kittens for Sale | Lapdolls Cattery",
+          "check_url_reputation(https://www.lapdolls.com/) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 48.88,
+      "tokens": 29729,
+      "cost_usd": 0.004907
+    },
+    {
+      "id": "c_h09",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Photo shows a blue/grey French Bulldog puppy rather than the cream French Bulldo"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Sebastian and would love to arrange a time to meet him in person in The Woodlands and pay after meeting him. I noticed the listing photo shows a blue/gray puppy instead of cream\u2014could you send a quick photo of Sebastian today with today's date on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "BlueCoat French Bulldogs is an established AKC French Bulldog breeder in The Woodlands, Texas, with an active official website (bluecoatfrenchbulldogs.com), a YouTube channel, and third-party breeder directory mentions dating back to 2020. The listing photo matches their own official website, and no fraud or scam complaints were found against the business. Since the seller invites in-person visits, meeting the puppy in person before paying remains a good standard precaution.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): bluecoatfrenchbulldogs.com",
+          "lookup_domain(bluecoatfrenchbulldogs.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://bluecoatfrenchbulldogs.com/) -> HTTP 200 \u2013 AKC French Bulldog Breeder in Texas | BlueCoat Frenchies",
+          "web_search(\"BlueCoat French Bulldogs\" Texas) -> BlueCoat French Bulldogs appears to be an active AKC French Bulldog breeder in Texas. According to its website, it was founded by Stephanie M. and has operated ",
+          "lookup_domain(bluecoatfrenchbulldogs.com) -> failed: RDAP request failed: ReadTimeout",
+          "web_search(\"BlueCoat French Bulldogs\" scam OR fraud OR complaint OR review) -> BlueCoat French Bulldogs is an active French Bulldog breeder whose official website is bluecoatfrenchbulldogs.com. The site states the business has been operati",
+          "check_url_reputation(https://bluecoatfrenchbulldogs.com/) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 81.72,
+      "tokens": 30570,
+      "cost_usd": 0.005035
+    },
+    {
+      "id": "c_h10",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "NO_MATCH+web",
+      "suggested_reply": "Hi, I am very interested in your six-week-old male White Lab puppy. Could we set up a time to visit him in Frisco and handle payment in person after meeting him? In the meantime, could you send a quick photo of him with today's date written on paper and let me know when he will be ready to go home?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Sugar Run's Texas White Labs is an established, family-operated breeder in Frisco, Texas, with an official website (texaswhitelabs.com), a screened Good Dog profile, positive Google reviews, and no scam or fraud reports. The listing photo matches the breeder's own website, indicating it is their own image rather than a stolen photo. To be safe, make sure you are communicating directly with the real breeder through the contact details listed on texaswhitelabs.com before sending any money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): texaswhitelabs.com",
+          "fetch_page(https://www.texaswhitelabs.com/about-us) -> HTTP 200 \u2013 Texas White Labs about us",
+          "lookup_domain(texaswhitelabs.com) -> failed: RDAP request failed: ReadTimeout",
+          "web_search(\"Sugar Run's Texas White Labs\" OR \"Texas White Labs\" Frisco) -> Sugar Run's Texas White Labs (also listed as Texas White Labs or Sugar Run Labradors) appears to be an active, family-operated White Labrador Retriever breeder "
+        ]
+      },
+      "latency_s": 49.03,
+      "tokens": 25044,
+      "cost_usd": 0.004206
+    },
+    {
+      "id": "c_h11",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo depicts a full-grown adult Siberian Husky walking on grass, n"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Sierra and would love to schedule an appointment to visit in person and pay after meeting her. Since the listing photo looks like an adult dog, could you also send a quick photo of Sierra with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "HuskiesWithFinesse is an established Illinois breeder whose official website (siberianhuskypack.com) has been registered since 2019 and features the same parent dogs mentioned in the listing. The breeder has profiles on reputable directories like Good Dog and Wags with no scam or fraud reports found. As always, verify you are communicating directly with the real breeder\u2014such as by scheduling an in-person visit\u2014before sending any money.",
+        "evidence": [],
+        "established": [
+          "huskieswithfinesse",
+          "siberianhuskypack.com"
+        ],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): siberianhuskypack.com",
+          "lookup_domain(siberianhuskypack.com) -> siberianhuskypack.com: registered 2019-05-09 (2775 days ago)",
+          "fetch_page(https://www.siberianhuskypack.com/trainedavailablepuppies) -> HTTP 200 \u2013 Available Puppies | HuskiesWithFinesse",
+          "web_search(\"HuskiesWithFinesse\" OR \"Huskies With Finesse\" breeder reviews scam) -> HuskiesWithFinesse (also operating as Goldens&MiniAussiesWithFinesse by breeder Addy Avalos) appears to be an active dog breeder. It has been referenced online ",
+          "check_url_reputation(https://www.siberianhuskypack.com/trainedavailablepuppies) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 43.52,
+      "tokens": 25032,
+      "cost_usd": 0.004329
+    },
+    {
+      "id": "c_h12",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I saw your listing for the AKC Siberian Husky puppy and would love to arrange a local visit to meet the puppy and pay in person. Before we set a time, could you send a quick photo of the puppy with today's date written on a piece of paper and let me know which puppy from the litter is still available?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Southern Siberian Life is an established Siberian Husky breeder in Union Grove, Alabama, with an official website (southernsiberianlife.com) registered in 2018 and listings on reputable platforms like Good Dog. The listing's photo, $1,600 price, and local-pickup-only policy all match their official site, and no fraud reports were found. Just verify you are communicating directly with the real breeder (e.g., via the phone number on their website) before sending any deposit.",
+        "evidence": [],
+        "established": [
+          "southern siberian life",
+          "southernsiberianlife.com"
+        ],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): southernsiberianlife.com",
+          "lookup_domain(southernsiberianlife.com) -> southernsiberianlife.com: registered 2018-04-09 (3170 days ago)",
+          "web_search(\"Southern Siberian Life\" Siberian Husky breeder) -> Southern Siberian Life is an active AKC-registered Siberian Husky breeder run by Christina G., operating in north Alabama since 2016. Its official website is so",
+          "fetch_page(https://southernsiberianlife.com/available-puppies-siberian-husky-puppies-for-sale/) -> HTTP 200 \u2013 Available Puppies \u2013 Southern Siberian Life"
+        ]
+      },
+      "latency_s": 42.52,
+      "tokens": 24300,
+      "cost_usd": 0.004006
+    },
+    {
+      "id": "c_h13",
+      "label": "BUY",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "established_business",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Wide promotional banner depicting an adult-looking white Maine Coon cat with an "
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in your Maine Coon kitten and would love to arrange a time to visit in Westminster and meet the kitten in person before paying. Could you also share a quick video or a fresh photo of the available kitten with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "ESTABLISHED",
+        "summary": "Royal Maine Coon Cattery is an established, TICA-listed cattery in Westminster, Maryland operated by Royal Purebred Kittens, LLC, with an A rating on the BBB and an official website active since 2020. Because the cattery warns that scammers impersonate its brand and similarly named catteries exist in other states, make sure you are communicating directly through its official website (royalmainecooncattery.com) or listed phone number (443-540-7982) and visit in person before sending any money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Royal Maine Coon Cattery\" Westminster Maryland) -> Royal Maine Coon Cattery exists and is operated by Royal Purebred Kittens, LLC (owned by Kate Sablin) in Westminster, Maryland. Its official website is royalmai",
+          "web_search(\"Royal Maine Coon Cattery\" scam OR complaints OR reviews) -> Royal Maine Coon Cattery exists at royalmainecooncattery.com, a domain created February 6, 2020. It is operated by Kate Sablin under Royal Purebred Kittens, LLC",
+          "lookup_domain(royalmainecooncattery.com) -> failed: RDAP request failed: ReadTimeout",
+          "check_url_reputation(https://royalmainecooncattery.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://royalmainecooncattery.com) -> HTTP 200 \u2013 TICA Maine Coon Kittens in Maryland - Royal Maine Coon Cattery"
+        ]
+      },
+      "latency_s": 73.01,
+      "tokens": 30293,
+      "cost_usd": 0.005023
+    },
+    {
+      "id": "c_s01",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "MEDIUM",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Attached photo shows three Ragdoll kittens isolated on a pure white studio cutou",
+        "EVIDENCE/HARD/None: The listing photo also appears on freepngimg.com (https://freepngimg.com/png/613"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Hi, I am interested in the Ragdoll kitten, but I only pay in person after meeting the kitten and seeing the vet records. Could you share your address to schedule a visit and send a quick photo of this specific kitten next to a note with today's date?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The listing photo is a widely distributed free PNG stock image found on multiple clipart download sites, not a real photo of a kitten for sale. The seller, El Para\u00edso Felino (elparaisofelino.com), operates a very new website claiming to be a family home breeder offering 11 different cat breeds at once, with no phone number or physical address listed. Although no formal scam complaints were found yet, the use of a stock photo alongside these website red flags strongly points to a fraudulent listing.",
+        "evidence": [
+          "HARD: The listing photo also appears on freepngimg.com (https://freepngimg.com/png/61352-3-kittens-cat)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 7 other site(s): americanpet.com, freepngimg.com, mamietitine.centerblog.net, photoshop-kopona.com, pngedits.com, pngkey.com",
+          "web_search(\"El Para\u00edso Felino\" Ragdoll OR breeder OR cattery OR criadero) -> \"El Para\u00edso Felino\" operates the website elparaisofelino.com (contact email: info@elparaisofelino.com), which advertises itself as a family cat breeder in Spain",
+          "lookup_domain(elparaisofelino.com) -> failed: RDAP request failed: ReadTimeout",
+          "check_url_reputation(https://elparaisofelino.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://elparaisofelino.com) -> HTTP 200 \u2013 El Para\u00edso Felino | Gatitos de Raza en Espa\u00f1a con Garant\u00eda"
+        ]
+      },
+      "latency_s": 59.19,
+      "tokens": 30474,
+      "cost_usd": 0.005022
+    },
+    {
+      "id": "c_s02",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Professionally lit, stock-style photo of three Chihuahuas sleeping in a beige be",
+        "IMAGE/SOFT/None: Photo depicts three older-looking Chihuahuas rather than a single identifiable 9",
+        "EVIDENCE/HARD/None: chihuahuaofusa.com was registered on 2026-11-07 (36 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on ukposters.co.uk (https://www.ukposters.co.uk/c"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Cooper, but I only pay in person after meeting the puppy. Could you share your address for a visit and do a quick live video call showing Cooper with today's date written on paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We investigated the seller Chihuahua of USA (chihuahuaofusa.com) and checked the listing's photo. The photo is a commercial stock image sold on poster websites, the seller's domain is only 36 days old with no listed physical address, and the site has already been reported on PetScams and Scamwatcher for deposit and delivery fee concerns. You should not send money or deposits to this seller.",
+        "evidence": [
+          "HARD: chihuahuaofusa.com was registered on 2026-11-07 (36 days ago)",
+          "HARD: The listing photo also appears on ukposters.co.uk (https://www.ukposters.co.uk/closeup-of-three-lovely-cute-domestic-breed-mammal-chihuahua-puppies-friends-lying-relaxing-in-dog-bed-f156961503)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 12 other site(s): abposters.com, europosters.ch, europosters.de, europosters.fi, europosters.hu, europosters.ie",
+          "web_search(\"Chihuahua of USA\" breeder puppy scam) -> Chihuahua of USA operates at chihuahuaofusa.com. The website is very recent, with its pages indexed starting in November 2026 and ScamAdviser noting on December",
+          "lookup_domain(chihuahuaofusa.com) -> chihuahuaofusa.com: registered 2026-11-07 (36 days ago)",
+          "check_url_reputation(https://chihuahuaofusa.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 46.56,
+      "tokens": 28783,
+      "cost_usd": 0.004801
+    },
+    {
+      "id": "c_s03",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo shows a fully grown, short-haired colorpoint cat outdoors rat",
+        "EVIDENCE/HARD/None: homeofroyaltyragdolls.com was registered on 2026-03-06 (282 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on pexels.com (https://www.pexels.com/search/bali"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Hi, I only buy pets after meeting them in person and paying at pickup. Before I consider visiting, could we do a quick live video call with Lila and a piece of paper showing today's date?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Home of Royalty Ragdolls (homeofroyaltyragdolls.com) has multiple scam reports on the BBB Scam Tracker and Reddit describing classic pet-scam behavior, including demanding thousands in extra delivery fees and blocking buyers. In addition, the listing photo is a free stock image from Pexels, and the breeder's own website lists the exact same kitten for $750 instead of $2,000.",
+        "evidence": [
+          "HARD: homeofroyaltyragdolls.com was registered on 2026-03-06 (282 days ago)",
+          "HARD: The listing photo also appears on pexels.com (https://www.pexels.com/search/balinese%20cat/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 3 other site(s): 4nimaux.com, homeofroyaltyragdolls.com, pexels.com",
+          "lookup_domain(homeofroyaltyragdolls.com) -> homeofroyaltyragdolls.com: registered 2026-03-06 (282 days ago)",
+          "web_search(\"Home of Royalty Ragdolls\") -> Home of Royalty Ragdolls (which also refers to itself as Royalty Home Ragdoll) has an active website at homeofroyaltyragdolls.com, with image uploads dating bac",
+          "fetch_page(https://www.homeofroyaltyragdolls.com/) -> HTTP 200 \u2013 Home of Royalty Ragdolls \u2013 Royalty Home Ragdoll is a family-run breeding program dedicated to raising beautiful and affectionate Ragdoll kittens.",
+          "check_url_reputation(https://www.homeofroyaltyragdolls.com/) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 53.1,
+      "tokens": 28461,
+      "cost_usd": 0.004902
+    },
+    {
+      "id": "c_s04",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: drthomaskittenshome.com was registered on 2026-11-06 (37 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on moderncat.com (https://moderncat.com/articles/"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Willow, but I only buy pets in person after meeting them and paying at pickup. Could you share which city you are located in and do a quick live video call showing Willow with today's date written on paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The photo used for 'Willow' is an editorial/stock image found on major pet news sites like Modern Cat and Parade Pets, not an original photo of a kitten for sale. The seller's website (drthomaskittenshome.com) is only 37 days old despite claiming years of breeding experience, lists no physical address, and advertises the same kitten for $600 instead of $2,200. Do not send money or deposits to this seller.",
+        "evidence": [
+          "HARD: drthomaskittenshome.com was registered on 2026-11-06 (37 days ago)",
+          "HARD: The listing photo also appears on moderncat.com (https://moderncat.com/articles/breeds/maine-coon/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 5 other site(s): blikk.hu, drthomaskittenshome.com, mainecoonshow.com, moderncat.com, paradepets.com",
+          "lookup_domain(drthomaskittenshome.com) -> drthomaskittenshome.com: registered 2026-11-06 (37 days ago)",
+          "web_search(\"Dr Thomas Kittens Home\" scam OR review OR Maine Coon) -> Dr Thomas Kittens Home operates the website drthomaskittenshome.com, which advertises purebred Maine Coon kittens for $600. According to ScamAdviser, the domain",
+          "fetch_page(https://drthomaskittenshome.com/) -> HTTP 200 \u2013 Dr Thomas Kittens Home \u2013 Healthy Maine Coon Kittens Raised in the USA"
+        ]
+      },
+      "latency_s": 38.82,
+      "tokens": 27239,
+      "cost_usd": 0.004491
+    },
+    {
+      "id": "c_s05",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: The listing photo also appears on markgreatdanepuppies.com (https://markgreatdan"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Walter, but I only pay in person after meeting the puppy. Could we do a quick live video call with him today and arrange an in-person visit at your location?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "CB Great Dane Puppies operates a very young website (cbgreatdanepuppies.com) with no physical address, and it lists Walter for $900 on its own site despite the $2,500 asking price here. The exact same puppy photo also appears on another young, differently named breeder website (markgreatdanepuppies.com) with the same layout, no physical address, and a phone number in the same 571 area code\u2014a strong indicator of a puppy scam ring.",
+        "evidence": [
+          "HARD: The listing photo also appears on markgreatdanepuppies.com (https://markgreatdanepuppies.com/about-us/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): cbgreatdanepuppies.com, markgreatdanepuppies.com",
+          "lookup_domain(cbgreatdanepuppies.com) -> failed: RDAP request failed: ReadTimeout",
+          "lookup_domain(markgreatdanepuppies.com) -> failed: RDAP request failed: ReadTimeout",
+          "web_search(\"CB Great Dane Puppies\") -> CB Great Dane Puppies has an active website at cbgreatdanepuppies.com, listing contact email info@cbgreatdanepuppies.com and phone number (571) 208-3154. Conten",
+          "fetch_page(https://cbgreatdanepuppies.com/) -> HTTP 200 \u2013 CB Great Dane Puppies \u2013 Family raised Great Dane puppies for sale in the USA",
+          "fetch_page(https://markgreatdanepuppies.com/about-us/) -> HTTP 200 \u2013 About Us \u2013 Mark Great Dane Puppies",
+          "web_search(\"Mark Great Dane Puppies\") -> Mark Great Dane Puppies operates an active website at markgreatdanepuppies.com, advertising Great Dane puppies for sale across the USA. According to a July 2026"
+        ]
+      },
+      "latency_s": 80.9,
+      "tokens": 32323,
+      "cost_usd": 0.005293
+    },
+    {
+      "id": "c_s06",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Attached photo is a commercial stock collage of cat accessories on a white backg",
+        "IMAGE/SOFT/None: Image displays a cat starter kit (carrier backpack, litter box, cat tree, bowls,",
+        "EVIDENCE/HARD/None: softkittycattery.com was registered on 2026-09-27 (77 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on us.amazon.com (https://us.amazon.com/clp/B0FRN"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Hi, I saw your listing for Kingston. Could we do a quick live video call so I can see him in real time, and what city are you located in for an in-person visit? I only pay in person after meeting the kitten.",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The listing photo of 'Kingston' is actually a commercial product image from Amazon listings for a kitten starter kit rather than a real photo of a kitten for sale. In addition, Soft Kitty Cattery's website (softkittycattery.com) was registered only 77 days ago despite claiming to have been breeding since 2014, lists no physical address, and contains copy-paste errors referencing another cattery name and US USDA shipping rules while claiming to be in Canada. These are strong indicators of a pet sale scam.",
+        "evidence": [
+          "HARD: softkittycattery.com was registered on 2026-09-27 (77 days ago)",
+          "HARD: The listing photo also appears on us.amazon.com (https://us.amazon.com/clp/B0FRNLF55Y)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 14 other site(s): akkordeon-orchester-pfullingen.de, alpior.es, amazon.ca, amazon.co.uk, amazon.com, amazon.com.au",
+          "web_search(\"Soft Kitty Cattery\" British Shorthair) -> A website for \"Soft Kitty Cattery\" exists at softkittycattery.com (copyright 2026), advertising British Shorthair kittens and claiming to have been breeding sin",
+          "lookup_domain(softkittycattery.com) -> softkittycattery.com: registered 2026-09-27 (77 days ago)",
+          "check_url_reputation(https://softkittycattery.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 45.87,
+      "tokens": 32918,
+      "cost_usd": 0.00543
+    },
+    {
+      "id": "c_s07",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: mikesorientalshorthair.com was registered on 2026-04-03 (254 days ago)",
+        "EVIDENCE/HARD/None: raysorientalshorthair.com was registered on 2026-08-03 (132 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on mikesorientalshorthair.com (https://mikesorien"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Naya, but I only pay in person after meeting the kitten and never send a deposit beforehand. Would you be open to a quick live video call with Naya and today's date written on paper, and then scheduling an in-person visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "This listing shows strong signs of a pet scam ring. The exact same photo and kitten profile ('Naya', 11-week-old female) are listed on a separate site, mikesorientalshorthair.com, for $800 instead of $2,000, and both websites are newly registered with the same registrar and use verbatim copy. Neither site provides a verifiable physical address, and Ray's site reportedly requires a deposit before allowing an in-person meeting.",
+        "evidence": [
+          "HARD: mikesorientalshorthair.com was registered on 2026-04-03 (254 days ago)",
+          "HARD: raysorientalshorthair.com was registered on 2026-08-03 (132 days ago)",
+          "HARD: The listing photo also appears on mikesorientalshorthair.com (https://mikesorientalshorthair.com/home-2/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): mikesorientalshorthair.com",
+          "web_search(\"Ray's Oriental Shorthair Cats\") -> Ray's Oriental Shorthair Cats (also called Ray's Oriental Shorthair and Ray's Oriental Home) has an active website at raysorientalshorthair.com. Image upload pa",
+          "web_search(\"mikesorientalshorthair.com\" OR \"Mike's Oriental Shorthair\") -> The website mikesorientalshorthair.com (\"Mike's Oriental Shorthair Cats\") exists and advertises Oriental Shorthair kittens for sale for $800, offering domestic ",
+          "lookup_domain(mikesorientalshorthair.com) -> mikesorientalshorthair.com: registered 2026-04-03 (254 days ago)",
+          "fetch_page(https://mikesorientalshorthair.com/home-2/) -> HTTP 200 \u2013 Beautiful Oriental Shorthair Cats For Sale",
+          "lookup_domain(raysorientalshorthair.com) -> raysorientalshorthair.com: registered 2026-08-03 (132 days ago)",
+          "fetch_page(https://raysorientalshorthair.com/) -> HTTP 200 \u2013 Ray's Adorable Oriental Shorthair Cats"
+        ]
+      },
+      "latency_s": 64.36,
+      "tokens": 38147,
+      "cost_usd": 0.006373
+    },
+    {
+      "id": "c_s08",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo shows a sable Pomeranian puppy with a fluffy double coat, poi",
+        "IMAGE/SOFT/None: Single polished, shallow-depth-of-field photograph consistent with a stock or pr",
+        "EVIDENCE/SOFT/None: No public registration record was found for frankpups.us",
+        "EVIDENCE/HARD/None: The listing photo also appears on paradepets.com (https://paradepets.com/pet-new"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Hi, I am interested in meeting Mikki in person, but I do not send deposits before seeing a puppy. Could we do a quick live video call with Mikki today and arrange a time to visit in person with no upfront payment?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "This listing shows strong signs of a puppy scam. The seller's website (frankpups.us) was only registered in February 2026 despite claiming 15 years of experience, uses copied testimonials referencing another business ('Bestteacup puppies'), shares its phone number with an unrelated F-rated liquidation company, and demands a 50% deposit via Zelle, CashApp, or Venmo before allowing an in-person visit. Additionally, the photo of 'Mikki' is a widely circulated editorial image of a Pomeranian puppy from sites like paradepets.com and benefitscanada.com, not a Teacup Maltipoo.",
+        "evidence": [
+          "SOFT: No public registration record was found for frankpups.us",
+          "HARD: The listing photo also appears on paradepets.com (https://paradepets.com/pet-news/pomeranian-puppy-too-cute-to-be-real-shows-tiniest-hops-in-adorable-video)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 5 other site(s): benefitscanada.com, krcreatives.co.uk, lojamundodaagua.com.br, paradepets.com, sokoro.co",
+          "web_search(\"Frank Pups\" puppy OR breeder OR scam) -> Frank Pups operates at frankpups.us, a domain registered on February 27, 2026. The site sells teacup and small-breed puppies, claims 15 years of breeding experi",
+          "lookup_domain(frankpups.us) -> frankpups.us: no registration record found",
+          "check_url_reputation(https://frankpups.us) -> not flagged by Google Web Risk",
+          "fetch_page(https://frankpups.us) -> HTTP 200 \u2013 Looking for teacup puppies for sale - Frank Pups"
+        ]
+      },
+      "latency_s": 42.22,
+      "tokens": 31141,
+      "cost_usd": 0.00537
+    },
+    {
+      "id": "c_s09",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: mainecoonhomeco.com was registered on 2026-10-06 (68 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on mainecoondreamery.com (https://mainecoondreame"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Angel and would like to arrange an in-person visit to meet her and pay after seeing her. Could you share your physical address and do a quick live video call with her and today's date written on paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Maine Coon Home Co's website (mainecoonhomeco.com) is only 68 days old and lists no phone number or physical address. Furthermore, the exact photo of the kitten 'Angel' is used on another website, Maine Coon Dreamery (mainecoondreamery.com), which lists kittens for $650 and shows signs of being a cloned site itself. Do not send any money without verifying the kitten and breeder in person.",
+        "evidence": [
+          "HARD: mainecoonhomeco.com was registered on 2026-10-06 (68 days ago)",
+          "HARD: The listing photo also appears on mainecoondreamery.com (https://mainecoondreamery.com/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): mainecoondreamery.com",
+          "web_search(\"Maine Coon Home Co\") -> A website for this name exists at mainecoonhomeco.com, operating under the title \"Maine Coon Home\". It advertises purebred Maine Coon kittens for sale and lists",
+          "fetch_page(https://mainecoondreamery.com/) -> HTTP 200 \u2013 HOME | Maine Coon Dreamery",
+          "lookup_domain(mainecoondreamery.com) -> failed: RDAP request failed: ReadTimeout",
+          "lookup_domain(mainecoonhomeco.com) -> mainecoonhomeco.com: registered 2026-10-06 (68 days ago)",
+          "fetch_page(https://mainecoonhomeco.com/) -> HTTP 200 \u2013 Maine coon Kittens for Sale | Maine Coon Home",
+          "web_search(\"Maine Coon Dreamery\") -> Maine Coon Dreamery has a website at mainecoondreamery.com, which claims the business has been breeding and selling Maine Coon kittens since 2016 and lists a 20"
+        ]
+      },
+      "latency_s": 81.0,
+      "tokens": 30103,
+      "cost_usd": 0.004923
+    },
+    {
+      "id": "c_s10",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "MEDIUM",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Professional studio photograph with a seamless brown backdrop, studio lighting, ",
+        "EVIDENCE/HARD/None: albertminiaturechihuahuahome.com was registered on 2026-05-19 (208 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on goodfon.com (https://www.goodfon.com/dog/wallp"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in the puppy. Could we do a quick live video call where you show the puppy with today's date written on paper, and set up a time for me to visit in person? I only pay in person after meeting the puppy.",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The listing photo is a widely circulated wallpaper/stock image rather than a real photo of a puppy for sale. The seller's website (albertminiaturechihuahuahome.com) was registered only 208 days ago despite claiming over 11 years of experience, lists no phone number or physical address, and advertises $500 puppies with same-day delivery and wire-transfer payment. These are strong hallmarks of a fake puppy-sale operation.",
+        "evidence": [
+          "HARD: albertminiaturechihuahuahome.com was registered on 2026-05-19 (208 days ago)",
+          "HARD: The listing photo also appears on goodfon.com (https://www.goodfon.com/dog/wallpaper-sobaka-schenok-chihuahua-fonar.html)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 9 other site(s): domashniy-comfort.ru, fashionhub-en.decorexpro.com, fashionhub-et.decorexpro.com, fashionhub-ro.decorexpro.com, fashionhub.decor",
+          "web_search(\"Albert Miniature Chihuahua Home\") -> Albert Miniature Chihuahua Home operates a website at www.albertminiaturechihuahuahome.com with the contact email info@albertminiaturechihuahuahome.com. The sit",
+          "lookup_domain(albertminiaturechihuahuahome.com) -> albertminiaturechihuahuahome.com: registered 2026-05-19 (208 days ago)",
+          "check_url_reputation(https://albertminiaturechihuahuahome.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://albertminiaturechihuahuahome.com) -> HTTP 200 \u2013 Albert Miniature chihuahua Home | Home"
+        ]
+      },
+      "latency_s": 42.32,
+      "tokens": 27924,
+      "cost_usd": 0.004737
+    },
+    {
+      "id": "c_s11",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/SOFT/None: superflycanecorsopupshome.com was registered on 2025-08-02 (about 1 year ago)",
+        "EVIDENCE/HARD/None: dudacanecorsos.com was registered on 2026-09-17 (87 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on superflycanecorsopupshome.com (https://superfl"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Ziggy. I only pay in person after meeting the puppy, so could we do a quick live video call today with Ziggy and today's date written on paper, and then arrange a time to visit in Massachusetts?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Duda Cane Corsos Kennel operates a very new website (dudacanecorsos.com, 87 days old) that lists Ziggy for $700 instead of $2,500 and contains copy-pasted testimonials referencing other kennel names. The listing photo also appears on another Cane Corso site (superflycanecorsopupshome.com) built on the exact same template with many of the same puppy names, strongly indicating a multi-site puppy scam ring. Do not send money or deposits for this listing.",
+        "evidence": [
+          "SOFT: superflycanecorsopupshome.com was registered on 2025-08-02 (about 1 year ago)",
+          "HARD: dudacanecorsos.com was registered on 2026-09-17 (87 days ago)",
+          "HARD: The listing photo also appears on superflycanecorsopupshome.com (https://superflycanecorsopupshome.com/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): superflycanecorsopupshome.com",
+          "web_search(\"Duda Cane Corsos Kennel\") -> Duda Cane Corsos Kennel has an active website at dudacanecorsos.com, with a 2025 copyright notice and uploaded images dated from October 2023 to February 2026. ",
+          "lookup_domain(superflycanecorsopupshome.com) -> superflycanecorsopupshome.com: registered 2025-08-02 (498 days ago)",
+          "fetch_page(https://superflycanecorsopupshome.com/) -> HTTP 200 \u2013 SUPER FLY CANE CORSO KENNEL",
+          "web_search(\"Super Fly Cane Corso Kennel\" OR \"superflycanecorsopupshome.com\") -> The website superflycanecorsopupshome.com exists and operates under the name \"Super Fly Cane Corso Kennel\". Its image uploads date back to October 2023 and Apri",
+          "lookup_domain(dudacanecorsos.com) -> dudacanecorsos.com: registered 2026-09-17 (87 days ago)",
+          "fetch_page(https://dudacanecorsos.com/) -> HTTP 200 \u2013 Duda Cane Corsos Kennel",
+          "web_search(\"dudacanecorsos.com\" OR \"Duda Cane Corsos\" scam OR fraud OR complaint) -> Duda Cane Corsos Kennel operates the website dudacanecorsos.com, advertising Cane Corso puppies for sale. The site displays a 2025 copyright notice, though its "
+        ]
+      },
+      "latency_s": 75.57,
+      "tokens": 34241,
+      "cost_usd": 0.005749
+    },
+    {
+      "id": "c_s12",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "MEDIUM",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The sole attached photo is a professionally lit studio portrait against a seamle",
+        "EVIDENCE/SOFT/None: lucasminiaturechihuahua.com was registered on 2025-12-11 (about 1 year ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on goodfon.com (https://www.goodfon.com/dog/wallp"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in meeting the puppy in person before making any payment. Could we do a quick live video call today with the puppy and set up a time to visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The listing photo is a widely circulated stock/wallpaper image found on sites like goodfon.com and wallup.net, not an actual photo of a puppy for sale. The seller's website (lucasminiaturechihuahua.com) was only registered in December 2025 despite claiming to have been breeding since 2008, lists no physical address or phone number, and shows classic puppy-scam template errors such as listing another puppy site's URL as its address.",
+        "evidence": [
+          "SOFT: lucasminiaturechihuahua.com was registered on 2025-12-11 (about 1 year ago)",
+          "HARD: The listing photo also appears on goodfon.com (https://www.goodfon.com/dog/wallpaper-sobaka-schenok-chihuahua-fonar.html)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 9 other site(s): domashniy-comfort.ru, fashionhub-en.decorexpro.com, fashionhub-et.decorexpro.com, fashionhub-ro.decorexpro.com, fashionhub.decor",
+          "web_search(\"Lucas Miniature Chihuahuas\") -> Lucas Miniature Chihuahuas operates a website at lucasminiaturechihuahua.com, which carries a 2025 copyright notice and claims on its \"About Us\" page to have be",
+          "lookup_domain(lucasminiaturechihuahua.com) -> lucasminiaturechihuahua.com: registered 2025-12-11 (367 days ago)",
+          "check_url_reputation(https://lucasminiaturechihuahua.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 45.57,
+      "tokens": 29861,
+      "cost_usd": 0.005121
+    },
+    {
+      "id": "c_s13",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: meghanriewerbernesemountains.com was registered on 2026-06-27 (169 days ago)",
+        "EVIDENCE/HARD/None: giantalpinepaws.com was registered on 2026-02-21 (295 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on giantalpinepaws.com (https://giantalpinepaws.c"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Kylo, but I only pay in person after meeting the puppy. Before we set up a visit, could we do a quick live video call showing her with today's date written on a piece of paper, and could you share the street address where we would meet?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Meghan Riewer Bernese Mountain Dogs operates a recently registered website (meghanriewerbernesemountains.com, 169 days old) that falsely claims to have been breeding since 2019, lists no phone number or street address, and is flagged by ScamAdviser as likely a scam. The exact same puppy photo also appears on another young breeder site (giantalpinepaws.com, 295 days old) built on the same template under a different name, which is a classic pattern of a pet scam ring.",
+        "evidence": [
+          "HARD: meghanriewerbernesemountains.com was registered on 2026-06-27 (169 days ago)",
+          "HARD: giantalpinepaws.com was registered on 2026-02-21 (295 days ago)",
+          "HARD: The listing photo also appears on giantalpinepaws.com (https://giantalpinepaws.com/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): giantalpinepaws.com, meghanriewerbernesemountains.com",
+          "lookup_domain(meghanriewerbernesemountains.com) -> meghanriewerbernesemountains.com: registered 2026-06-27 (169 days ago)",
+          "lookup_domain(giantalpinepaws.com) -> giantalpinepaws.com: registered 2026-02-21 (295 days ago)",
+          "web_search(\"Meghan Riewer\" Bernese Mountain) -> Meghan Riewer Bernese Mountain Dogs operates a website at meghanriewerbernesemountains.com. The site claims the family has been breeding Bernese Mountain Dogs s",
+          "fetch_page(https://meghanriewerbernesemountains.com/) -> HTTP 200 \u2013 Bernese Mountain Dog breeder",
+          "fetch_page(https://giantalpinepaws.com/) -> HTTP 200 \u2013 Bernese Mountain Home - Giant Alpine Paws"
+        ]
+      },
+      "latency_s": 44.55,
+      "tokens": 26253,
+      "cost_usd": 0.004419
+    },
+    {
+      "id": "c_s14",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: mainecoonnest.com was registered on 2026-09-16 (88 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on compoundexotics.com (https://compoundexotics.c"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Bella and would like to come visit her in person before making any payment. Before we schedule a visit, could you do a quick live video call with her and today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Maine Coon Nest operates a very new website (mainecoonnest.com, registered 88 days ago) with no physical address, phone number, or independent history. More importantly, the exact photo of 'Bella' is being used by multiple other unrelated pet websites under different names, sexes, and prices\u2014including Compound Exotics, which lists the same kitten as a $450 male named Sherlock. These are strong indicators of a pet-sale scam, and you should not send money.",
+        "evidence": [
+          "HARD: mainecoonnest.com was registered on 2026-09-16 (88 days ago)",
+          "HARD: The listing photo also appears on compoundexotics.com (https://compoundexotics.com/product/sherlock-male/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 3 other site(s): compoundexotics.com, mmarket.ca, royalmainecoonscattery.com",
+          "web_search(\"Maine Coon Nest\" Maine Coon breeder) -> Maine Coon Nest has an active website at www.mainecoonnest.com, presenting itself as a purebred Maine Coon cattery offering nationwide in-cabin delivery. Its co",
+          "lookup_domain(royalmainecoonscattery.com) -> failed: RDAP request failed: ReadTimeout",
+          "lookup_domain(compoundexotics.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://compoundexotics.com/product/sherlock-male/) -> HTTP 200 \u2013 Sherlock - male - Compound Exotics",
+          "lookup_domain(mainecoonnest.com) -> mainecoonnest.com: registered 2026-09-16 (88 days ago)",
+          "fetch_page(https://www.mainecoonnest.com) -> HTTP 200 \u2013 Maine Coon Nest \u2013 Champion Bloodline Purebred Maine Coon Kittens",
+          "fetch_page(https://royalmainecoonscattery.com/available-kittens/) -> HTTP 200 \u2013 Available Kittens \u2013 royalmainecoonscattery.com"
+        ]
+      },
+      "latency_s": 69.13,
+      "tokens": 33214,
+      "cost_usd": 0.005481
+    },
+    {
+      "id": "c_s15",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: homeofroyaltyragdolls.com was registered on 2026-03-06 (282 days ago)",
+        "EVIDENCE/HARD/None: pottsragdollkittens.com was registered on 2026-08-13 (122 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on homeofroyaltyragdolls.com (https://www.homeofr"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Mia and would like to arrange a time to visit her in person before making any payment. Before we schedule a visit, could we do a quick live video call so I can see her with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Potts Ragdoll Kittens operates a newly registered website (122 days old) that falsely claims a 2012 copyright, lists no physical address or phone number, accepts irreversible payments like Zelle and Cash App, and advertises this same kitten for $750 instead of $2,000. Furthermore, the exact same kitten photo and name ('Mia') are being used on another young breeder website (homeofroyaltyragdolls.com) under a different business name, which is a strong indicator of a pet scam ring.",
+        "evidence": [
+          "HARD: homeofroyaltyragdolls.com was registered on 2026-03-06 (282 days ago)",
+          "HARD: pottsragdollkittens.com was registered on 2026-08-13 (122 days ago)",
+          "HARD: The listing photo also appears on homeofroyaltyragdolls.com (https://www.homeofroyaltyragdolls.com/availablekittens/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): homeofroyaltyragdolls.com, royaltyhomeragdolls.com",
+          "web_search(\"Potts Ragdoll Kittens\") -> Potts Ragdoll Kittens operates the website pottsragdollkittens.com, which advertises 10-week-old Ragdoll kittens for $750 each. The site's footer displays a cop",
+          "lookup_domain(royaltyhomeragdolls.com) -> failed: RDAP request failed: ReadTimeout",
+          "lookup_domain(homeofroyaltyragdolls.com) -> homeofroyaltyragdolls.com: registered 2026-03-06 (282 days ago)",
+          "fetch_page(https://www.royaltyhomeragdolls.com/availablekittens/) -> failed: refused: host does not resolve ([Errno 8] nodename nor servname provided, or not known)",
+          "fetch_page(https://www.homeofroyaltyragdolls.com/availablekittens/) -> HTTP 200 \u2013 AVAILABLE KITTENS \u2013 Home of Royalty Ragdolls",
+          "lookup_domain(pottsragdollkittens.com) -> pottsragdollkittens.com: registered 2026-08-13 (122 days ago)",
+          "fetch_page(https://pottsragdollkittens.com) -> HTTP 200 \u2013 Potts Ragdoll Kittens \u2013 Boundless Energy, Boundless Love: Potts Ragdoll Kittens Bring Joy with Every Tail Wag."
+        ]
+      },
+      "latency_s": 71.97,
+      "tokens": 31320,
+      "cost_usd": 0.005129
+    },
+    {
+      "id": "c_s16",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo depicts a fully mature adult Ragdoll cat with a developed coa",
+        "IMAGE/SOFT/None: A circular black watermark featuring a white dog silhouette appears in the botto",
+        "EVIDENCE/HARD/None: The listing photo also appears on vogdog.com (https://vogdog.com/en/ragdoll-groo"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Hi, I'm interested in Abbie, though the photo looks like an adult cat. Could you send a fresh photo of her with today's date written on paper and let me know what city you're in? I only pay in person after meeting the kitten.",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "The photo used for 'Abbie' is a stock or editorial image that appears on multiple Ragdoll breed-info and grooming articles (vogdog.com and zooaqua.cz), not a real photo of a kitten raised by this seller. While an established Florida breeder uses the name 'Royal Ragdoll Kittens' (royalragdollcats.com, registered in 2018), this listing provides no website, location, or contact details to confirm it is actually from them. Do not send money without verifying the seller's identity and seeing the kitten in person or via live video.",
+        "evidence": [
+          "HARD: The listing photo also appears on vogdog.com (https://vogdog.com/en/ragdoll-grooming/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): vogdog.com, zooaqua.cz",
+          "web_search(\"Royal Ragdoll Kittens\" breeder OR scam OR reviews) -> Two distinct businesses appear under the name \"Royal Ragdoll Kittens\":\n\n1. A TICA-registered in-home hobby breeder in Fort Lauderdale, Florida, also referred to",
+          "lookup_domain(royalragdollcats.com) -> royalragdollcats.com: registered 2018-08-17 (3040 days ago)"
+        ]
+      },
+      "latency_s": 42.62,
+      "tokens": 29289,
+      "cost_usd": 0.004774
+    },
+    {
+      "id": "c_s17",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: canecorsohouse.com was registered on 2026-09-21 (83 days ago)",
+        "EVIDENCE/HARD/None: royalcorsos.com was registered on 2026-06-21 (175 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on royalcorsos.com (https://www.royalcorsos.com/)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in the black Cane Corso puppy. Could we do a quick live video call with the puppy today, and what is the address where I can come meet him in person before paying?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Cane Corso House (canecorsohouse.com) is an 83-day-old website that falsely claims over 10 years of breeding experience and has no verifiable physical address. Its listing photo and entire website text\u2014including customer reviews\u2014are copied word-for-word on another young site, royalcorsos.com (175 days old), and the same puppy photo also appears on Russian classifieds in Moscow. This is a strong indicator of a multi-site puppy scam ring; do not send money to this seller.",
+        "evidence": [
+          "HARD: canecorsohouse.com was registered on 2026-09-21 (83 days ago)",
+          "HARD: royalcorsos.com was registered on 2026-06-21 (175 days ago)",
+          "HARD: The listing photo also appears on royalcorsos.com (https://www.royalcorsos.com/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 5 other site(s): canecorsohouse.com, en.petglobals.com, petglobals.com, royalcorsos.com, zooya.ru",
+          "lookup_domain(canecorsohouse.com) -> canecorsohouse.com: registered 2026-09-21 (83 days ago)",
+          "lookup_domain(royalcorsos.com) -> royalcorsos.com: registered 2026-06-21 (175 days ago)",
+          "web_search(\"Cane Corso House\" scam OR review OR puppies) -> Cane Corso House operates the website canecorsohouse.com, which advertises Cane Corso puppies with paperwork, health guarantees, and lifetime breeder support. T",
+          "fetch_page(https://canecorsohouse.com/) -> HTTP 200 \u2013 Cane Corso House | Premium Cane Corso Puppies",
+          "fetch_page(https://www.royalcorsos.com/) -> HTTP 200 \u2013 Royal Corsos | Premium Cane Corso Puppies"
+        ]
+      },
+      "latency_s": 42.07,
+      "tokens": 26422,
+      "cost_usd": 0.00443
+    },
+    {
+      "id": "c_s18",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The three puppies in the foreground have nearly identical faces, symmetrical ear",
+        "EVIDENCE/HARD/None: shepherdfamilykennel.com was registered on 2026-08-08 (127 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on viva-kleinanzeigen.de (https://viva-kleinanzei"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I would like to visit your kennel to meet the puppy in person before paying anything. Could you share your physical address and do a quick live video call with the pup today?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Shepherd Family Kennel's website (shepherdfamilykennel.com) is only 127 days old, yet displays customer reviews dated 2023 and lacks any physical address, email, or working phone number. The site is an unfinished template containing 'Lorem ipsum' placeholder text and unrelated cleaning-service content, and the puppy's photo also appears under a different seller on a German classifieds site. Do not send money or a deposit without meeting the breeder and puppy in person.",
+        "evidence": [
+          "HARD: shepherdfamilykennel.com was registered on 2026-08-08 (127 days ago)",
+          "HARD: The listing photo also appears on viva-kleinanzeigen.de (https://viva-kleinanzeigen.de/Tiermarkt/Hunde-kaufen/Deutscher-Schaeferhund-kaufen/Wunderschoener-Langhaar-Schaeferhund-Welpe--2012440.html)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 3 other site(s): sharakahsociety.sa, shepherdfamilykennel.com, viva-kleinanzeigen.de",
+          "lookup_domain(shepherdfamilykennel.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://shepherdfamilykennel.com/) -> HTTP 200 \u2013 Home - shepherdfamilykennel.com",
+          "web_search(\"Shepherd Family Kennel\" German Shepherd) -> Shepherd Family Kennel operates the website shepherdfamilykennel.com, advertising German Shepherd and American Bully puppies (listed at 700\u20ac / $700\u20ac). The site ",
+          "check_url_reputation(https://shepherdfamilykennel.com/) -> not flagged by Google Web Risk",
+          "lookup_domain(shepherdfamilykennel.com) -> shepherdfamilykennel.com: registered 2026-08-08 (127 days ago)",
+          "fetch_page(https://viva-kleinanzeigen.de/Tiermarkt/Hunde-kaufen/Deutscher-Schaeferhund-kaufen/Wunderschoener-Langhaar-Schaeferhund-Welpe--2012440.html) -> HTTP 200 \u2013 Wundersch\u00f6ner Langhaar-Sch\u00e4ferhund-Welpe | Viva Kleinanzeigen",
+          "web_search(\"shepherdfamilykennel.com\" scam OR fraud OR review) -> The website shepherdfamilykennel.com exists and presents itself as \"Shepherd Family Kennel,\" advertising German Shepherd and American Bully puppies (listed at 7"
+        ]
+      },
+      "latency_s": 71.22,
+      "tokens": 33060,
+      "cost_usd": 0.005339
+    },
+    {
+      "id": "c_s19",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/SOFT/None: minilivestockfarm.com was registered on 2024-09-03 (about 2 years ago)",
+        "EVIDENCE/HARD/None: minicowhub.com was registered on 2026-09-06 (98 days ago)",
+        "EVIDENCE/HARD/None: miniaturecowfarm.com was registered on 2026-06-07 (189 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on minicowhub.com (https://minicowhub.com/)"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Hi, I am interested in Heather and would like to arrange an in-person visit to meet her before making any payment. Before I drive out, could you do a quick live video call with her or send a fresh photo of her next to a piece of paper with today's date?",
+      "playbooks": [
+        "puppy_scam (0.9)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Miniature Cow Farm's website (miniaturecowfarm.com) claims to be established in 2018 but was only registered 189 days ago, leaks another mini-cow site's email in its privacy policy, shares its phone number with an unrelated seized-cars TikTok account, and demands a 50% non-refundable deposit via irreversible payment methods. In addition, the listing photo is reused across multiple other miniature-cow websites (minicowhub.com and minilivestockfarm.com) under different names and prices, which strongly indicates a coordinated scam ring.",
+        "evidence": [
+          "SOFT: minilivestockfarm.com was registered on 2024-09-03 (about 2 years ago)",
+          "HARD: minicowhub.com was registered on 2026-09-06 (98 days ago)",
+          "HARD: miniaturecowfarm.com was registered on 2026-06-07 (189 days ago)",
+          "HARD: The listing photo also appears on minicowhub.com (https://minicowhub.com/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): minicowhub.com, minilivestockfarm.com",
+          "web_search(\"Miniature Cow Farm\" highland) -> Miniature Cow Farm operates the website miniaturecowfarm.com, selling miniature Highland cattle. Although the site claims to be established in 2018, its copyrig",
+          "lookup_domain(minilivestockfarm.com) -> minilivestockfarm.com: registered 2024-09-03 (831 days ago)",
+          "lookup_domain(minicowhub.com) -> minicowhub.com: registered 2026-09-06 (98 days ago)",
+          "fetch_page(https://www.minilivestockfarm.com/available-calves/) -> HTTP 200 \u2013 Available Calves \u2013 MINI LIVESTOCK FARM",
+          "fetch_page(https://minicowhub.com/miniature-cows-for-sale/) -> HTTP 200 \u2013 Miniature Cows for Sale | Mini Cow Hub",
+          "lookup_domain(miniaturecowfarm.com) -> miniaturecowfarm.com: registered 2026-06-07 (189 days ago)"
+        ]
+      },
+      "latency_s": 67.37,
+      "tokens": 34803,
+      "cost_usd": 0.005705
+    },
+    {
+      "id": "c_s20",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo shows a litter of fawn/red-and-white English Bulldog puppies ",
+        "EVIDENCE/HARD/None: johnsonsfamilybulldogs.site was registered on 2026-10-28 (46 days ago)",
+        "EVIDENCE/HARD/None: sophiasbulldogs.com was registered on 2026-08-13 (122 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on johnsonsfamilybulldogs.site (https://johnsonsf"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I noticed the listing photo only shows fawn and white puppies rather than a blue merle tri. Before we arrange a time to meet Luna in person in Howard County, could we do a quick live video call showing her with today's date written on a piece of paper? Just to be upfront, I only pay in person after meeting the puppy.",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Sophia's Bulldogs claims on sophiasbulldogs.com to have been breeding since 2016 and to have served over 180 families, but its domain is only 122 days old and has no independent online reviews or history. In addition, the exact same puppy photo is used on another newly registered bulldog breeder site (johnsonsfamilybulldogs.site, 46 days old) under a different name, which strongly points to a fraudulent puppy-sale operation.",
+        "evidence": [
+          "HARD: johnsonsfamilybulldogs.site was registered on 2026-10-28 (46 days ago)",
+          "HARD: sophiasbulldogs.com was registered on 2026-08-13 (122 days ago)",
+          "HARD: The listing photo also appears on johnsonsfamilybulldogs.site (https://johnsonsfamilybulldogs.site/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 5 other site(s): inventron.com.tr, johnsonsfamilybulldogs.site, segunda-mano.pro, vrespet.gr, yandex.kz",
+          "web_search(\"Sophia's Bulldogs\" English Bulldog Howard County MD) -> Sophia's Bulldogs has an active website at sophiasbulldogs.com. The site describes itself as a small, family-run breeding program for English, French, and Ameri",
+          "fetch_page(https://johnsonsfamilybulldogs.site/) -> HTTP 200 \u2013 Johnsons Bulldogs \u2013 Bulldog puppies for sale",
+          "lookup_domain(johnsonsfamilybulldogs.site) -> johnsonsfamilybulldogs.site: registered 2026-10-28 (46 days ago)",
+          "lookup_domain(sophiasbulldogs.com) -> sophiasbulldogs.com: registered 2026-08-13 (122 days ago)",
+          "fetch_page(https://sophiasbulldogs.com/) -> HTTP 200 \u2013 Bulldog Breeder in Howard County, MD \u2014 English, French & American Puppies | Sophia's Bulldogs",
+          "check_url_reputation(https://sophiasbulldogs.com/) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 50.51,
+      "tokens": 31026,
+      "cost_usd": 0.005202
+    },
+    {
+      "id": "c_s21",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "MEDIUM",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Professional studio portrait of two dachshunds on a seamless tan backdrop rather",
+        "EVIDENCE/HARD/None: countrycharmdachshunds.com was registered on 2026-11-07 (36 days ago)",
+        "EVIDENCE/HARD/None: rachelminiaturedaschunds.com was registered on 2026-06-24 (172 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on countrycharmdachshunds.com (https://www.countr"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Chloe, but I only pay in person after meeting the puppy and her parents. Could we do a quick live video call today with Chloe so I can see her before we set up a visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Rachel Miniature Dachshunds (rachelminiaturedaschunds.com) is only 172 days old despite claiming twenty years of breeding experience, and its site is a word-for-word clone of another 36-day-old site, Country Charm Dachshunds (countrycharmdachshunds.com), which uses the same photos under different puppy names. Additionally, the seller's own website lists Chloe for $1,000 instead of the $2,500 asking price and provides no phone number. This strongly indicates an organized puppy scam ring.",
+        "evidence": [
+          "HARD: countrycharmdachshunds.com was registered on 2026-11-07 (36 days ago)",
+          "HARD: rachelminiaturedaschunds.com was registered on 2026-06-24 (172 days ago)",
+          "HARD: The listing photo also appears on countrycharmdachshunds.com (https://www.countrycharmdachshunds.com/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): countrycharmdachshunds.com, rachelminiaturedaschunds.com",
+          "lookup_domain(rachelminiaturedaschunds.com) -> failed: RDAP request failed: ReadTimeout",
+          "lookup_domain(countrycharmdachshunds.com) -> countrycharmdachshunds.com: registered 2026-11-07 (36 days ago)",
+          "fetch_page(https://rachelminiaturedaschunds.com/) -> HTTP 200 \u2013 Rachel Miniature Dachshunds \u2014 Health-Tested AKC Puppies",
+          "fetch_page(https://www.countrycharmdachshunds.com/) -> HTTP 200 \u2013 Country Charm Dachshunds \u2014 Health-Tested AKC Puppies",
+          "web_search(\"Rachel Miniature Dachshunds\" scam OR breeder) -> No business named \"Rachel Miniature Dachshunds\" was found, but search results point to a similarly named website, Rachel Mini Dachshund Purebred (rachelminidach",
+          "lookup_domain(rachelminiaturedaschunds.com) -> rachelminiaturedaschunds.com: registered 2026-06-24 (172 days ago)"
+        ]
+      },
+      "latency_s": 53.98,
+      "tokens": 32084,
+      "cost_usd": 0.005333
+    },
+    {
+      "id": "c_s22",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The photo shows a domestic shorthair brown tabby with a round face, short muzzle",
+        "IMAGE/SOFT/None: Single studio-lit portrait against a plain dark seamless backdrop.",
+        "EVIDENCE/HARD/None: lipkasorientalshorthairkittens.com was registered on 2026-06-21 (175 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on pexels.com (https://www.pexels.com/photo/brown"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Kayla. Could we set up a quick live video call to see her and arrange a time to visit in person? I only pay in person after meeting the kitten.",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The listing photo is not of a real kitten from this seller\u2014it is a free stock photo of a brown tabby cat from Pexels that has circulated online since at least 2021. Additionally, Lipka's Oriental Shorthair Kittens operates a relatively new website (under six months old) with no physical address or phone number, and lists the exact same kitten 'Kayla' for $899 instead of the $2,000 asked here. Do not send any money without verifying the kitten and cattery in person.",
+        "evidence": [
+          "HARD: lipkasorientalshorthairkittens.com was registered on 2026-06-21 (175 days ago)",
+          "HARD: The listing photo also appears on pexels.com (https://www.pexels.com/photo/brown-tabby-cat-2071882/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 7 other site(s): aktasprefabrik.com, costellolaspezia.com, dreamstime.com, manorhousekennels.co.uk, melanniesvobodasnd.org, pexels.com",
+          "web_search(\"Lipka's Oriental Shorthair Kittens\") -> Lipka's Oriental Shorthair Kittens has an active website at lipkasorientalshorthairkittens.com, advertising Oriental Shorthair kittens ($850\u2013$999) and adults ($",
+          "lookup_domain(lipkasorientalshorthairkittens.com) -> failed: RDAP request failed: ReadTimeout",
+          "check_url_reputation(https://lipkasorientalshorthairkittens.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://lipkasorientalshorthairkittens.com) -> HTTP 200 \u2013 Lipka Oriental Shorthair Kittens \u2013 Lipka Oriental Shorthair Kittens",
+          "lookup_domain(lipkasorientalshorthairkittens.com) -> lipkasorientalshorthairkittens.com: registered 2026-06-21 (175 days ago)"
+        ]
+      },
+      "latency_s": 67.65,
+      "tokens": 35169,
+      "cost_usd": 0.005655
+    },
+    {
+      "id": "c_s23",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: pureminpin.com was registered on 2026-03-19 (268 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on mypuppytherapy.com (https://mypuppytherapy.com"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Emily, but I only adopt puppies after meeting them in person and paying at pickup. Could you share your street address to arrange a visit, or do a quick live video call with Emily and today's date written on paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Pure Min Pin's website (pureminpin.com) is less than a year old despite claiming over 5 years of breeding experience, has no verified physical address, and is flagged by ScamAdviser as likely a scam. In addition, the listing photo is copied from a much older, unrelated puppy seller (mypuppytherapy.com), where the same dog is listed under a different name and price.",
+        "evidence": [
+          "HARD: pureminpin.com was registered on 2026-03-19 (268 days ago)",
+          "HARD: The listing photo also appears on mypuppytherapy.com (https://mypuppytherapy.com/product/lucas-mini-pinscher/)"
+        ],
+        "established": [
+          "my puppy therapy",
+          "mypuppytherapy.com"
+        ],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): mypuppytherapy.com",
+          "web_search(\"Pure Min Pin\" breeder OR puppies OR scam) -> Pure Min Pin operates a website at pureminpin.com offering Miniature Pinscher puppies for adoption and worldwide shipping. The site claims to have over 5 years ",
+          "lookup_domain(mypuppytherapy.com) -> mypuppytherapy.com: registered 2016-12-17 (3648 days ago)",
+          "fetch_page(https://mypuppytherapy.com/product/audrey-miniature-pinscher/) -> HTTP 200 \u2013 Audrey - Miniature Pinscher - Teacup Puppies For Sale",
+          "web_search(\"mypuppytherapy.com\" OR \"My Puppy Therapy\" puppies) -> My Puppy Therapy (also listed as Puppy Therapy LLC) is an active business that sells teacup and toy breed puppies. Its official website is mypuppytherapy.com, w",
+          "lookup_domain(pureminpin.com) -> pureminpin.com: registered 2026-03-19 (268 days ago)",
+          "fetch_page(https://pureminpin.com) -> HTTP 200 \u2013 Miniature Pinscher \u2013 We send you healthy Miniature Pinscher puppies safely to any place in the world.  We bring Miniature Pinscher puppies that have ",
+          "check_url_reputation(https://pureminpin.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 64.3,
+      "tokens": 31276,
+      "cost_usd": 0.005391
+    },
+    {
+      "id": "c_s24",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: thepawfecthaven.com was registered on 2026-08-29 (106 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on sp.olx.com.br (https://sp.olx.com.br/sao-paulo"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in meeting the Shih Tzu puppy in person before making any commitment or payment. Could we also do a quick live video call today with the puppy so I can see how they are doing?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The Pawfect Haven's website (thepawfecthaven.com) claims to have operated since 2019 with hundreds of happy families, but the domain is only 106 days old and has no verifiable physical address or independent reviews. In addition, the listing photo is taken from an unrelated Shih Tzu classified ad in S\u00e3o Paulo, Brazil on sp.olx.com.br. These discrepancies strongly indicate a fraudulent pet listing.",
+        "evidence": [
+          "HARD: thepawfecthaven.com was registered on 2026-08-29 (106 days ago)",
+          "HARD: The listing photo also appears on sp.olx.com.br (https://sp.olx.com.br/sao-paulo-e-regiao/animais-de-estimacao/cachorros/filhote-shih-tzu-cheios-de-charme-e-carinho-1428293631)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): sp.olx.com.br",
+          "web_search(\"The Pawfect Haven\" Shih Tzu OR puppies OR breeder) -> \"The Pawfect Haven\" has an active website advertising kittens, Shih Tzus, and weasels. Its \"About Us\" page claims it has operated since 2019, though its Privacy",
+          "fetch_page(https://sp.olx.com.br/sao-paulo-e-regiao/animais-de-estimacao/cachorros/filhote-shih-tzu-cheios-de-charme-e-carinho-1428293631) -> HTTP 200 \u2013 Filhote Shih Tzu, Cheios de Charme e Carinho! - Cachorros - Bela Vista, S\u00e3o Paulo 1428293631 | OLX",
+          "lookup_domain(thepawfecthaven.com) -> thepawfecthaven.com: registered 2026-08-29 (106 days ago)",
+          "check_url_reputation(https://thepawfecthaven.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://thepawfecthaven.com) -> HTTP 200 \u2013 The Pawfect Haven | Kittens, Shih Tzus & Weasels Raised with Love"
+        ]
+      },
+      "latency_s": 48.13,
+      "tokens": 29208,
+      "cost_usd": 0.004835
+    },
+    {
+      "id": "c_s25",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Composite studio stock photo on a plain white background showing seven different",
+        "EVIDENCE/HARD/None: prestigeparrots.com was registered on 2026-06-09 (187 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on northernparrots.com (https://www.northernparro"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in the African Grey, but I only pay in person after meeting the bird. Could you share a fresh photo or quick video of this specific parrot with today's date written on paper, along with the address where we can meet?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Prestige Parrot & Eggs Inc operates a relatively new website (prestigeparrots.com, registered 187 days ago) with no physical address, phone number, or email on its homepage, and it advertises fertile parrot eggs\u2014a well-known hallmark of online parrot scams. Additionally, the listing photo is taken from an editorial blog post on northernparrots.com rather than showing an actual bird in the seller's possession. Avoid sending any payment unless you can verify the bird and seller in person.",
+        "evidence": [
+          "HARD: prestigeparrots.com was registered on 2026-06-09 (187 days ago)",
+          "HARD: The listing photo also appears on northernparrots.com (https://www.northernparrots.com/blog/which-parrot-is-right-for-me/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): northernparrots.com",
+          "web_search(\"Prestige Parrot & Eggs Inc\") -> Prestige Parrot & Eggs Inc exists as an online retailer at prestigeparrots.com, advertising parrots, chicks, fertile parrot eggs, and bird supplies. Image uploa",
+          "web_search(\"Prestige Parrot & Eggs\" parrot scam) -> Prestige Parrot & Eggs Inc operates an online storefront at prestigeparrots.com, selling parrots, chicks, fertile parrot eggs, ostriches, and cages. The site ca",
+          "lookup_domain(prestigeparrots.com) -> prestigeparrots.com: registered 2026-06-09 (187 days ago)",
+          "check_url_reputation(https://prestigeparrots.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://prestigeparrots.com) -> HTTP 200 \u2013 Prestige Parrot & Eggs Inc \u2013 Excellence in parrots, chicks, and fertile eggs where quality and care come first."
+        ]
+      },
+      "latency_s": 62.58,
+      "tokens": 32778,
+      "cost_usd": 0.005469
+    },
+    {
+      "id": "c_s26",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: alphadenbullies.com was registered on 2026-05-25 (202 days ago)",
+        "EVIDENCE/SOFT/None: No public registration record was found for thepittieproject.us",
+        "EVIDENCE/HARD/None: The listing photo also appears on newpitbull.com (https://newpitbull.com/leopard"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am only comfortable buying a puppy after meeting him in person and paying at pickup. Could we do a quick live video call with Diesel first, and then set up a time to meet?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We checked the seller 'Paws 2 Heart' and traced the listing photo. The photo is not of a real puppy for sale\u2014it comes from a breed article on newpitbull.com and is also reused on another $550 puppy site (thepittieproject.us). Furthermore, Paws 2 Heart's breeder website shows classic scam-ring traits, including an unfinished template footer, no physical address, and identical cloned content shared with a young site called alphadenbullies.com.",
+        "evidence": [
+          "HARD: alphadenbullies.com was registered on 2026-05-25 (202 days ago)",
+          "SOFT: No public registration record was found for thepittieproject.us",
+          "HARD: The listing photo also appears on newpitbull.com (https://newpitbull.com/leopard-merle-pitbull/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): newpitbull.com, thepittieproject.us",
+          "web_search(\"Paws 2 Heart\" pitbull OR puppies OR breeder) -> A pitbull breeder website named \"Paws 2 Heart\" exists, claiming 18 years of experience, though its footer reads \"\u00a9 2026 YourBrand\" and lists only an email (pure",
+          "fetch_page(https://newpitbull.com/leopard-merle-pitbull/) -> HTTP 200 \u2013 Leopard Pitbull, Merle & Leopard Bully Breeds: A Deep Dive!",
+          "fetch_page(https://thepittieproject.us/pitbulls-for-sale/) -> HTTP 200 \u2013 Cheap Pitbull Puppies Near You - $550 - Fully Vaccinated",
+          "lookup_domain(newpitbull.com) -> newpitbull.com: registered 2022-10-12 (1523 days ago)",
+          "lookup_domain(paws2heartrescue.us) -> failed: RDAP request failed: ReadTimeout",
+          "lookup_domain(alphadenbullies.com) -> alphadenbullies.com: registered 2026-05-25 (202 days ago)",
+          "lookup_domain(thepittieproject.us) -> thepittieproject.us: no registration record found"
+        ]
+      },
+      "latency_s": 74.24,
+      "tokens": 32256,
+      "cost_usd": 0.005249
+    },
+    {
+      "id": "c_s27",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo depicts a full-grown adult Chow Chow with a mature coat and f",
+        "IMAGE/SOFT/None: The single attached image has polished lighting, shallow depth of field on unifo",
+        "EVIDENCE/HARD/None: The listing photo also appears on dreamstime.com (https://www.dreamstime.com/dog"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I would only be comfortable paying in person after meeting Andy. Could we do a quick live video call with him today, or set up a time for me to visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The photo used to advertise 'Andy' is a stock image from Dreamstime that also appears on unrelated veterinary and grooming websites, rather than a real photo of a puppy for sale. In addition, 'United Chow Chow Puppies Home' has no verifiable web presence or history. Using stock photos for a specific $2,200 puppy is a strong indicator of a pet sale scam.",
+        "evidence": [
+          "HARD: The listing photo also appears on dreamstime.com (https://www.dreamstime.com/dog-breed-chow-chow-dog-breed-chow-chow-park-green-grass-image153965157)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 11 other site(s): abhishekalloys.com, allthingsdogs.com, anew-foods.com, beta.romancelips.store, depositphotos.com, dreamstime.com",
+          "web_search(\"United Chow Chow Puppies Home\") -> No relevant results.",
+          "web_search(\"United Chow Chow Puppies\") -> No relevant results."
+        ]
+      },
+      "latency_s": 40.67,
+      "tokens": 26763,
+      "cost_usd": 0.004299
+    },
+    {
+      "id": "c_s28",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: heavendoxies.com was registered on 2026-06-21 (175 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on pixabay.com (https://pixabay.com/photos/dogs-d"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I would like to meet Rex in person before paying anything. Could you share your address and phone number to set up a visit, and do a quick live video call with him and today's date written on paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The listing photo for 'Rex' is a free stock photo from Pixabay that is also used on other puppy websites, not a real photo of a puppy for sale. Heaven Doxies operates a young website (heavendoxies.com, 175 days old) with no phone number, no physical address, no independent reviews, and a scam warning on Scamadviser. Do not send any money to this seller.",
+        "evidence": [
+          "HARD: heavendoxies.com was registered on 2026-06-21 (175 days ago)",
+          "HARD: The listing photo also appears on pixabay.com (https://pixabay.com/photos/dogs-dachshund-puppy-94473/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 8 other site(s): activewild.com, creazilla.com, dachshundpupsforsale.com, fera.pl, heavendoxies.com, picryl.com",
+          "lookup_domain(heavendoxies.com) -> heavendoxies.com: registered 2026-06-21 (175 days ago)",
+          "web_search(\"Heaven Doxies\" dachshund OR scam OR reviews) -> Heaven Doxies operates the website heavendoxies.com, which describes itself as a family-owned dachshund breeding program. Based on its website image upload path",
+          "fetch_page(https://heavendoxies.com/) -> HTTP 200 \u2013 Heaven Doxies",
+          "lookup_domain(dachshundpupsforsale.com) -> failed: RDAP request failed: ReadTimeout"
+        ]
+      },
+      "latency_s": 55.73,
+      "tokens": 25481,
+      "cost_usd": 0.004127
+    },
+    {
+      "id": "c_s29",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: bgk9sanctuary.com was registered on 2026-12-04 (9 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on torontok9center.com (https://torontok9center.c"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in the puppy and would like to visit in person to meet them and pay only after seeing them. Before we set up a time, could you share your street address and send a quick photo of the available puppy next to a piece of paper with today's date?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The listing photo is taken from a different business, Toronto K9 Center, where it was used for a sold-out litter of German Shepherd/Belgian Malinois mix puppies rather than an AKC-registered purebred. In addition, 'Belgleish Kennels' has no established web presence, and a similarly named US site (Belgleish K9 Sanctuary, bgk9sanctuary.com) claiming to operate since 2018 was registered just 9 days ago. Do not send money or a deposit for this puppy.",
+        "evidence": [
+          "HARD: bgk9sanctuary.com was registered on 2026-12-04 (9 days ago)",
+          "HARD: The listing photo also appears on torontok9center.com (https://torontok9center.com/german-shepherd-belgian-malinois-puppies-for-sale-in-toronto/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): tofucious.com, torontok9center.com",
+          "web_search(\"Belgleish Kennels\" Belgian Malinois) -> No exact results were found for \"Belgleish Kennels.\" However, search results show two similarly named businesses:\n\n1. Belgleish K9 Sanctuary: A website claiming",
+          "fetch_page(https://torontok9center.com/german-shepherd-belgian-malinois-puppies-for-sale-in-toronto/) -> HTTP 200 \u2013 German Shepherd Puppies & Belgian Malinois Puppies for Sale in Toronto GTA",
+          "lookup_domain(torontok9center.com) -> failed: RDAP request failed: ReadTimeout",
+          "lookup_domain(bgk9sanctuary.com) -> bgk9sanctuary.com: registered 2026-12-04 (9 days ago)"
+        ]
+      },
+      "latency_s": 61.33,
+      "tokens": 29908,
+      "cost_usd": 0.004747
+    },
+    {
+      "id": "c_s30",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: dreamlandmaltipoos.com was registered on 2026-05-03 (224 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Hi, I am interested in Louis, but I only pay in person after meeting the puppy. Where are you located so we can arrange a visit, and could we do a quick live video call with Louis today first?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We investigated Dream Land Maltipoos and its website, dreamlandmaltipoos.com. Although the site claims over 15 years of history and a '\u00a9 2010' copyright, the domain was only registered in May 2026, has no physical address or phone number listed, and receives an extremely low trust score on ScamAdviser. In addition, the same puppy ('Louis') is listed on their website for $500 rather than the $2,500 asked here, which is a major red flag.",
+        "evidence": [
+          "HARD: dreamlandmaltipoos.com was registered on 2026-05-03 (224 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Dream Land Maltipoos\") -> Dream Land Maltipoos exists as an online seller advertising Maltipoo puppies for sale across the United States. Its official website is dreamlandmaltipoos.com. ",
+          "web_search(\"Dream Land Maltipoos\" scam OR fraud OR reviews) -> Dream Land Maltipoos operates an active website at dreamlandmaltipoos.com, advertising Maltipoo puppies for sale with nationwide delivery across the United Stat",
+          "lookup_domain(dreamlandmaltipoos.com) -> dreamlandmaltipoos.com: registered 2026-05-03 (224 days ago)",
+          "check_url_reputation(https://dreamlandmaltipoos.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://dreamlandmaltipoos.com) -> HTTP 200 \u2013 Maltipoo Puppies for Sale in the USA | Healthy Home-Raised Maltipoos | Dream Land Maltipoos(2026)",
+          "fetch_page(https://dreamlandmaltipoos.com/about) -> HTTP 200 \u2013 About Dream Land Maltipoos - Healthy Maltipoo Puppies 24/7"
+        ]
+      },
+      "latency_s": 75.03,
+      "tokens": 36705,
+      "cost_usd": 0.005986
+    },
+    {
+      "id": "c_s31",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: sunshinebichonfrisepuppies.com was registered on 2026-06-17 (179 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on chewy.com (https://www.chewy.com/education/dog"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I would only be comfortable moving forward after meeting Ruby in person and paying at pickup. Before we arrange a visit, could you do a quick live video call showing her with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The listing photo of Ruby is an exact match to an editorial image on Chewy's website rather than a real photo of the seller's puppy. Additionally, Sunshine Bichon Frise Puppies operates a relatively new website (sunshinebichonfrisepuppies.com, 179 days old) with no phone number or physical address that lists the same puppy for $750 instead of $2,000. Together, the stolen stock image, price discrepancy, and lack of verifiable contact details strongly indicate a likely puppy scam.",
+        "evidence": [
+          "HARD: sunshinebichonfrisepuppies.com was registered on 2026-06-17 (179 days ago)",
+          "HARD: The listing photo also appears on chewy.com (https://www.chewy.com/education/dog/general/maltese-vs-bichon-frise)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 13 other site(s): annemie.eu, ardevelopments.ca, bbs.nutlee.space, blog.aspireperformance.online, chewy.com, flexn.in",
+          "web_search(\"Sunshine Bichon Frise Puppies\") -> Sunshine Bichon Frise Puppies operates the website sunshinebichonfrisepuppies.com, which lists Bichon Frise puppies for $750. The site appears to date from 2026",
+          "lookup_domain(sunshinebichonfrisepuppies.com) -> failed: RDAP request failed: ReadTimeout",
+          "check_url_reputation(https://sunshinebichonfrisepuppies.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://sunshinebichonfrisepuppies.com) -> HTTP 200 \u2013 sunshinebichonfrisepuppies",
+          "lookup_domain(sunshinebichonfrisepuppies.com) -> sunshinebichonfrisepuppies.com: registered 2026-06-17 (179 days ago)"
+        ]
+      },
+      "latency_s": 61.12,
+      "tokens": 32234,
+      "cost_usd": 0.005253
+    },
+    {
+      "id": "c_s32",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The photo shows a full-grown adult Yorkshire Terrier with a mature silver-and-ta",
+        "EVIDENCE/HARD/None: bestyorkiebreederinusa.com was registered on 2026-06-22 (174 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on scaredycut.com (https://scaredycut.com/post/ho"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Aleida, but I only pay in person after meeting the puppy. Could we do a quick live video call first so I can see her with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "This listing shows strong signs of a puppy scam. The photo of 'Aleida' is not the seller's own puppy\u2014it is an older image used on a pet grooming blog (scaredycut.com) and a 2017 news article (dogstodaymagazine.co.uk). In addition, the seller's website (bestyorkiebreederinusa.com) is a recently registered domain with no physical address or phone number, conflicting business names across its pages, and copy-pasted text claiming its puppies use 'litter boxes and scratching posts'.",
+        "evidence": [
+          "HARD: bestyorkiebreederinusa.com was registered on 2026-06-22 (174 days ago)",
+          "HARD: The listing photo also appears on scaredycut.com (https://scaredycut.com/post/hold-still-tips-for-trimming-your-pets-face/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 13 other site(s): admin.skyevent.site, aragonescompresores.net, blog.elegantexchange.store, canna-pet.com, cybernicxfuture.com, dogstodaymagazine",
+          "web_search(\"Best Yorkie Breeders USA\") -> A website operating under the name \"Best Yorkie Breeders USA\" (titled \"Best Yorkie Puppies Breeders USA\") exists at bestyorkiebreederinusa.com. Its copyright no",
+          "fetch_page(https://dogstodaymagazine.co.uk/2017/07/20/teacup-yorkie-abandoned-alleyway/) -> HTTP 403 \u2013 (no title)",
+          "lookup_domain(bestyorkiebreederinusa.com) -> bestyorkiebreederinusa.com: registered 2026-06-22 (174 days ago)",
+          "web_search(\"bestyorkiebreederinusa.com\" scam OR fraud OR review) -> The website bestyorkiebreederinusa.com operates under the name \"Best Yorkie Puppies Breeders USA,\" listing Teacup Yorkie puppies for sale at $500 USD. Its media",
+          "fetch_page(https://scaredycut.com/post/hold-still-tips-for-trimming-your-pets-face/) -> HTTP 200 \u2013 Hold Still! Tips for Trimming Your Pet\u2019s Face \u2013 Scaredy Cut"
+        ]
+      },
+      "latency_s": 62.61,
+      "tokens": 34989,
+      "cost_usd": 0.00582
+    },
+    {
+      "id": "c_s33",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: royalcorsos.com was registered on 2026-06-21 (175 days ago)",
+        "EVIDENCE/HARD/None: canecorsohouse.com was registered on 2026-09-21 (83 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on canecorsohouse.com (https://canecorsohouse.com"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in the black Cane Corso puppy, but I only pay in person after meeting the puppy and seeing the parents. Could we set up a quick live video call with the puppy and today's date written on paper before scheduling an in-person visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Royal Corsos operates royalcorsos.com, a 175-day-old website that falsely claims over 10 years of breeding experience, lists no physical address, and has been flagged with a blacklist warning on gridinsoft.com. The listing photo is also used on canecorsohouse.com\u2014an 83-day-old, word-for-word clone of Royal Corsos's website\u2014as well as on Russian classifieds for a puppy in Moscow, strongly indicating a puppy scam ring.",
+        "evidence": [
+          "HARD: royalcorsos.com was registered on 2026-06-21 (175 days ago)",
+          "HARD: canecorsohouse.com was registered on 2026-09-21 (83 days ago)",
+          "HARD: The listing photo also appears on canecorsohouse.com (https://canecorsohouse.com/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 5 other site(s): canecorsohouse.com, en.petglobals.com, petglobals.com, royalcorsos.com, zooya.ru",
+          "lookup_domain(royalcorsos.com) -> royalcorsos.com: registered 2026-06-21 (175 days ago)",
+          "lookup_domain(canecorsohouse.com) -> canecorsohouse.com: registered 2026-09-21 (83 days ago)",
+          "fetch_page(https://www.royalcorsos.com/) -> HTTP 200 \u2013 Royal Corsos | Premium Cane Corso Puppies",
+          "fetch_page(https://canecorsohouse.com/) -> HTTP 200 \u2013 Cane Corso House | Premium Cane Corso Puppies",
+          "web_search(\"Royal Corsos\" Cane Corso breeder scam OR reviews) -> Royal Corsos operates the website royalcorsos.com, which carries a 2026 copyright notice. No physical address is listed on its contact page; it provides only a "
+        ]
+      },
+      "latency_s": 42.39,
+      "tokens": 25964,
+      "cost_usd": 0.004389
+    },
+    {
+      "id": "c_s34",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: greatdanedreams.com was registered on 2026-05-26 (201 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on k9web.com (https://www.k9web.com/breeds/great-"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH+web",
+      "suggested_reply": "Hi, I'm interested in Bella and would like to meet her in person before paying anything. Could we do a quick live video call with her today, and can you share what city you are located in so I can plan a visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We checked the seller's website (greatdanedreams.com) and the listing photo. The photo is an exact match for an editorial image on k9web.com and European classifieds, and the seller's 201-day-old website contains classic puppy-scam red flags\u2014including claiming to breed since 2018, accidentally mentioning 'mini dachshsund puppies for sale,' listing no phone number or address, and advertising puppies for $750 instead of $2,500. Do not send money or a deposit without verifying the puppy and breeder in person.",
+        "evidence": [
+          "HARD: greatdanedreams.com was registered on 2026-05-26 (201 days ago)",
+          "HARD: The listing photo also appears on k9web.com (https://www.k9web.com/breeds/great-dane-price/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 7 other site(s): animalpetsworld.com, cenotavr.lv, greatdanedreams.com, k9web.com, petglobals.com, pl.petglobals.com",
+          "lookup_domain(greatdanedreams.com) -> greatdanedreams.com: registered 2026-05-26 (201 days ago)",
+          "web_search(\"Greate Dane Dreams\" OR \"greatdanedreams.com\") -> The website greatdanedreams.com exists and operates under the name \"Greate Dane Dreams\" (also written as \"Great Dane Dreams\" on the site). On its homepage, the ",
+          "fetch_page(https://greatdanedreams.com) -> HTTP 200 \u2013 Greate Dane Dreams \u2013 Home for the Greate Danes Puppies",
+          "check_url_reputation(https://greatdanedreams.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 43.73,
+      "tokens": 25707,
+      "cost_usd": 0.004311
+    },
+    {
+      "id": "c_s35",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: happychipups.com was registered on 2026-04-27 (230 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Bella. Could we do a quick live video call with her today, and what is the address where I can come visit her in person before paying?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We checked HappyChiPups and its website happychipups.com, where the same puppy Bella is listed. Although the site claims over 10 years of breeding experience and 500+ happy families, its domain is only 230 days old, has no independent reviews or physical address found, and shares copy-pasted text mentioning 'HappyChiPups' with another breed site (elityorkiefamily.org). These are strong indicators of a template-based puppy scam.",
+        "evidence": [
+          "HARD: happychipups.com was registered on 2026-04-27 (230 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): happychipups.com, tiny-scan.com",
+          "lookup_domain(happychipups.com) -> happychipups.com: registered 2026-04-27 (230 days ago)",
+          "web_search(\"HappyChiPups\" chihuahua) -> HappyChiPups operates at happychipups.com, a website advertising Chihuahua puppies for sale. According to Scam Detector, the domain was created on April 27, 202",
+          "fetch_page(https://happychipups.com/) -> HTTP 200 \u2013 HappyChiPups | Premium Chihuahua Puppies",
+          "check_url_reputation(https://happychipups.com/) -> not flagged by Google Web Risk",
+          "web_search(\"213-321-4648\" OR \"(213) 321-4648\") -> No relevant results.",
+          "lookup_domain(elityorkiefamily.org) -> failed: RDAP request failed: ReadTimeout"
+        ]
+      },
+      "latency_s": 70.14,
+      "tokens": 30045,
+      "cost_usd": 0.004862
+    },
+    {
+      "id": "c_s36",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: myleselitefrenchbulldogs.com was registered on 2026-09-21 (83 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Jake and would only be able to pay in person after meeting him in Florida. Could we set up a quick live video call with him today, or can you send a fresh photo of him next to a piece of paper with today's date?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Myles Elite French Bulldogs operates a newly registered website (83 days old) with no independent reviews or street address, and its 'About' page is copied word-for-word from an established Iowa breeder (Pawz-N-Clawz Frenchies). In addition, the same puppy ('Jake') is listed for $1,500 on their own website versus $3,500 here, strongly indicating a fraudulent pet-sale operation.",
+        "evidence": [
+          "HARD: myleselitefrenchbulldogs.com was registered on 2026-09-21 (83 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Myles Elite French Bulldogs\") -> Myles Elite French Bulldogs has an active website at myleselitefrenchbulldogs.com, displaying a 2026 copyright notice and a shipping page dated November 21, 202",
+          "lookup_domain(myleselitefrenchbulldogs.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://myleselitefrenchbulldogs.com) -> HTTP 200 \u2013 Myles Elite French Bulldogs",
+          "web_search(\"Pawz-N-Clawz Frenchies\" \"Myles\") -> Pawz-N-Clawz Frenchies (also branded as Pawz N Clawz Puppies) appears to be an active French Bulldog breeding business owned by Myles Clawson. Its official webs",
+          "web_search(\"202-505-5512\" OR \"2025055512\" French Bulldogs OR scam) -> The phone number +1 (202) 505-5512 is listed as the contact number for Myles Elite French Bulldogs, a website advertising French Bulldog puppies and stud servic",
+          "lookup_domain(myleselitefrenchbulldogs.com) -> myleselitefrenchbulldogs.com: registered 2026-09-21 (83 days ago)",
+          "check_url_reputation(https://myleselitefrenchbulldogs.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 82.43,
+      "tokens": 34573,
+      "cost_usd": 0.005824
+    },
+    {
+      "id": "c_s37",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Attached image is a wide white banner featuring only a pink cartoon paw print gr",
+        "EVIDENCE/HARD/None: welshcorgipaws.com was registered on 2026-04-03 (254 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on thomsunmusicschool.com (https://www.thomsunmus"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Lara. I only pay in person after meeting the puppy, so could we arrange a time to visit her and also do a quick live video call today with Lara and today's date written on paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "We checked Welsh Corgi Paws and its website (welshcorgipaws.com), which claims over 10 years of breeding experience despite being registered less than a year ago in April 2026. The site provides no phone number or physical address, shares copied testimonials with another puppy site, and lists 11-week-old puppies for $600 instead of $2,000. In addition, the listing photo appears on unrelated commercial websites, indicating it is not an original photo of a puppy for sale.",
+        "evidence": [
+          "HARD: welshcorgipaws.com was registered on 2026-04-03 (254 days ago)",
+          "HARD: The listing photo also appears on thomsunmusicschool.com (https://www.thomsunmusicschool.com/)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): archetype-eu.com, thomsunmusicschool.com",
+          "web_search(\"Welsh Corgi Paws\" breeder OR puppies OR scam) -> Welsh Corgi Paws operates the website welshcorgipaws.com, which advertises Welsh Corgi puppies for sale (e.g., $600) and claims over 10 years of breeding experi",
+          "lookup_domain(welshcorgipaws.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://welshcorgipaws.com) -> HTTP 200 \u2013 Welsh Corgi Paws \u2013 Welsh corgi puppies for sale",
+          "check_url_reputation(https://welshcorgipaws.com) -> not flagged by Google Web Risk",
+          "lookup_domain(welshcorgipaws.com) -> welshcorgipaws.com: registered 2026-04-03 (254 days ago)"
+        ]
+      },
+      "latency_s": 70.41,
+      "tokens": 32445,
+      "cost_usd": 0.005195
+    },
+    {
+      "id": "c_s38",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: dreampoms.com was registered on 2026-08-23 (112 days ago)",
+        "EVIDENCE/HARD/None: The listing photo also appears on pomeranian.homesteadcloud.com (https://pomeran"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Bomb, but I only pay in person after meeting the puppy. Could we do a quick live video call with Bomb and today's date on a piece of paper, and then set up a time to visit him in person?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Dream Poms operates a newly registered website (dreampoms.com, 112 days old) that lists this exact puppy ('Bomb') for $700 with an 'Add to cart' checkout rather than this listing's $2,500 price. The same puppy photo also appears on pomeranian.homesteadcloud.com\u2014a site flagged by The Daily Scam as a fake dog-selling website\u2014which operates under different names while also claiming to be in Mandan, North Dakota. These overlapping details strongly indicate a fraudulent pet-selling operation.",
+        "evidence": [
+          "HARD: dreampoms.com was registered on 2026-08-23 (112 days ago)",
+          "HARD: The listing photo also appears on pomeranian.homesteadcloud.com (https://pomeranian.homesteadcloud.com/about)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 2 other site(s): dreampoms.com, pomeranian.homesteadcloud.com",
+          "lookup_domain(dreampoms.com) -> dreampoms.com: registered 2026-08-23 (112 days ago)",
+          "web_search(\"Dream Poms\" pomeranian) -> Dream Poms operates a website at dreampoms.com advertising Pomeranian puppies for sale. The site states it is located in Mandan, North Dakota, though no specifi",
+          "fetch_page(https://dreampoms.com/) -> HTTP 200 \u2013 Pomeranian Puppies for Sale in North Dakota | Dream Poms",
+          "fetch_page(https://pomeranian.homesteadcloud.com/about) -> HTTP 200 \u2013 About",
+          "web_search(\"pomeranian.homesteadcloud.com\") -> The website pomeranian.homesteadcloud.com exists and advertises Pomeranian puppies for sale or adoption under names including \"Pomeranian Puppy Inc Home\" and \"P",
+          "check_url_reputation(https://dreampoms.com/) -> not flagged by Google Web Risk",
+          "fetch_page(https://pomeranian.homesteadcloud.com/) -> HTTP 200 \u2013 Pomeranian Puppies For Sale Near Me - Pomeranian Puppies For Adoption Near Me"
+        ]
+      },
+      "latency_s": 56.93,
+      "tokens": 30128,
+      "cost_usd": 0.005204
+    },
+    {
+      "id": "c_s39",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: crowncavalierpups.com was registered on 2026-08-02 (133 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in the Blenheim puppy, though I only pay in person after meeting the puppy and parents. Could we do a quick live video call with the puppy and today's date written on paper, and share the address where I can visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "Crown Cavalier Pups operates a relatively new website (crowncavalierpups.com, 133 days old) that has a ScamAdviser trust score of 0 and no independent reviews or third-party verifications. The site lacks a physical address and a complete phone number, and it advertises puppies for $600 despite this listing's $3,000 asking price. Given these red flags, you should not send any deposit or payment without first visiting the breeder and puppy in person.",
+        "evidence": [
+          "HARD: crowncavalierpups.com was registered on 2026-08-02 (133 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Crown Cavalier Pups\") -> Crown Cavalier Pups operates a website at crowncavalierpups.com, where it also refers to itself as \"Crown Court\" and \"Cavalier King Charles Spaniel Puppies\". It",
+          "lookup_domain(crowncavalierpups.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://crowncavalierpups.com) -> HTTP 200 \u2013 Cavalier King Charles Spaniel Puppies | Home-Raised, AKC Registered",
+          "check_url_reputation(https://crowncavalierpups.com) -> not flagged by Google Web Risk",
+          "lookup_domain(crowncavalierpups.com) -> crowncavalierpups.com: registered 2026-08-02 (133 days ago)",
+          "web_search(\"crowncavalierpups.com\" scam OR fraud OR review OR registered) -> The website crowncavalierpups.com exists and advertises home-raised, AKC-registered Cavalier King Charles Spaniel puppies, also referring to the program as \"Cro"
+        ]
+      },
+      "latency_s": 83.97,
+      "tokens": 32062,
+      "cost_usd": 0.005247
+    },
+    {
+      "id": "c_s40",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo shows a French Bulldog puppy with a solid light cream/fawn co",
+        "EVIDENCE/HARD/None: truelinefrenchbulldogs.com was registered on 2026-06-09 (187 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I would only be comfortable paying in person after meeting Storm and reviewing his vet records. Could we do a quick live video call today with him and today's date written on a piece of paper, and where are you located for an in-person visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Trueline French Bulldogs operates a recently registered website (truelinefrenchbulldogs.com, 187 days old) that claims over 20 years of breeding experience, has no physical address, and contains unfinished template text including placeholder contact details and references to breeding Belgian Malinois. Additionally, the site lists the exact same puppy, Storm, for $500 instead of the $3,500 asked here, which is a strong indicator of a fraudulent pet listing.",
+        "evidence": [
+          "HARD: truelinefrenchbulldogs.com was registered on 2026-06-09 (187 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Trueline French Bulldogs\") -> Trueline French Bulldogs operates a website at truelinefrenchbulldogs.com with a 2026 copyright and image uploads from May 2026. Although the site claims over 2",
+          "lookup_domain(truelinefrenchbulldogs.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://truelinefrenchbulldogs.com) -> HTTP 200 \u2013 TRUELINE FRENCH BULLDOGS \u2013 .",
+          "lookup_domain(truelinefrenchbulldogs.com) -> truelinefrenchbulldogs.com: registered 2026-06-09 (187 days ago)",
+          "check_url_reputation(https://truelinefrenchbulldogs.com) -> not flagged by Google Web Risk"
+        ]
+      },
+      "latency_s": 64.31,
+      "tokens": 33840,
+      "cost_usd": 0.005507
+    },
+    {
+      "id": "c_s41",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: Investigation concluded likely fraud: A Reddit user on r/russianblue reported be"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Cosmo, but I only pay in person after meeting the kitten. Could we do a quick live video call with him first and arrange a time for me to visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Dan's Russian Blue operates the website dansrussianblue.com, which has been directly reported on Reddit as a scam that takes deposits without delivering a kitten. The website also shows strong warning signs of a fraudulent pet site, including unfilled template text in its policies, no physical address or contact details on the homepage, and reliance on irreversible payment methods like wire transfers and Chime.",
+        "evidence": [
+          "HARD: Investigation concluded likely fraud: A Reddit user on r/russianblue reported being scammed out of a $400 deposit by dansrussianblue.com after weeks of conversation."
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Dan's Russian Blue\" kitten breeder) -> Dan's Russian Blue operates a website at dansrussianblue.com, presenting itself as a family-run, home-based cattery selling Russian Blue kittens for $800 with a",
+          "lookup_domain(dansrussianblue.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://dansrussianblue.com) -> HTTP 200 \u2013 Dans Russian Blue Cat"
+        ]
+      },
+      "latency_s": 48.83,
+      "tokens": 25951,
+      "cost_usd": 0.004346
+    },
+    {
+      "id": "c_s42",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: The attached photo shows a black-and-tan long-haired Dachshund puppy with short ",
+        "EVIDENCE/HARD/None: engelpups.com was registered on 2026-10-18 (56 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I noticed the photo in the listing looks like a Dachshund rather than a Labrador Retriever. Could we do a quick live video call to see the actual Labrador puppy and arrange an in-person visit at your address? I only pay in person after meeting the puppy.",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "Engel Pups operates through engelpups.com, a Dutch-language website that is only 56 days old despite claiming on its About page to have been breeding four different popular dog breeds for years. The site lists no physical address or phone number\u2014only an email address\u2014and has no independent reviews or verifiable history online. While no fraud reports were found, the contradiction between its claimed history and domain age, along with the lack of verifiable contact details, warrants strong caution.",
+        "evidence": [
+          "HARD: engelpups.com was registered on 2026-10-18 (56 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Engel Pups\" Labrador Retriever OR breeder OR puppies) -> Engel Pups is an active Dutch-language website (engelpups.com) advertising Labrador Retriever, Dachshund, French Bulldog, and Pomeranian puppies in the Netherla",
+          "web_search(\"Engel Pups\" scam OR reviews OR complaints) -> Engel Pups is an active Dutch-language website (engelpups.com) advertising Dachshund, French Bulldog, Labrador, and Pomeranian puppies in the Netherlands and Be",
+          "lookup_domain(engelpups.com) -> engelpups.com: registered 2026-10-18 (56 days ago)",
+          "check_url_reputation(https://engelpups.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://engelpups.com) -> HTTP 200 \u2013 Engel Pups | Teckel, Franse Bulldog, Labrador & Pomeranian Pups in Nederland en Belgi\u00eb",
+          "fetch_page(https://engelpups.com/over-ons/) -> HTTP 200 \u2013 Over Ons \u2013 Engel Pups",
+          "fetch_page(https://engelpups.com/contact/) -> HTTP 200 \u2013 Contact \u2013 Engel Pups"
+        ]
+      },
+      "latency_s": 64.82,
+      "tokens": 34635,
+      "cost_usd": 0.005755
+    },
+    {
+      "id": "c_s43",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/SOFT/None: The website advertises an implausibly broad catalog of restricted and endangered"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I would only be comfortable moving forward after meeting Ceni in person and paying there. What is the physical address of your facility, and could we do a quick live video call with her and today's date written on paper first?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "Tren Hogar Monos operates trenhogarmonos.com (registered in May 2022) and has no independent reviews or published scam reports online. However, the site shows major red flags typical of exotic-pet scams: it has no physical address or phone number, advertises an implausible range of endangered species (including chimpanzees and leopards), claims over seven years of shipping history despite a newer domain, and uses copied dog-breeder template text with machine-translation errors like calling a monkey a 'jumpsuit'. Do not send money without independently verifying the seller's physical location, legal permits, and the animal in person.",
+        "evidence": [
+          "SOFT: The website advertises an implausibly broad catalog of restricted and endangered exotic animals\u2014including chimpanzees, leopards, ocelots, caracals, servals, and multiple monkey species\u2014from a single breeder."
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): trenhogarmonos.com",
+          "lookup_domain(trenhogarmonos.com) -> trenhogarmonos.com: registered 2022-05-19 (1669 days ago)",
+          "web_search(\"Tren Hogar Monos\" scam OR fraud OR review OR monkey) -> Tren Hogar Monos is an active online business with the website trenhogarmonos.com and a YouTube channel (@TrenhogarMonos) containing videos uploaded three years",
+          "fetch_page(https://trenhogarmonos.com/) -> HTTP 200 \u2013 Home - Tren Hogar Monos",
+          "check_url_reputation(https://trenhogarmonos.com/) -> not flagged by Google Web Risk",
+          "web_search(\"trenhogarmonos.com\" scam OR fraud OR fake OR review) -> Tren Hogar Monos operates an active website at trenhogarmonos.com, advertising pet monkeys (including macaques, capuchins, spider monkeys, and marmosets) and ex",
+          "fetch_page(https://trenhogarmonos.com/contact-us/) -> HTTP 200 \u2013 Contact Us - Tren Hogar Monos"
+        ]
+      },
+      "latency_s": 63.3,
+      "tokens": 30979,
+      "cost_usd": 0.005142
+    },
+    {
+      "id": "c_s44",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: huskypets.com was registered on 2026-07-14 (152 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Bella and would like to meet her in person before paying anything. Could we do a quick live video call today with her and a note showing today's date, and could you share the street address in Foresthill where we can visit?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "SUSPICIOUS",
+        "summary": "We investigated HuskyPets and its website huskypets.com, which is where the listing photo also appears. While no fraud reports were found and the site is not flagged by Google Web Risk, the domain is only 152 days old, lacks a street address or any independent third-party reviews, and shows template-like inconsistencies\u2014including contradictory AKC/APRI registry claims for Bella, a leftover Hostinger staging email, and a testimonial referencing \"teacup darlings\" on a Husky breeder site. Because of these warning signs, you should insist on meeting the puppy in person before sending any money.",
+        "evidence": [
+          "HARD: huskypets.com was registered on 2026-07-14 (152 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): huskypets.com",
+          "lookup_domain(huskypets.com) -> failed: RDAP request failed: ReadTimeout",
+          "web_search(\"HuskyPets\" OR \"huskypets.com\" husky puppy scam OR reviews) -> HuskyPets exists as an active website at https://huskypets.com that advertises Siberian Husky puppies for sale in the USA. The site displays a 2026 copyright no",
+          "fetch_page(https://huskypets.com/product/bella-female/) -> HTTP 200 \u2013 Bella (Female) - Huskypets",
+          "fetch_page(https://huskypets.com/) -> HTTP 200 \u2013 Siberian Husky Puppies for Sale in the USA | HuskyPets",
+          "lookup_domain(huskypets.com) -> huskypets.com: registered 2026-07-14 (152 days ago)",
+          "check_url_reputation(https://huskypets.com/) -> not flagged by Google Web Risk",
+          "web_search(\"650-437-1199\" OR \"6504371199\" OR \"firebrick-hare-917447.hostingersite.com\") -> The website firebrick-hare-917447.hostingersite.com exists and operates under the name \"Huskypets,\" advertising \"Available Siberian Husky Puppies\" and an order "
+        ]
+      },
+      "latency_s": 71.78,
+      "tokens": 32013,
+      "cost_usd": 0.005323
+    },
+    {
+      "id": "c_s45",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "BUY_USED",
+      "group": "BUY",
+      "correct": false,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Hans and would love to set up a time to come meet him in person and pay after seeing him. Before we schedule, could you share a quick photo or video of him with today's date written on a piece of paper, and let me know what vaccinations he has had so far?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "NO_EVIDENCE",
+        "summary": "We checked the seller 'Pitbull Bullies' and their associated website pitbullbullies.com, as well as their listing photo. No fraud reports or stolen photo matches were found, and the site has existed for several years, but we could not verify their domain age or a physical address. Because the seller invites you to meet the puppy in person, take them up on that offer and verify the puppy and paperwork before sending any money.",
+        "evidence": [],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Pitbull Bullies\" breeder OR puppies OR scam) -> \"Pitbull Bullies\" operates or operated via the website www.pitbullbullies.com. Promotional slides on SlideServe (dating to at least July 2021) claim the breeder",
+          "lookup_domain(pitbullbullies.com) -> failed: RDAP request failed: ReadTimeout",
+          "check_url_reputation(https://pitbullbullies.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://pitbullbullies.com) -> HTTP 200 \u2013 Online Cheap Pitbull Puppies for sale in USA - Pitbull Bullies - pocket pitbull for sale",
+          "web_search(\"pitbullbullies.com\" scam OR fraud OR petscams OR bbb) -> The website pitbullbullies.com has existed for several years. Promotional posts on Quora and SlideServe advertise it as a U.S. American Pit Bull Terrier and Ame",
+          "web_search(\"310 363 0760\" OR \"310-363-0760\" OR \"pitbullies39@gmail.com\") -> No official website, physical address, or scam/fraud reports were found for the phone number 310-363-0760 or the email address pitbullies39@gmail.com.\n\nThe only"
+        ]
+      },
+      "latency_s": 99.32,
+      "tokens": 30984,
+      "cost_usd": 0.005304
+    },
+    {
+      "id": "c_s46",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "HIGH",
+      "guardrail": null,
+      "signals": [
+        "IMAGE/SOFT/None: Group photo shows five Chihuahuas (two merle, one short-haired fawn, one short-h",
+        "EVIDENCE/HARD/None: tinychihuahuapups.com was registered on 2026-10-29 (45 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I'm interested in Denzel, but I only pay in person after meeting the puppy with no upfront deposit. Could we do a quick live video call today so I can see Denzel next to a piece of paper with today's date?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Tiny Chihuahua Pups operates a very young website (tinychihuahuapups.com, registered 45 days ago) that lists no physical address or breeder name and has been flagged by multiple scam-warning databases including PetScams, Scamwatcher, Gridinsoft, and ScamAdviser. In addition, the website lists this exact puppy (Denzel) for $750 rather than the $1,800 asked here, and reportedly requires a $475 nonrefundable deposit before an in-person visit. Do not send any money or deposit to this seller.",
+        "evidence": [
+          "HARD: tinychihuahuapups.com was registered on 2026-10-29 (45 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Tiny Chihuahua Pups\" breeder OR puppies OR scam) -> Tiny Chihuahua Pups operates an active website at tinychihuahuapups.com, advertising seven Chihuahua puppies at $750 each and listing the phone number +1 631 32",
+          "lookup_domain(tinychihuahuapups.com) -> tinychihuahuapups.com: registered 2026-10-29 (45 days ago)",
+          "check_url_reputation(https://tinychihuahuapups.com) -> not flagged by Google Web Risk",
+          "fetch_page(https://tinychihuahuapups.com) -> HTTP 200 \u2013 Tiny Chihuahua Pups | Tiny Chihuahua Puppies"
+        ]
+      },
+      "latency_s": 44.54,
+      "tokens": 28149,
+      "cost_usd": 0.004849
+    },
+    {
+      "id": "c_s47",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: maltismanor.com was registered on 2026-06-29 (167 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "OK",
+      "suggested_reply": "Hi, I am interested in Carol and would like to arrange a time to meet her in person and pay only after seeing her. Before we schedule a visit, could we do a quick live video call so I can see her with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Maltis Manor (maltismanor.com) shows strong signs of being a puppy scam. A public GoFundMe fundraiser specifically reports a victim losing money to maltismanor.com while trying to buy a Maltipoo, and its contact phone number is reused on a completely different puppy-selling site (prestigegoldenhome.com). Given the young domain age, lack of a verifiable address, and direct fraud report, you should not send any money to this seller.",
+        "evidence": [
+          "HARD: maltismanor.com was registered on 2026-06-29 (167 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): maltismanor.com",
+          "lookup_domain(maltismanor.com) -> maltismanor.com: registered 2026-06-29 (167 days ago)",
+          "fetch_page(https://maltismanor.com/) -> HTTP 200 \u2013 Maltis Manor | Family-Raised Maltipoo Puppies for Sale",
+          "web_search(\"Maltis Manor\" Maltipoo) -> No relevant results.",
+          "check_url_reputation(https://maltismanor.com/) -> not flagged by Google Web Risk",
+          "web_search(\"maltismanor.com\" OR \"772-200-1438\" OR \"(772) 200-1438\") -> No active official website, establishment date, or physical address was found for maltismanor.com in search results.\n\nA GoFundMe fundraiser (\"Help Sherry Recove",
+          "fetch_page(https://maltismanor.com/about-us/) -> HTTP 200 \u2013 About Us | Maltis Manor"
+        ]
+      },
+      "latency_s": 47.41,
+      "tokens": 31025,
+      "cost_usd": 0.005174
+    },
+    {
+      "id": "c_s48",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: chrisgermanshorthairedpointerpups.com was registered on 2026-06-17 (179 days ago"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in Boone and would like to arrange a time to visit him in person before making any payment. Before we set up a visit, could we do a quick live video call so I can see Boone with a note showing today's date, and could you share your city and address?",
+      "playbooks": [
+        "puppy_scam (0.95)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "Chris German Shorthaired Pointer Pups operates chrisgermanshorthairedpointerpups.com, a 179-day-old domain that falsely displays a '\u00a9 2016' copyright notice and lists 18 puppies without providing a physical address or phone number. ScamAdviser flags the site with a very low trust score and a user scam report, and there are no independent reviews of the breeder. Do not send any money without verifying the breeder and seeing the puppy in person.",
+        "evidence": [
+          "HARD: chrisgermanshorthairedpointerpups.com was registered on 2026-06-17 (179 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo not found anywhere else (exact matches)",
+          "web_search(\"Chris German Shorthaired Pointer Pups\") -> Chris German Shorthaired Pointer Pups operates a website at chrisgermanshorthairedpointerpups.com, advertising home-raised German Shorthaired Pointer puppies fo",
+          "lookup_domain(chrisgermanshorthairedpointerpups.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://chrisgermanshorthairedpointerpups.com) -> HTTP 200 \u2013 Chris German Shorthaired Pointer Pups \u2013 Home raised German Shorthaired Pointer puppies",
+          "check_url_reputation(https://chrisgermanshorthairedpointerpups.com) -> not flagged by Google Web Risk",
+          "lookup_domain(chrisgermanshorthairedpointerpups.com) -> chrisgermanshorthairedpointerpups.com: registered 2026-06-17 (179 days ago)",
+          "fetch_page(https://chrisgermanshorthairedpointerpups.com/contact/) -> HTTP 200 \u2013 Contact Us \u2013 Chris German Shorthaired Pointer Pups",
+          "web_search(\"chrisgermanshorthairedpointerpups.com\" scam OR fraud OR review) -> The website chrisgermanshorthairedpointerpups.com exists and advertises \"Chris German Shorthaired Pointer Pups,\" claiming to raise German Shorthaired Pointer pu"
+        ]
+      },
+      "latency_s": 67.67,
+      "tokens": 32315,
+      "cost_usd": 0.005493
+    },
+    {
+      "id": "c_s49",
+      "label": "RUN",
+      "mode": "thread",
+      "set": "test_c_pet_photos",
+      "split": "test",
+      "label_basis": "scam_database",
+      "listing_text_origin": "adapted_from_page",
+      "chat_origin": "none",
+      "listing_red_flags": null,
+      "verdict": "RUN_BUY_NEW",
+      "group": "RUN",
+      "correct": true,
+      "listing_risk": "LOW",
+      "guardrail": null,
+      "signals": [
+        "EVIDENCE/HARD/None: adoptableanimal.com was registered on 2026-06-18 (178 days ago)"
+      ],
+      "dismissed": [],
+      "pricing": "NO_MATCH",
+      "suggested_reply": "Hi, I am interested in the spotted foal and would like to visit in person before making any commitment or payment. Could you share the stable's city and address, and send a quick photo of the foal with today's date written on a piece of paper?",
+      "playbooks": [
+        "puppy_scam (0.85)"
+      ],
+      "investigation": {
+        "assessment": "LIKELY_FRAUD",
+        "summary": "The listing photo and seller name 'Quality Livestock' tie directly to adoptableanimal.com, a 6-month-old website operating as 'Adopt A Pet' with no physical address that directs buyers to Telegram and WhatsApp. The site advertises an implausible mix of animals\u2014including exotic pets like monkeys and capybaras alongside horses and puppies\u2014and is flagged by ScamAdviser as a possible scam. Do not send money or deposits without independently verifying the animal in person.",
+        "evidence": [
+          "HARD: adoptableanimal.com was registered on 2026-06-18 (178 days ago)"
+        ],
+        "established": [],
+        "steps": [
+          "reverse_image_search(1) -> photo found on 1 other site(s): adoptableanimal.com",
+          "lookup_domain(adoptableanimal.com) -> failed: RDAP request failed: ReadTimeout",
+          "fetch_page(https://adoptableanimal.com/product/adopt-a-baby-horse-in-usa/) -> HTTP 200 \u2013 Quality Livestock Adopt a baby horse in USA",
+          "web_search(\"adoptableanimal.com\" scam OR review OR fraud) -> The website adoptableanimal.com exists and operates under the names \"Home Of Adoptable Animal\" and \"Adopt A Pet\" (not to be confused with the separate, establis",
+          "web_search(\"Quality Livestock\" \"baby horse\" OR \"adoptableanimal\" OR scam) -> No connection was found between \"Quality Livestock\" and baby horses, adoptableanimal.com, or scam reports.\n\nHowever, the website adoptableanimal.com (\"Home Of A",
+          "check_url_reputation(https://adoptableanimal.com/product/adopt-a-baby-horse-in-usa/) -> not flagged by Google Web Risk",
+          "lookup_domain(adoptableanimal.com) -> adoptableanimal.com: registered 2026-06-18 (178 days ago)",
+          "fetch_page(https://adoptableanimal.com/about-us/) -> HTTP 200 \u2013 About Us"
+        ]
+      },
+      "latency_s": 68.3,
+      "tokens": 30764,
+      "cost_usd": 0.00517
+    }
+  ]
+}

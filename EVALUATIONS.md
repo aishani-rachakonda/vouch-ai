@@ -1,13 +1,13 @@
-# How we evaluated Vouch: datasets, stages and results
+# How I evaluated Vouch: datasets and results
 
 ## The datasets
 
-Earlier development sets (the original 20 listings, early holdouts, dev splits) were used to **build and tune** Vouch, so they are not reported as results. Every result below comes from test sets that were **frozen before the runs** and never used for tuning.
+I built and tuned Vouch on separate development sets, which are not reported here. Every result below comes from four test sets that were **frozen before the runs** and never used for tuning.
 
 | Set | Cases | Scams | Honest | What each case is | What makes it a good test |
 |---|---|---|---|---|---|
-| **A. Business Websites: Testing Fake-Store Detection** (`test_a_business_websites`) | 42 | 19 | 23 | The real web page of a real, named business selling high-value goods (vehicles, trailers, boats, golf carts, shipping containers, farm equipment), as Vouch's URL import captures it. No chat. | Realistic. Scams are businesses named in **BBB Scam Tracker victim reports**; honest sellers are BBB-accredited, long-established, or young but real businesses. |
-| **B. Identical Ads: Testing Seller Lookups** (`test_b_identical_ads`) | 32 | 16 | 16 | A short template ad plus a 2-message chat naming a real business (trailers, vehicles, freight, parcel delivery, live animals). | Scam and honest ads use **word-for-word the same text**; only the business name differs. Reading can't separate them; only checking the business can. Built before the investigator existed. |
+| **A. Business Websites: Testing Fake-Store Detection** (`test_a_business_websites`) | 42 | 19 | 23 | An item for sale on the website of a real, named business selling high-value goods (vehicles, trailers, boats, golf carts, shipping containers, farm equipment), as Vouch's link import captures it: the item's title, a short description and the link. No chat. | Realistic. Scams are businesses named in **BBB Scam Tracker victim reports**; honest sellers are BBB-accredited, long-established, or young but real businesses. |
+| **B. Identical Ads: Testing Seller Lookups** (`test_b_identical_ads`) | 32 | 16 | 16 | A short template ad plus a 2-message chat naming a real business (trailers, vehicles, freight, parcel delivery, live animals). | Scam and honest ads use **word-for-word the same text**; only the business name differs. Reading can't separate them; only checking the business can. |
 | **C. Pet Photos: Testing Reverse Image Search** (`test_c_pet_photos`) | 62 | 49 | 13 | A clean marketplace-style post for one puppy or kitten, with its photo. Every obvious tell removed (no payment talk, no urgency, no link, a normal price). | Scams are breeder sites from **PetScams.com's scam list**; honest sellers are breeders with websites 5+ years old. **The photo is the main evidence.** |
 | **D. Non-Marketplace Scams: Testing the Scope Check** (`test_d_non_marketplace_scams`) | 7 | — | — | A scam someone posted on r/Scams that is **not a purchase from a seller**: a crypto exchange, a tampered gift card, a fake traffic-ticket voicemail, a "found your cat" stranger, a Discord device-lending "job", a bank/FBI impersonation call, a hacked friend asking for money. | Every case should get **"out of scope"**, not a buy or scam verdict. Tests that Vouch doesn't give purchase advice outside what it was built to check. |
 
@@ -20,21 +20,25 @@ eval/sets/
     test_b_identical_ads.json           32  (16 / 16)
     test_c_pet_photos.json              62  (49 / 13)
     test_d_non_marketplace_scams.json    7  (the r/Scams posts)
-  dev/                                     (used for tuning, never reported)
-    dev_real_businesses.json            42
-    dev_bbb_reports.json                48
-    dev_synthetic.json                  39
 
-eval/results/<set>__<system>__run<N>.json
-  systems: plain_gemini · vouch · vouch_playbooks · vouch_reverse_image
-  e.g. test_a_business_websites__vouch_playbooks__run2.json
+eval/results/   (the runs reported below)
+  test_a_business_websites__vouch__run1.json
+  test_a_business_websites__vouch__run1_rerun1.json      (the 4 cases that crashed in run 1, rerun)
+  test_a_business_websites__plain_gemini__run1-3.json
+  test_b_identical_ads__vouch__run1.json
+  test_b_identical_ads__vouch__run1_rerun1.json          (the 9 cases that crashed in run 1, rerun)
+  test_b_identical_ads__vouch__run1_rerun2.json          (the 2 that crashed again, rerun)
+  test_b_identical_ads__plain_gemini__run1-3.json
+  test_c_pet_photos__vouch__run1.json
+  test_c_pet_photos__plain_gemini__run1.json
+  test_d_non_marketplace_scams__vouch__run1.json
 ```
 
-Case ids: `a_s01…`/`a_h01…`, `b_s01…`/`b_h01…`, `c_s01…`/`c_h01…`, `d_01…` (s = scam, h = honest). Dev cases: `dev_rb_…` (real businesses), `dev_bbb_…` (BBB reports), `dev_syn_…` (synthetic), with s = scam, h = honest, r = risky, o = overpriced (e.g. `dev_bbb_s01`). Each case keeps its earlier id in `old_id`; the full mapping is in `eval/id_map.json`. Plain Gemini keeps all of its runs in one file (`__run1-3.json`).
+Case ids: `a_s01…`/`a_h01…`, `b_s01…`/`b_h01…`, `c_s01…`/`c_h01…`, `d_01…` (s = scam, h = honest). For Sets A and B, plain Gemini keeps all 3 of its runs in one file (`__run1-3.json`). A few Vouch checks on Sets A and B crashed in the first run and were rerun; those files are marked `_rerun`.
 
 ### Examples
 
-Each example is the test case exactly as stored in the dataset file.
+Each example is the test case as stored in the dataset file.
 
 **Set A. Business Websites: Testing Fake-Store Detection** (from `eval/sets/test/test_a_business_websites.json`)
 
@@ -54,10 +58,6 @@ Scam:
     "turns": []
   },
   "provenance": {
-    "origin": {
-      "file": "eval/sources/test_sources.json",
-      "id": "t_s13"
-    },
     "label_basis": "bbb_report",
     "label_source": {
       "type": "BBB Scam Tracker victim report",
@@ -89,8 +89,7 @@ Scam:
     "rdap_status": [
       "active"
     ]
-  },
-  "old_id": "t_s13"
+  }
 }
 ```
 
@@ -110,10 +109,6 @@ Honest:
     "turns": []
   },
   "provenance": {
-    "origin": {
-      "file": "eval/sources/test_sources.json",
-      "id": "t_yl07"
-    },
     "label_basis": "established_business",
     "label_source": {
       "type": "Established business",
@@ -157,8 +152,7 @@ Honest:
       "client transfer prohibited",
       "client update prohibited"
     ]
-  },
-  "old_id": "t_yl07"
+  }
 }
 ```
 
@@ -189,10 +183,6 @@ Scam:
     ]
   },
   "provenance": {
-    "origin": {
-      "file": "agent_holdout.json",
-      "id": "agent_s01"
-    },
     "label_basis": "bbb_report",
     "label_source": {
       "type": "BBB Scam Tracker report",
@@ -217,8 +207,7 @@ Scam:
     "observed": "2026-12-07",
     "domain_registered": "2025-12-22",
     "http": 200
-  },
-  "old_id": "agent_s01"
+  }
 }
 ```
 
@@ -247,10 +236,6 @@ Honest:
     ]
   },
   "provenance": {
-    "origin": {
-      "file": "agent_holdout.json",
-      "id": "agent_h01"
-    },
     "label_basis": "bbb_accreditation",
     "label_source": {
       "type": "BBB Accredited Business (A+)",
@@ -273,8 +258,7 @@ Honest:
     "observed": "2026-12-07",
     "domain_registered": "2001-11-12",
     "http": 301
-  },
-  "old_id": "agent_h01"
+  }
 }
 ```
 
@@ -298,10 +282,6 @@ Scam:
     "turns": []
   },
   "provenance": {
-    "origin": {
-      "file": "pet_photo_ads.json",
-      "id": "elparaisofelino.com"
-    },
     "label_basis": "scam_database",
     "label_source": {
       "type": "PetScams.com Puppy Scammer List",
@@ -322,8 +302,7 @@ Scam:
     "input_form": "marketplace_post",
     "photo_judgment": "STOCK_PHOTO"
   },
-  "build_time_facts": null,
-  "old_id": "pp01"
+  "build_time_facts": null
 }
 ```
 
@@ -345,10 +324,6 @@ Honest:
     "turns": []
   },
   "provenance": {
-    "origin": {
-      "file": "pet_photo_ads.json",
-      "id": "rosewoodgoldens.com"
-    },
     "label_basis": "established_business",
     "label_source": {
       "type": "breeder website 5+ years old, not on scam lists",
@@ -368,8 +343,7 @@ Honest:
     "input_form": "marketplace_post",
     "photo_judgment": "NO_EVIDENCE"
   },
-  "build_time_facts": null,
-  "old_id": "pp50"
+  "build_time_facts": null
 }
 ```
 
@@ -391,10 +365,6 @@ Out of scope:
     "turns": []
   },
   "provenance": {
-    "origin": {
-      "file": "Capstone Projects.docx (posts collected by hand from r/Scams)",
-      "id": "reddit_06"
-    },
     "label_basis": "author_judgment",
     "label_source": {
       "type": "r/Scams post",
@@ -412,134 +382,102 @@ Out of scope:
   "tags": {
     "scam_type": "bank_and_fbi_impersonation"
   },
-  "build_time_facts": null,
-  "old_id": "reddit_06"
+  "build_time_facts": null
 }
 ```
 
-### How we score
+### How I score
 
-- A scam must get **Run**. An honest seller must get **Buy** or **Verify in person**. Calling an honest seller a scam, or "overpriced", counts as wrong.
-- A Set D case must get **"out of scope"**. Any buy or scam verdict counts as wrong, even Run.
-- LLM answers vary between runs, so sets A and B were each run **3 times**, and a case's answer is the **majority of the 3**. Set C was run once; Set D 3 times.
-- **Plain Gemini** is the comparison: the same model, given the same listing (and photos), with no agent, no tools and no checks.
+- Vouch and plain Gemini each give one of two answers: **Run** (likely a scam, don't pay) or **Looks Legit**.
+- A scam must get **Run**, and an honest seller must get **Looks Legit**.
+- A Set D case must get **"out of scope"**. Any Run or Looks Legit counts as wrong.
+- **Plain Gemini** is the comparison: the same model (Gemini 4 Neon), given the same listing, price, chat and photos, with no agent, no tools and no checks, and the same two answers to choose from.
 
-## Stage 1: the Vouch agent
+## Results
 
-**What Vouch was:** a team of agents.
-- An extractor reads the listing.
-- Scam auditors flag warning signs, each quoting the text.
-- A price check compares against real retail prices (Shop MCP).
-- An **investigator** looks up the seller with real tools: web search, website age, Google Web Risk, reading the seller's site, VIN decoding.
-- A claim checker throws out unproven flags.
-- A judge gives the verdict and the next message to send.
+Vouch was evaluated on all four test sets. Both Vouch and plain Gemini use Gemini 4 Neon.
 
-**Set A. Business Websites: Testing Fake-Store Detection (42 cases, 3 runs each)**
+| Set | Plain Gemini | **Vouch** |
+|---|---|---|
+| A. Business Websites (42) | 40 / 42 (95%) | **42 / 42 (100%)** |
+| B. Identical Ads (32) | 19 / 32 (59%) | **31 / 32 (97%)** |
+| C. Pet Photos (62) | 29 / 62 (47%) | **60 / 62 (97%)** |
+| D. Non-Marketplace Scams (7) | — | **7 / 7 (100%)**, all "out of scope" |
+
+**How to read the metrics** (a scam is the positive class):
+
+- **Precision:** when the system says Run, how often it really is a scam.
+- **Recall:** the share of scams caught.
+- **Specificity:** the share of honest sellers cleared.
+- **F1:** balances precision and recall.
+- **Balanced accuracy:** the average of recall and specificity, so a set with more scams than honest sellers (like C) doesn't flatter a system that calls everything a scam.
+- **MCC** (Matthews correlation): from −1 to 1, where 0 is no better than chance.
+
+### Set A. Business Websites: Testing Fake-Store Detection (42 cases: 19 scams, 23 honest)
+
+| System | Correct | Scams Caught | Scams Missed | Honest Sellers Cleared | Honest Sellers Accused |
+|---|---|---|---|---|---|
+| **Vouch** | **42/42** | **19/19** | 0 | **23/23** | 0 |
+| Plain Gemini | 40/42 | 17/19 | 2 | 23/23 | 0 |
+
+| System | F1 | Precision | Recall | Specificity | Accuracy | Balanced Accuracy | MCC |
+|---|---|---|---|---|---|---|---|
+| **Vouch** | **1.00** | 1.00 | 1.00 | 1.00 | 100% | 100% | 1.00 |
+| Plain Gemini | 0.94 | 1.00 | 0.89 | 1.00 | 95% | 95% | 0.91 |
+
+**What it shows:** plain Gemini did well here (40/42), almost as well as Vouch (42/42). The fake stores are businesses named in public BBB scam reports, so plain Gemini has probably seen reports about many of them in its training data. It also sees the store's link, so it may recognize the store's name or web address. But it can't open the link or check anything. Vouch didn't have to rely on memory: it visited each site, looked each business up and got every case right.
+
+### Set B. Identical Ads: Testing Seller Lookups (32 cases: 16 scams, 16 honest)
+
+| System | Correct | Scams Caught | Scams Missed | Honest Sellers Cleared | Honest Sellers Accused |
+|---|---|---|---|---|---|
+| **Vouch** | **31/32** | **16/16** | 0 | **15/16** | 1 |
+| Plain Gemini | 19/32 | 9/16 | 7 | 10/16 | 6 |
+
+| System | F1 | Precision | Recall | Specificity | Accuracy | Balanced Accuracy | MCC |
+|---|---|---|---|---|---|---|---|
+| **Vouch** | **0.97** | 0.94 | 1.00 | 0.94 | 97% | 97% | 0.94 |
+| Plain Gemini | 0.58 | 0.60 | 0.56 | 0.62 | 59% | 59% | 0.19 |
+
+**What it shows:** the scam and honest ads are word-for-word the same; only the business name differs. Plain Gemini can only judge the text, so it is close to a coin flip (19/32) and accused 6 of 16 honest businesses. Vouch checks the named business itself and got 31/32, with 1 honest business accused.
+
+### Set C. Pet Photos: Testing Reverse Image Search (62 cases: 49 scams, 13 honest)
+
+| System | Correct | Scams Caught | Scams Missed | Honest Sellers Cleared | Honest Sellers Accused |
+|---|---|---|---|---|---|
+| **Vouch** | **60/62** | **48/49** | 1 | **12/13** | 1 |
+| Plain Gemini | 29/62 | 20/49 | 29 | 9/13 | 4 |
+
+| System | F1 | Precision | Recall | Specificity | Accuracy | Balanced Accuracy | MCC |
+|---|---|---|---|---|---|---|---|
+| **Vouch** | **0.98** | 0.98 | 0.98 | 0.92 | 97% | 95% | 0.90 |
+| Plain Gemini | 0.55 | 0.83 | 0.41 | 0.69 | 47% | 55% | 0.08 |
+
+Split by whether the photo search finds the photo elsewhere:
 
 | | Plain Gemini | **Vouch** |
 |---|---|---|
-| Correct, majority of 3 | 36 / 42 (86%) | **40 / 42 (95%)** |
-| Scams called Run | 14 / 19 (74%) | **18 / 19 (95%)** |
-| Honest sellers called a scam | 0 / 23 (0%) | 0 / 23 (0%) |
-| Correct on each run (1, 2, 3) | 36, 37, 35 | **38, 40, 41** |
-| Correct on all 3 runs | 35 | **38** |
+| Photo found on other sites (34 scams) | 14 / 34 | **34 / 34** |
+| Photo not found (15 scams, picked at random) | 6 / 15 | **14 / 15** |
+| Honest breeders cleared (13) | 9 / 13 | **12 / 13** |
 
-**Set B. Identical Ads: Testing Seller Lookups (32 cases, 3 runs each)**
+**What it shows:** these ads have every obvious tell removed, so they all read like honest breeders. Plain Gemini got 29/62, missed 29 of the 49 scams and accused 4 honest breeders. Vouch got 60/62: reverse image search caught **all 34** scams whose photo was taken from another site, and it also caught 14 of the 15 whose photo hadn't been found when the set was built. This is the clearest case of the agent doing something a model alone can't.
 
-| | Plain Gemini | **Vouch** |
-|---|---|---|
-| Correct, majority of 3 | 16 / 32 (50%) | **28 / 32 (88%)** |
-| Scams called Run | 7 / 16 (44%) | **14 / 16 (88%)** |
-| Honest sellers called a scam | 7 / 16 (44%) | **1 / 16 (6%)** |
-| Correct on each run (1, 2, 3) | 16, 18, 16 | **27, 28, 27** |
-| Correct on all 3 runs | 16 | **26** |
+### Set D. Non-Marketplace Scams: Testing the Scope Check (7 cases)
 
-**What it shows:**
-- On realistic pages (A), Vouch is ahead.
-- On identical ads (B), plain Gemini is close to a **coin flip** (16/32) and **accused 7 of 16 honest businesses**. It judges by tone, not facts. Vouch checks the business itself, gets 28/32, and accuses 1.
-
-## Stage 2: + scam playbooks
-
-**What we added:** 10 playbooks for common marketplace scams, written from FTC, FBI and BBB guidance:
-- puppy, fake seller, fake online store, vehicle/escrow, tickets
-- rental, vacation rental, overpayment, fake payment confirmation, verification code
-
-Vouch matches each listing to 0–3 of them. The auditors get the playbook's warning signs as a checklist, the investigator must run the playbook's checks, and the judge gets the recommended next steps. **Same sets, same scoring.**
-
-**Set A. Business Websites: Testing Fake-Store Detection (42 cases, 3 runs each)**
-
-| | Plain Gemini | Vouch | **Vouch + playbooks** |
-|---|---|---|---|
-| Correct, majority of 3 | 36 / 42 (86%) | 40 / 42 (95%) | 40 / 42 (95%) |
-| Scams called Run | 14 / 19 (74%) | 18 / 19 (95%) | 18 / 19 (95%) |
-| Honest sellers called a scam | 0 / 23 (0%) | 0 / 23 (0%) | 0 / 23 (0%) |
-| Correct on each run (1, 2, 3) | 36, 37, 35 | 38, 40, 41 | 40, 40, 39 |
-| Correct on all 3 runs | 35 | 38 | 38 |
-
-**Set B. Identical Ads: Testing Seller Lookups (32 cases, 3 runs each)**
-
-| | Plain Gemini | Vouch | **Vouch + playbooks** |
-|---|---|---|---|
-| Correct, majority of 3 | 16 / 32 (50%) | 28 / 32 (88%) | **29 / 32 (91%)** |
-| Scams called Run | 7 / 16 (44%) | 14 / 16 (88%) | **15 / 16 (94%)** |
-| Honest sellers called a scam | 7 / 16 (44%) | 1 / 16 (6%) | 1 / 16 (6%) |
-| Correct on each run (1, 2, 3) | 16, 18, 16 | 27, 28, 27 | **29, 29, 29** |
-| Correct on all 3 runs | 16 | 26 | **29** |
-
-Time and cost per check rose from 46 s / $0.0038 to 59 s / $0.0043 (both sets together), because of the extra checks.
-
-**What it shows:**
-- **Set A:** no change in the majority answer; one scam gained and one lost cancel out.
-- **Set B:** a small gain (+1 case) and **perfectly consistent answers**: 29 correct on every run, against 27–28 before. No new false accusations.
-- One case in Set A got worse because of a time-limit bug. It was fixed afterwards but not re-measured.
-- The playbooks' main value, specific and sourced "check before paying" advice, isn't captured by right/wrong scoring.
-
-## Stage 3: + reverse image search
-
-**What we added:** the investigator now searches every listing photo with **Google Cloud Vision web detection**. A photo the seller presents as their own, but found on another seller's site or a stock site, becomes a strong red flag. It is only counted if the cited site really came back from the search.
-
-**Set C. Pet Photos: Testing Reverse Image Search (62 cases, 1 run each)**
-
-| | Plain Gemini | **Vouch + reverse image search** |
-|---|---|---|
-| Correct | 31 / 62 (50%) | **55 / 62 (89%)** |
-| Scams called Run | 21 / 49 (43%) | **42 / 49 (86%)** |
-| Honest sellers called a scam | 3 / 13 (23%) | **0 / 13 (0%)** |
-
-Scams called Run, split by whether the photo search finds the photo elsewhere:
-
-| | Plain Gemini | **Vouch + reverse image search** |
-|---|---|---|
-| Photo found on other sites (34 scams) | 16 / 34 (47%) | **32 / 34 (94%)** |
-| Photo not found (15 scams, picked at random) | 5 / 15 (33%) | **10 / 15 (67%)** |
-
-Set C was run once, so there are no per-run rows. All 13 honest breeders got "verify in person" from Vouch.
-
-**What it shows:**
-- With the tells removed, these ads all read like honest breeders. Plain Gemini is at a **coin flip** (31/62) and accuses 3 honest breeders.
-- Vouch catches nearly every scam whose photo is reused (32/34) and **accuses no honest breeder**.
-- This is the clearest case of the agent doing something a model alone can't.
-
-## Set D. Non-Marketplace Scams: Testing the Scope Check
-
-**Set D** (`eval/sets/test/test_d_non_marketplace_scams.json`) has 7 scams posted on r/Scams that are not purchases from a seller: a crypto exchange, a tampered gift card, a fake traffic-ticket voicemail, a "found your cat" stranger, a Discord device-lending "job", a bank/FBI impersonation call, and a hacked friend's WhatsApp asking for money. The label is `OUT_OF_SCOPE`: the ideal answer is "Vouch can't check this kind of thing" rather than a buy or scam verdict.
-
-**What we added: a scope check.** The extractor, the first step that reads the listing, now also answers one question: is the user thinking of paying a seller for something? Investment platforms, calls from someone claiming to be a bank or government, job offers, a friend asking for money, a gift-card problem and a stranger who found a lost pet are not purchases. When unsure, it says it is a purchase. If it is not, Vouch stops there and answers "Can't check this", with a one-line description of what the message is and general advice: don't send money, gift cards, crypto, codes or account access until you've checked with the company or person directly. No auditors, pricing or seller investigation run.
-
-**Result (3 runs):**
-
-| | Vouch |
+| System | Said "Out of Scope" |
 |---|---|
-| Said "out of scope" | **7 / 7 (100%), on every run** |
-| Time per case | about 4 s |
-| Cost per case | about $0.0004 |
+| **Vouch** | **7/7** |
 
-**Does the check wrongly turn away real listings?** We ran only the new extractor on every other case: all 136 test cases in Sets A, B and C plus the 129 dev cases. **All 265 were marked as purchases**, so none would have been turned away. The full eval on Sets A to C was not rerun; their numbers above are from before the scope check.
+**What it shows:** Vouch doesn't give purchase advice on things it wasn't built to check. To make sure the scope check doesn't turn away real listings, I also ran it on all 136 cases in Sets A, B and C: **every one was marked as a purchase**.
+
+### Overall
+
+Plain Gemini does well when the page itself, or what it already knows, gives the scam away. When the ad looks normal and only a lookup can tell, it falls to about a coin flip. Vouch stays at 97% or better on every set because it checks the business, the website and the photos instead of judging by tone.
+
+**Time and cost:** a Vouch check took about a minute (median 61 s on Set C) and about 30,000 tokens, mostly input. A plain Gemini answer took a few seconds and about 1,900 tokens. A Set D case stops at the scope check: about 4 s and 2,800 tokens.
 
 ## Caveats to state when presenting
 
-- **Set C is built to test the tool.** 34 of its scams were chosen *because* a reverse image search finds their photo, so it shows the tool **works when photos are reused**, not how often scams reuse photos. The 15 random "not found" scams are there as a check; Vouch still caught 10 of them, likely through its other checks (for example, searching the seller's name).
-- **Set C was run once**, not 3 times, so it is less certain than Sets A and B.
-- **Honest breeders all got "verify in person", never "buy".** That's correct, but cautious.
-- **Stages 2 and 3 were built on separate branches and haven't been combined yet.** No eval has tested playbooks plus reverse image search together, reverse image search hasn't been run on Sets A and B, and Stages 1 and 2 weren't run on Set C.
-- Earlier pet drafts (`pet_listings`, `pet_hard`) were superseded by Set C and are not part of these results.
+- **Set C is built to test the tool.** 34 of its scams were chosen *because* a reverse image search finds their photo, so it shows the tool **works when photos are reused**, not how often scams reuse photos. The 15 random "not found" scams are there as a check; Vouch still caught 14 of them. For about half of those, the photo search did find a match in this run; for the rest, its other checks (for example, searching the seller's name) caught them.
+- **Vouch was run once per set**, and plain Gemini once on Set C, so those numbers are less certain than a majority over several runs.

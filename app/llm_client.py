@@ -75,7 +75,8 @@ class TokenUsageAccumulator:
 
     def to_dict(self, model: str) -> Dict[str, Any]:
         est_cost_usd = round(
-            (self.prompt_tokens * 0.15 + self.completion_tokens * 0.60) / 1_000_000,
+            # $3 per million input tokens, $15 per million output (the rates in DESIGN.md)
+            (self.prompt_tokens * 3.00 + self.completion_tokens * 15.00) / 1_000_000,
             6,
         )
         return {
