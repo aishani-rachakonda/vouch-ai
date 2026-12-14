@@ -10,7 +10,7 @@ listing and chat text came from, so numbers from different kinds of cases are ne
 Results are saved as eval/results/<set>__<system>__run<N>.json (see eval/dataset.py).
 
 Usage
-  python3 eval/run_eval.py --sets test_a_business_websites --system vouch_playbooks --run 1
+  python3 eval/run_eval.py --sets test_a_business_websites --system vouch --run 1
   python3 eval/run_eval.py --sets dev_bbb_reports --mode listing --name scratch_listing_only
   python3 eval/run_eval.py --sets dev_synthetic --ablation       # also text-only vs. photos
 """

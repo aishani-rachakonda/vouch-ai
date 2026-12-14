@@ -1,4 +1,4 @@
-id: fake_online_store
+id: fake_online_store_scam
 name: Fake online store
 one_liner: A website posing as a shop or dealer takes payment for goods it never ships, or ships something worthless.
 applies_when: The item is sold from a business's own website (a store, dealer, equipment or parts seller), not by a private person on a marketplace.

@@ -1,4 +1,4 @@
-id: fake_marketplace_seller
+id: fake_marketplace_seller_scam
 name: Fake marketplace seller (item does not exist)
 one_liner: A private seller on a marketplace or social site takes a deposit or full payment for an item they never send.
 applies_when: A private person selling a used item (electronics, furniture, appliances, tools) on Facebook Marketplace, Craigslist, OfferUp or similar.

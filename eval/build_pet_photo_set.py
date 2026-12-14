@@ -1,10 +1,10 @@
 """Build the pet-photo set: pet ads where the photo is the only real evidence.
 
 This built the original pet_photos.json (ids ppNN, images in eval/images/pet_photos/). That set is frozen and now
-lives at eval/sets/test/test_c_pet_photos.json with renamed ids (eval/id_map.json); a rebuild is written to
+lives at eval/sets/test/test_c_pet_photos.json with renamed ids (each case keeps its earlier id in `old_id`); a rebuild is written to
 eval/sources/pet_photos_rebuild.json so it never overwrites the test set.
 
-Source: eval/sources/pet_photo_ads.json (made 2026-12-09 from pages captured that day).
+Source: eval/sources/test_c_pet_photos_sources.json (made 2026-12-09 from pages captured that day).
   Scams:  breeder sites on PetScams.com's Puppy Scammer List, still online when captured.
           - photo_caught (34): a reverse image search found the ad's photo on a stock site, another seller's
             site, or several sellers' sites (judged before this set was built).
@@ -26,7 +26,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "eval" / "sources" / "pet_photo_ads.json"
+SRC = ROOT / "eval" / "sources" / "test_c_pet_photos_sources.json"
 OUT = ROOT / "eval" / "sources" / "pet_photos_rebuild.json"
 OBSERVED = "2026-12-09"
 
@@ -59,7 +59,7 @@ def main() -> None:
                 "turns": [],
             },
             "provenance": {
-                "origin": {"file": "pet_photo_ads.json", "id": x["domain"]},
+                "origin": {"file": "test_c_pet_photos_sources.json", "id": x["domain"]},
                 "label_basis": "scam_database" if scam else "established_business",
                 "label_source": ({"type": "PetScams.com Puppy Scammer List", "url": x["report"], "site": x["domain"]}
                                  if scam else {"type": "breeder website 5+ years old, not on scam lists", "site": x["domain"]}),

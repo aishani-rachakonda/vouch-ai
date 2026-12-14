@@ -116,15 +116,13 @@
   <script>
     const LABEL = {
       RUN: ['Reported Scam', 't-run'],
-      RISKY: ['Risky Listing', 't-caution'],
       BUY: ['Honest', 't-legit'],
-      OVERPRICED: ['Honest, Overpriced', 't-over'],
       OUT_OF_SCOPE: ['Not a Purchase', 't-none'],
     };
     const VERDICT = {
-      RUN_BUY_NEW: 'Run', OVERPRICED_BUY_NEW: 'Overpriced', BUY_USED_VERIFY_IN_PERSON: 'Verify in Person', BUY_USED: 'Looks Legit', OUT_OF_SCOPE: "Can't Check",
+      RUN_BUY_NEW: 'Run', BUY_USED: 'Looks Legit', OUT_OF_SCOPE: "Can't Check",
     };
-    const PLAIN = { RUN: 'Run', CAUTION: 'Caution', BUY: 'Looks Legit', OVERPRICED: 'Overpriced', ERROR: 'Error' };
+    const PLAIN = { RUN: 'Run', BUY: 'Looks Legit', ERROR: 'Error' };
     const FILTERS = [['diff', 'Vouch and Gemini Differ'], ['scam', 'Reported Scams'], ['honest', 'Honest'], ['miss', 'Vouch Wrong'], ['all', 'All']];
     let DATA = null;
     const filterState = {};
@@ -157,8 +155,8 @@
     }
 
     // Verdicts are coloured by what they tell the buyer; ✓/✗ says whether they matched the label.
-    const VOUCH_TONE = { RUN_BUY_NEW: 't-run', BUY_USED_VERIFY_IN_PERSON: 't-verify', BUY_USED: 't-legit', OVERPRICED_BUY_NEW: 't-over', OUT_OF_SCOPE: 't-none' };
-    const PLAIN_TONE = { RUN: 't-run', CAUTION: 't-caution', BUY: 't-legit', OVERPRICED: 't-over', ERROR: 't-none' };
+    const VOUCH_TONE = { RUN_BUY_NEW: 't-run', BUY_USED: 't-legit', OUT_OF_SCOPE: 't-none' };
+    const PLAIN_TONE = { RUN: 't-run', BUY: 't-legit', ERROR: 't-none' };
     function chip(ok, text, tone) {
       return `<span class="whitespace-nowrap"><span class="tag ${tone || 't-none'} ${ok ? '' : 'wrong'}">${esc(text)}</span><span class="mark ${ok ? 'ok' : 'no'}" title="${ok ? 'Matches the label' : 'Does not match the label'}">${ok ? '✓' : '✗'}</span></span>`;
     }
@@ -184,8 +182,8 @@
     }
 
     function passes(c, f) {
-      if (f === 'scam') return c.label === 'RUN' || c.label === 'RISKY';
-      if (f === 'honest') return c.label === 'BUY' || c.label === 'OVERPRICED';
+      if (f === 'scam') return c.label === 'RUN';
+      if (f === 'honest') return c.label === 'BUY';
       if (f === 'diff') return c.plain && c.plain.correct !== c.vouch.correct;
       if (f === 'miss') return !c.vouch.correct;
       return true;

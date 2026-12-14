@@ -1,10 +1,10 @@
-"""Build app/static/examples.json for the /examples page: every test case, with Vouch's and plain Gemini's answers.
+"""Build app/static/examples.json for the /examples page: the Set B examples (identical ads), with
+Vouch's and plain Gemini's answers (Run or Looks Legit) and the investigator's findings.
 
-For each test set (eval/sets/test/) it reads the results files named by the scheme
-eval/results/<set>__<system>__run<N>.json, using the newest Vouch system that has results for that set
-(vouch_playbooks, then vouch_reverse_image, then vouch), and shows each case's MAJORITY answer across runs.
+Reads eval/results/test_b_identical_ads__vouch__run1.json (with the cases that crashed in that run taken
+from its __run1_rerun<M>.json files) and test_b_identical_ads__plain_gemini__run1-3.json (majority answer).
 
-Usage:  python3 eval/build_examples.py        # re-run after any eval run to refresh the page
+Usage:  python3 eval/build_examples.py        # re-run after a new Set B run to refresh the page
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -20,20 +20,17 @@ if str(ROOT) not in sys.path:
 
 from collections import Counter  # noqa: E402
 
-from eval.dataset import ACCEPT, TEST_SETS, load_set  # noqa: E402
+from eval.dataset import ACCEPT, load_set  # noqa: E402
 
 EVAL = ROOT / "eval"
 OUT = ROOT / "app" / "static" / "examples.json"
 
-GROUP = {"BUY_USED": "BUY", "BUY_USED_VERIFY_IN_PERSON": "CAUTION", "OVERPRICED_BUY_NEW": "OVERPRICED", "RUN_BUY_NEW": "RUN", "OUT_OF_SCOPE": "OUT_OF_SCOPE"}
-TITLES = {
-    "test_a_business_websites": "Set A. Business Websites: Testing Fake-Store Detection",
-    "test_b_identical_ads": "Set B. Identical Ads: Testing Seller Lookups",
-    "test_c_pet_photos": "Set C. Pet Photos: Testing Reverse Image Search",
-    "test_d_non_marketplace_scams": "Set D. Non-Marketplace Scams: Testing the Scope Check",
-}
-SYSTEM_ORDER = ("vouch_playbooks", "vouch_reverse_image", "vouch")
-SYSTEM_TITLES = {"vouch": "Vouch", "vouch_playbooks": "Vouch + playbooks", "vouch_reverse_image": "Vouch + reverse image search"}
+GROUP = {"BUY_USED": "BUY", "RUN_BUY_NEW": "RUN", "OUT_OF_SCOPE": "OUT_OF_SCOPE"}
+SET = "test_b_identical_ads"
+ABOUT = ("Each example is a short ad and a two-message chat in which the seller names a real business (trailers, "
+         "vehicles, freight, parcel delivery, live animals). The scam and honest examples use the same wording; only "
+         "the business differs. Scams: the business was named in a BBB Scam Tracker victim report. Honest: a "
+         "BBB-accredited business.")
 
 
 def first_line(text: str) -> str:
@@ -98,7 +95,7 @@ def build_set(name: str, vouch: Dict[str, Any], plain: Dict[str, Any]) -> Option
 
     has_plain = any(x["plain"] for x in out_cases)
     scams = [x for x in out_cases if x["label"] == "RUN"]
-    honest = [x for x in out_cases if x["label"] in ("BUY", "OVERPRICED")]
+    honest = [x for x in out_cases if x["label"] == "BUY"]
     summary = {
         "n": len(out_cases),
         "scams": len(scams), "honest": len(honest),
@@ -112,25 +109,21 @@ def build_set(name: str, vouch: Dict[str, Any], plain: Dict[str, Any]) -> Option
             "plain_scams_blocked": sum(bool(x["plain"] and x["plain"]["answer"] == "RUN") for x in scams),
             "plain_honest_accused": sum(bool(x["plain"] and x["plain"]["answer"] == "RUN") for x in honest),
         })
-    return {"key": name, "title": TITLES.get(name, name), "about": data["meta"]["description"],
-            "dataset_file": f"eval/sets/test/{name}.json", "has_plain": has_plain, "summary": summary, "cases": out_cases}
+    return {"key": "examples", "title": "Some Examples", "about": ABOUT,
+            "dataset_file": None, "has_plain": has_plain, "summary": summary, "cases": out_cases}
 
 
-def _majority_vouch(files: List[Path]) -> Dict[str, Any]:
-    """Each case's majority answer across Vouch runs (the detail shown comes from a run that gave it)."""
-    runs = [{r["id"]: r for r in json.loads(f.read_text(encoding="utf-8"))["details"]} for f in files]
-    out: Dict[str, Any] = {}
-    for cid in runs[0]:
-        rows = [r[cid] for r in runs if cid in r]
-        top = Counter(r["group"] for r in rows).most_common(1)[0][0]
-        out[cid] = dict(next(r for r in rows if r["group"] == top))
-        out[cid]["runs"] = len(rows)
+def _vouch_answers(run: Path) -> Dict[str, Any]:
+    """Each case's answer from the Vouch run, with crashed cases taken from that run's rerun files."""
+    out = {r["id"]: r for r in json.loads(run.read_text(encoding="utf-8"))["details"]}
+    for rerun in sorted(run.parent.glob(f"{run.stem}_rerun*.json")):
+        for r in json.loads(rerun.read_text(encoding="utf-8"))["details"]:
+            if str(out.get(r["id"], {}).get("verdict", "")).startswith("ERROR"):
+                out[r["id"]] = r
     return out
 
 
-def _majority_plain(path: Optional[Path]) -> Dict[str, Any]:
-    if not path:
-        return {}
+def _majority_plain(path: Path) -> Dict[str, Any]:
     out = {}
     for r in json.loads(path.read_text(encoding="utf-8"))["details"]:
         out[r["id"]] = {**r, "answers": [Counter(r["answers"]).most_common(1)[0][0]]}
@@ -139,24 +132,11 @@ def _majority_plain(path: Optional[Path]) -> Dict[str, Any]:
 
 def main() -> None:
     results = EVAL / "results"
-    sets = []
-    for name in TEST_SETS:
-        system = next((s for s in SYSTEM_ORDER if sorted(results.glob(f"{name}__{s}__run*.json"))), None)
-        if not system:
-            continue
-        files = sorted(results.glob(f"{name}__{system}__run*.json"))
-        # Set D only shows that Vouch stays in scope; plain Gemini has no "out of scope" answer to compare.
-        plain = [] if name == "test_d_non_marketplace_scams" else sorted(results.glob(f"{name}__plain_gemini__run*.json"))
-        built = build_set(name, _majority_vouch(files), _majority_plain(plain[0] if plain else None))
-        if built:
-            title = SYSTEM_TITLES[system]
-            if name == "test_d_non_marketplace_scams":  # run after the merge: this is the final version
-                title = "Vouch (playbooks + reverse image search + scope check)"
-            built.update({"system": title, "runs": len(files)})
-            sets.append(built)
-    OUT.write_text(json.dumps({"sets": sets}, ensure_ascii=False), encoding="utf-8")
-    for s in sets:
-        print(f"{s['key']:<22} {s['system']:<30} runs={s['runs']} {s['summary']}")
+    built = build_set(SET, _vouch_answers(results / f"{SET}__vouch__run1.json"),
+                      _majority_plain(results / f"{SET}__plain_gemini__run1-3.json"))
+    built.update({"system": "Vouch vs. Plain Gemini, using Gemini 4 Neon", "runs": 1})
+    OUT.write_text(json.dumps({"sets": [built]}, ensure_ascii=False), encoding="utf-8")
+    print(f"{built['key']}: {built['summary']}")
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB)")
 
 

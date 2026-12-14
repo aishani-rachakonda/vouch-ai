@@ -1,4 +1,4 @@
-id: fake_payment_confirmation
+id: fake_payment_confirmation_scam
 name: Fake payment confirmation (when you're selling)
 one_liner: A "buyer" sends a fake Zelle, PayPal or bank email saying the payment is stuck until the seller pays to upgrade an account.
 applies_when: The user is the SELLER and receives an email or screenshot about a payment instead of seeing the money in their own account.

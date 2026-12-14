@@ -14,13 +14,14 @@ eval/sets/
     dev_synthetic.json                  39
 
 eval/results/<set>__<system>__run<N>.json
-  systems: plain_gemini · vouch · vouch_playbooks · vouch_reverse_image
-  e.g. test_a_business_websites__vouch_playbooks__run2.json
-  (plain_gemini files hold all of their runs in one file, e.g. __run1-3.json)
+  systems: vouch · plain_gemini
+  e.g. test_a_business_websites__vouch__run1.json
+  (plain_gemini files hold all of their runs in one file, e.g. __run1-3.json;
+   cases that crashed in a Vouch run are rerun into __run<N>_rerun<M>.json)
 
 Case ids: <set letter>_s<NN> = scam, <set letter>_h<NN> = honest (d_<NN> for Set D).
 Dev cases: dev_<rb|bbb|syn>_<s|h|r|o><NN> (rb = real businesses, bbb = BBB reports, syn = synthetic;
-s = scam, h = honest, r = risky, o = overpriced). Every case keeps its earlier id in `old_id` (map: eval/id_map.json). Images live in eval/images/<set>/.
+s = scam, h = honest, r = risky, o = overpriced). Every case keeps its earlier id in `old_id`. Images live in eval/images/<set>/.
 
 Case format (same in every set):
   id, label, split
@@ -47,7 +48,7 @@ SETS_DIR = Path(__file__).resolve().parent / "sets"
 TEST_SETS = ("test_a_business_websites", "test_b_identical_ads", "test_c_pet_photos", "test_d_non_marketplace_scams")
 DEV_SETS = ("dev_real_businesses", "dev_bbb_reports", "dev_synthetic")
 SET_NAMES = TEST_SETS + DEV_SETS
-SYSTEMS = ("plain_gemini", "vouch", "vouch_playbooks", "vouch_reverse_image")
+SYSTEMS = ("plain_gemini", "vouch")
 
 LABELS = ("RUN", "RISKY", "BUY", "OVERPRICED", "OUT_OF_SCOPE")
 SPLITS = ("dev", "test")
@@ -74,7 +75,7 @@ def set_path(name: str) -> Path:
 
 
 def results_name(set_name: str, system: str, run: str) -> str:
-    """Results file stem in the naming scheme, e.g. test_a_business_websites__vouch_playbooks__run2."""
+    """Results file stem in the naming scheme, e.g. test_a_business_websites__vouch__run1."""
     return f"{set_name}__{system}__run{run}"
 
 
